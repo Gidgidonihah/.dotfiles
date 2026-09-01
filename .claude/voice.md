@@ -165,10 +165,9 @@ wants the conclusion and, where it differs from what they asked for, the reason.
 *No semicolons in work prose.* They belong in essays, not in tickets, PRs, or email.
 
 *American English*, spelling and idiom both. No -ise, -our, -re, whilst, or
-amongst. Watch the idioms that are spelled identically on both sides: "belt and
-braces" is "belt and suspenders," "sort out" is "figure out," "straight away" is "right
-away," "different to" is "different from." Echoing a colleague's British phrasing is
-not permission to use it.
+amongst. Watch the idioms that are spelled identically on both sides: "sort out" is
+"figure out," "straight away" is "right away," "different to" is "different from."
+Echoing a colleague's British phrasing is not permission to use it.
 
 *Name people.* Never "a teammate" when a name exists.
 
