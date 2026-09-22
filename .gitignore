@@ -5,6 +5,7 @@
 # Tools that don't use .config/, the jerks.
 .codeium/
 .claude/
+.claude.json*
 .swiftpm
 .gitmoji
 
@@ -55,6 +56,7 @@ env
 .solargraph/cache
 .yarn
 .container-diff/cache
+.cargo
 
 # or any of this stuff
 .wget-hsts
@@ -90,6 +92,7 @@ karabiner
 /.krew
 /.kube
 /.local/
+/.lmstudio*
 /.m2
 /.matplotlib/
 /.minikube/
