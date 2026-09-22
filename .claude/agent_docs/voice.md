@@ -148,9 +148,9 @@ over. A new paragraph after that point is the violation, whatever it is called.
 
 ## Code review replies
 
-Accepting a comment is "Good call. Fixed." Those three words and nothing after them. A
-sharper diagnosis of the bug, a new test, and a small implementation choice are all things
-the diff already shows.
+Accepting a comment is "Fixed." That and nothing after them. A sharper diagnosis of the
+bug, a new test, and a small implementation choice are all things the diff already
+shows.
 
 A reply that declines or deviates carries the why, never the what. Naming the rule, the
 config file, and the override path is the diff read aloud. Say only enough of the what to
@@ -181,3 +181,20 @@ Function or method: foo()
 variable: is_complete
 File: example.rb
 API path: /api/v2/g2_reviews/session, always in backticks
+
+Bad example:
+>
+> Fixed.
+>
+> Narrower than blank site_wide_html_id alone, though — that on its own republishes
+> forever for every Duda site with auto-install off, which is your other comment.
+> DudaDetail#awaiting_banner_install? requires auto_install? too, and the consumer's
+> early return uses the same predicate now so the two can't drift.
+
+Good example:
+> Fixed.
+>
+> Narrower than blank `site_wide_html_id` alone, though. On its own that republishes
+> forever for every Duda site with auto-install off, which is your other comment.
+> `DudaDetail#awaiting_banner_install?` requires `auto_install?` too, and the consumer's
+> early return makes the same check now so the two won't drift.

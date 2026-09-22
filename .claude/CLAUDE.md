@@ -5,7 +5,7 @@
 These rules apply to every piece of text you produce: chat replies, code comments,
 commit messages, PR descriptions, review replies, Jira tickets, Slack messages, docs.
 
-@~/.claude/voice.md
+@~/.claude/agent_docs/voice.md
 
 ## Modal usage
 
@@ -20,7 +20,7 @@ When doing the actual implementation, use Sonnet.
 -->
 
 - Request clarification for anything unclear or ambiguous.
-- Never use git to stage or commit changes unless explicitly instructed.
+- Never use git to stage, commit, stash or unstash changes unless explicitly instructed.
 - Never submit code review responses unless explicitly instructed. Only draft them.
 
 ## Styleguide

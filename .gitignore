@@ -5,6 +5,9 @@
 # Tools that don't use .config/, the jerks.
 .codeium/
 .claude/
+.swiftpm
+.gitmoji
+
 
 # Ingore env stuff
 .env
@@ -51,6 +54,7 @@ env
 *tmp*
 .solargraph/cache
 .yarn
+.container-diff/cache
 
 # or any of this stuff
 .wget-hsts
