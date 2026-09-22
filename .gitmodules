@@ -81,21 +81,12 @@
 [submodule ".vim/bundle/vim-repeat"]
     path = .vim/pack/git-plugins/start/vim-repeat
     url = https://github.com/tpope/vim-repeat.git
-[submodule ".vim/bundle/vim-sort-imports"]
-    path = .vim/pack/git-plugins/start/vim-sort-imports
-    url = https://github.com/ruanyl/vim-sort-imports.git
 [submodule ".vim/bundle/FastFold"]
     path = .vim/pack/git-plugins/start/FastFold
     url = https://github.com/Konfekt/FastFold.git
 [submodule ".vim/bundle/vim-table-mode"]
     path = .vim/pack/git-plugins/start/vim-table-mode
     url = https://github.com/dhruvasagar/vim-table-mode.git
-[submodule ".vim/bundle/phpcomplete.vim"]
-    path = .vim/pack/git-plugins/start/phpcomplete.vim
-    url = https://github.com/shawncplus/phpcomplete.vim.git
-[submodule ".vim/bundle/typescript-vim"]
-    path = .vim/pack/git-plugins/start/typescript-vim
-    url = https://github.com/leafgarland/typescript-vim.git
 [submodule ".vim/bundle/vim-markdown"]
     path = .vim/pack/git-plugins/start/vim-markdown
     url = https://github.com/plasticboy/vim-markdown.git
@@ -120,9 +111,6 @@
 [submodule ".vim/pack/git-plugins/start/commentary"]
     path = .vim/pack/git-plugins/start/commentary
     url = https://tpope.io/vim/commentary.git
-[submodule ".vim/pack/git-plugins/start/vim-jsx-pretty"]
-    path = .vim/pack/git-plugins/start/vim-jsx-pretty
-    url = http://github.com/MaxMEllon/vim-jsx-pretty
 [submodule ".vim/pack/git-plugins/start/vim-grepper"]
     path = .vim/pack/git-plugins/start/vim-grepper
     url = https://github.com/mhinz/vim-grepper.git
@@ -178,7 +166,7 @@
     path = .vim/pack/colorschemes/start/base16-nvim
     url = https://github.com/RRethy/base16-nvim.git
 [submodule ".vim/pack/colorschemes/start/dracula.nvim"]
-	path = .vim/pack/colorschemes/start/dracula.nvim
+    path = .vim/pack/colorschemes/start/dracula.nvim
     url = https://github.com/Mofiqul/dracula.nvim.git
 [submodule ".vim/pack/colorschemes/start/monokai.nvim"]
     path = .vim/pack/colorschemes/start/monokai.nvim
