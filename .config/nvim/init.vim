@@ -2,6 +2,8 @@ set runtimepath^=~/.vim runtimepath+=~/.vim/after
 let &packpath = &runtimepath
 source ~/.vimrc
 
+
+
 " TODO @jweir: read this: https://blog.devgenius.io/create-custom-keymaps-in-neovim-with-lua-d1167de0f2c2
 
 " https://github.com/glepnir/dashboard-nvim
@@ -31,6 +33,8 @@ source ~/.vimrc
 "     * https://github.com/victorvoid/vim-frontend
 "     * https://dougblack.io/words/a-good-vimrc.html
 "     * https://github.com/rockerBOO/awesome-neovim
+" - [x] Configure tree-sitter installation
+"
 "
 " ## Plugins to try out
 "
@@ -39,14 +43,14 @@ source ~/.vimrc
 " * https://github.com/nvim-neotest/neotest
 " * https://github.com/RRethy/vim-illuminate
 " * https://github.com/goolord/alpha-nvim
-" * https://github.com/nvim-treesitter/nvim-treesitter
 "
 "
 " ## Plugins to investigate:
 "
 " We may want to install these. We may not. But at least look at them.
 "
-" * https://github.com/lukas-reineke/indent-blankline.nvim
+" * https://gitlab.com/HiPhish/rainbow-delimiters.nvim
+"     * https://github.com/lukas-reineke/indent-blankline.nvim?tab=readme-ov-file#rainbow-delimitersnvim-integration
 " * https://github.com/folke/trouble.nvim
 " * https://github.com/nvim-telescope/telescope.nvim
 " * https://github.com/lewis6991/impatient.nvim

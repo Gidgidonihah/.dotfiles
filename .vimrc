@@ -68,16 +68,16 @@
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
     " First, remove ALL autocommands so they aren't defined multiple times when .vimrc is sourced again upon save
     autocmd!
-    let g:python3_host_prog = '/usr/local/bin/python3'
+    let g:python3_host_prog = '/opt/homebrew/bin/python3'
 
     " Enable FZF as a plugin. See https://github.com/junegunn/fzf/blob/master/README-VIM.md
-    set rtp+=/usr/local/opt/fzf
+    set rtp+=/opt/homebrew/opt/fzf
 " }}}
 "
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " ## General Style Settings {{{
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-    colorscheme solarized " Give me a nice color scheme.
+    " colorscheme solarized " Give me a nice color scheme.
     set background=dark " Dark background, please.
     set nowrap          " Don't wrap by default. That's icky.
     set ai              " Auto Indent
@@ -96,6 +96,10 @@
     set backupcopy=yes  " Fix for inotify seeing 2 changes
     set textwidth=88    " Up from the default of 80. Be sure to adjust the colorcolumn as well
     set mouse=          " Disable mouse mode by default
+
+    if has('nvim')
+        set exrc
+    endif
 
     " Full stack indenting
     augroup frontendspacing
@@ -161,7 +165,7 @@
         cmap w!! w !sudo tee % >/dev/null
 
         " Format json using python
-        map =j !python -m json.tool
+        map =j !python3 -m json.tool
 
         " Sort lines based on length (valid numeric sort)
         map =s ! awk '{ print length(), $0 \| "sort -n \| cut -d\\  -f2-" }'
@@ -187,6 +191,9 @@
 
         " Run a shell script while editing
         :command! Sh let f=expand("%")|vnew|execute '.!/bin/sh "' . f . '"'
+
+        " Copy the relative path to the current filename
+        nnoremap <leader>cf :let @+ = expand('%') \| let @" = expand('%')<CR>:echo "Copied: " . expand('%')<CR>
     " }}}
     " ### Tips to Forget (or muscle memorized) {{{
         " sort python imports according to pep8
@@ -211,12 +218,20 @@
         nnoremap <silent> <leader>vrs :so $MYVIMRC<CR>
 
         " Open the current markdown file in MacDown
-        nnoremap <silent> <leader>emd :!open -a MacDown %:p<CR>
+        nnoremap <silent> <leader>emd :!open -a Typewriter %:p<CR>
+        " TODO @jweir: set this up, but also when run, set up an autocmd to kill it when
+        " vim exists
+        " nnoremap <silent> <leader>smd :!grip . > /dev/null 2>&1 &; open http://localhost:6419<CR>
+        "augroup autocom
+        "    autocmd!
+        "    "executes the command on quit
+        "     autocmd VimLeave *.md !ps aux | grep -i grip | grep -v grep | awk '{ print $2 }' | xargs kill
+        "augroup END
 
         " Highlight conflict markers
-        match ErrorMsg '^\(<\|=\|>\)\{7\}\([^=].\+\)\?$'
+        match ErrorMsg '^\(<\||\|=\|>\)\{7\}\([^=].\+\)\?$'
         " Easily jump to conflict markers
-        nnoremap <silent> <leader>c /^\(<\\|=\\|>\)\{7\}\([^=].\+\)\?$<CR>
+        nnoremap <silent> <leader>c /^\(<\\|\|\\|=\\|>\)\{7\}\([^=].\+\)\?$<CR>
 
         " Auto source this file when written.
         :au! BufWritePost $MYVIMRC source $MYVIMRC
@@ -262,6 +277,19 @@
     autocmd BufNewFile,BufRead *.tpl,*.pug set filetype=html
     autocmd BufNewFile,BufRead *.txt set filetype=text
     autocmd BufNewFile,BufRead Dockerfile* set filetype=Dockerfile
+    autocmd BufNewFile,BufRead .env.* set filetype=bash
+    autocmd BufNewFile,BufRead *.md set filetype=markdown
+
+    " Helm charts baby
+    augroup HelmFiletype
+      autocmd!
+      autocmd BufNewFile,BufRead */charts/*/templates/*.tpl setlocal filetype=helm
+      autocmd BufNewFile,BufRead */charts/templates/*.tpl setlocal filetype=helm
+      autocmd BufNewFile,BufRead */charts/*/templates/*.yaml setlocal filetype=helm
+      autocmd BufNewFile,BufRead */charts/templates/*.yaml setlocal filetype=helm
+      autocmd BufNewFile,BufRead */charts/*/templates/*.yml setlocal filetype=helm
+      autocmd BufNewFile,BufRead */charts/templates/*.yml setlocal filetype=helm
+    augroup END
 
     " Set omnifunc autocompletion
     autocmd FileType css setlocal omnifunc=csscomplete#CompleteCSS noci
@@ -338,7 +366,7 @@
     autocmd ColorScheme * highlight jweir ctermfg=168 guifg=#d33682
     " Note: added todo because TODO isn't being highlighted in markdown files
     2match jweir /@\?jweir\|TODO/
-    autocmd BufWinEnter,InsertEnter,InsertLeave * 2match jweir /@\?jweir\|TODO/
+    autocmd BufWinEnter,InsertEnter,InsertLeave * 2match jweir /\c@\?jweir\|TODO/
     autocmd BufWinLeave * call clearmatches()
 
     " Change paste without overriding the default buffer. (cp{motion})
@@ -358,7 +386,9 @@
     ab trycatch try{  EngineName::methodName();}catch(Exception $e){  Sat_Lib_ResponseMessage::getInstance()->addError($e->getMessage());}<esc>v<v2k<k6wvwh
     ab pdb import bpdb  # Do you have pdbpp installed?bpdb.set_trace()<esc>
     ab vpdb import pdb  # Do you have pdbpp installed?pdb.set_trace()<esc>
+    ab rt reveal_type(TODO)<esc>bcw
     autocmd FileType ruby,rb ab pdb binding.pry<esc>
+    " autocmd FileType python,py ab binding.pry import bpdb  # Do you have pdbpp installed?bpdb.set_trace()<esc>
     ab TODO: TODO @jweir:
 
     " Expand iff
@@ -380,7 +410,7 @@
         " Turn On Spell Checking ONLY for specific filetypes
         setlocal spell spelllang=en_us
         set nospell
-        autocmd FileType html,text,txt,smarty,markdown setlocal spell
+        autocmd FileType gitcommit,html,text,txt,smarty,markdown setlocal spell
 
         :iabbrev teh the
         :iabbrev seperate separate
@@ -510,12 +540,14 @@
     nmap <leader><Space>  <Plug>CommentaryLine
 
     " Execute Tests (vim-test)
-    nmap <silent> t<C-n> :TestNearest<CR>
-    nmap <silent> t<C-f> :TestFile<CR>
-    nmap <silent> t<C-s> :TestSuite<CR>
-    nmap <silent> t<C-l> :TestLast<CR>
-    nmap <silent> t<C-g> :TestVisit<CR>
+    nmap <silent> tn :TestNearest<CR>
+    nmap <silent> tc :TestClass<CR>
+    nmap <silent> tf :TestFile<CR>
+    nmap <silent> ts :TestSuite<CR>
+    nmap <silent> tl :TestLast<CR>
+    nmap <silent> tv :TestVisit<CR>
     let test#strategy = "toggleterm"
+    " let test#python#pytest#options = '-s --disable-warnings --integration'
     let test#python#pytest#options = '-s --disable-warnings'
 
     " <Home> and <End> go up and down the quickfix list and wrap around
@@ -544,7 +576,8 @@
     nnoremap k gk
 
     " Toggle pasting
-    set pastetoggle=<F2>
+    " set pastetoggle=<F2>
+    " nnoremap <F2> :set paste!<CR>
 
     " Toggle Tlist pane
     nnoremap <silent> <F3> :TlistToggle<CR>
@@ -559,6 +592,10 @@
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " ## Plugin Settings {{{
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+    " Codeium keybindings (tab conflicts)
+    " Defaults found here: https://github.com/Exafunction/codeium.vim?tab=readme-ov-file#%EF%B8%8F-keybindings
+    let g:codeium_no_map_tab = 1
+    imap <script><silent><nowait><expr> <C-i> codeium#Accept()
 
     " Point the taglist plugin to the ctags executable
     " let Tlist_Ctags_Cmd = '/usr/bin/ctags'
@@ -567,7 +604,7 @@
     let Tlist_Enable_Fold_Column = 1
     let Tlist_File_Fold_Auto_Close = 1
     let Tlist_GainFocus_On_ToggleOpen = 1
-    map t :TlistToggle<CR>
+    map <C-t> :TlistToggle<CR>
 
     " Enable and configure plugins for vim
     if !has('nvim')
@@ -590,12 +627,27 @@
         let g:ycm_autoclose_preview_window_after_completion = 1
         let g:ycm_autoclose_preview_window_after_insertion = 1
         map <leader>g  :YcmCompleter GoToDefinitionElseDeclaration<CR> " Goto definition
+
+        " vim-indent-guides settings
+        packadd vim-indent-guides
+        let g:indent_guides_start_level = 2 "
     " Enable and configure plugins for vim
     else
         packadd coc.nvim
+
+        packadd mini.nvim | helptags ALL
+        lua require("user.mini-nvim")
+        map <leader>F :lua require("mini.files").open()<CR>
+
+        packadd nvim-treesitter
+        lua require("user.treesitter")
+
         packadd toggleterm.nvim
-        " packadd copilot.nvim # Conflicts with airline
         lua require("user.toggleterm")
+
+        packadd indent-blankline.nvim
+        lua require("user.indent-blankline")
+        map <leader>ig  :IBLToggle<CR>
 
         " =====================================================
         " Some servers have issues with backup files, see #649.
@@ -621,6 +673,48 @@
           set signcolumn=yes
         endif
 
+
+        " " Note: All this commented out code was applied for coc.nvim v0.0.82 which
+        " " changed how things work. And this commented out code was happy. Except v0.0.82
+        " " was not happy because I could not get coc-pyright to work, so I just went back
+        " " to old versions rather than figuring it out so I could get my work done. But I
+        " " will want to update in the future, so I leave this here commented out with the
+        " " original below.
+        " hi CocSearch ctermfg=12 guifg=#18A3FF
+        " hi CocMenuSel ctermbg=109 guibg=#13354A
+
+        " #### START COC v0.0.82 config
+        " " Use tab for trigger completion with characters ahead and navigate
+        " " NOTE: There's always complete item selected by default, you may want to enable
+        " " no select by `"suggest.noselect": true` in your configuration file
+        " " NOTE: Use command ':verbose imap <tab>' to make sure tab is not mapped by
+        " " other plugin before putting this into your config
+        " inoremap <silent><expr> <TAB>
+        "       \ coc#pum#visible() ? coc#pum#next(1) :
+        "       \ CheckBackspace() ? "\<Tab>" :
+        "       \ coc#refresh()
+        " inoremap <expr><S-TAB> coc#pum#visible() ? coc#pum#prev(1) : "\<C-h>"
+
+        " " Make <CR> to accept selected completion item or notify coc.nvim to format
+        " " <C-g>u breaks current undo, please make your own choice
+        " inoremap <silent><expr> <CR> coc#pum#visible() ? coc#pum#confirm()
+        "                               \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+
+        " function! CheckBackspace() abort
+        "   let col = col('.') - 1
+        "   return !col || getline('.')[col - 1]  =~# '\s'
+        " endfunction
+
+        " " Use <c-space> to trigger completion
+        " if has('nvim')
+        "   inoremap <silent><expr> <c-space> coc#refresh()
+        " else
+        "   inoremap <silent><expr> <c-@> coc#refresh()
+        " endif
+        " #### END COC v0.0.82 config
+        " NOTE: When I get around to updating to v0.0.82, I can replace the config below, with
+        " the config above.
+        " #### START COC pre-v0.0.82 config
         " Use tab for trigger completion with characters ahead and navigate.
         " NOTE: Use command ':verbose imap <tab>' to make sure tab is not mapped by
         " other plugin before putting this into your config.
@@ -646,6 +740,7 @@
         " format on enter, <cr> could be remapped by other vim plugin
         inoremap <silent><expr> <cr> pumvisible() ? coc#_select_confirm()
                                       \: "\<C-g>u\<CR>\<c-r>=coc#on_enter()\<CR>"
+        " #### END COC pre-v0.0.82 config
 
         " Use `[g` and `]g` to navigate diagnostics
         " Use `:CocDiagnostics` to get all diagnostics of current buffer in location list.
@@ -688,6 +783,7 @@
           " Update signature help on jump placeholder.
           autocmd User CocJumpPlaceholder call CocActionAsync('showSignatureHelp')
         augroup end
+
 
         " Applying codeAction to the selected region.
         " Example: `<leader>aap` for current paragraph
@@ -779,14 +875,10 @@
     "* Lines
     "* Rg
     "* History
+    " Make fzf use the ctrlp mapping
     noremap <C-p> :FZF<CR>
     noremap <leader>t :FZF<CR>
     noremap <leader>T :Buffers<CR>
-
-    " Git files only please for the home directory
-    if getcwd() == '/Users/jason'
-        let g:ctrlp_user_command = ['.git', 'cd %s && git ls-files -co --exclude-standard']
-    endif
 
     " Largefile settings
     let g:LargeFile = 10 " in megabytes
@@ -802,7 +894,8 @@
     " TODO @jweir: re-enable virtualtext using a very muted highlight
     " let g:ale_virtualtext_cursor = 0
     " highlight ALEWarning ctermbg=DarkMagenta
-    highlight ALEWarning ctermfg=168 guifg=#d33682
+    " highlight ALEVirtualTextError guifg=grey
+    " highlight ALEWarning ctermfg=168 guifg=#d33682
     " TODO @jweir: See these settings https://github.com/dense-analysis/ale/blob/115ad17ace047cab20ccc67f79c943aaf3f0f291/doc/ale.txt#L124
 
     let g:ale_fix_on_save = 1
@@ -810,38 +903,45 @@
     let g:ale_echo_msg_warning_str = 'W'
     let g:ale_echo_msg_format = '[%linter%] %s (%code%) [%severity%]'
     let g:ale_writegood_options = '--no-adverb --no-tooWordy --no-passive --no-thereIs'
-    " # TODO @jweir: add ruff as a fixer if I start using it
     let g:ale_fixers = {
-    \ '*': ['remove_trailing_lines', 'trim_whitespace'],
-    \ 'javascript': ['eslint', 'remove_trailing_lines', 'trim_whitespace'],
-    \ 'typescript': ['eslint', 'remove_trailing_lines', 'trim_whitespace'],
-    \ 'typescriptreact': ['eslint', 'remove_trailing_lines', 'trim_whitespace'],
-    \ 'python': ['black', 'isort'],
-    \ 'ruby': ['rubocop', 'remove_trailing_lines', 'trim_whitespace'],
+    \   '*': ['remove_trailing_lines', 'trim_whitespace'],
+    \   'javascript': ['eslint', 'remove_trailing_lines', 'trim_whitespace'],
+    \   'typescript': ['eslint', 'remove_trailing_lines', 'trim_whitespace'],
+    \   'typescriptreact': ['eslint', 'remove_trailing_lines', 'trim_whitespace'],
+    \   'python': ['black', 'isort', 'ruff'],
+    \   'ruby': ['rubocop', 'remove_trailing_lines', 'trim_whitespace'],
     \ }
     " ALE won't work with rubocop both inside/outside of a project. Setting it to
     " `bundle` allows it to use the bundled rubocop, but then fails if not in a project.
     " I've opted to allow it to run inside the project. See https://github.com/dense-analysis/ale/issues/1403
     let g:ale_ruby_rubocop_executable = 'bundle'
     let g:ale_linters = {
-    \ 'html': ['alex', 'angular', 'fecs', 'htmlhint', 'proselint', 'stylelint', 'tidy'],
+    \   'html': ['alex', 'angular', 'fecs', 'htmlhint', 'proselint', 'stylelint', 'tidy'],
+    \   'python': ['flake8', 'mypy', 'pylint', 'ruff'],
     \ }
-    " TODO: get isort working properly (due to `cwd` in cmd), then add as a fixer
-    " isort will set the cwd to the basename of the file
-    " https://github.com/dense-analysis/ale/blob/f0887d3e6178482255f11aa378124aef3699245f/autoload/ale/fixers/isort.vim#L30
-    " I've removed the cwd and given `--src .` to the isort options, allowing
-    " it to work, but this is very hacky and a short term solution.
-    let g:ale_python_isort_options="--settings-path=/Users/jason/pyproject.toml --src ."
+
+    " Pass the git repo root as the root of source when editing isort files.
+    function! GetGitRoot()
+      let l:root = system('git rev-parse --show-toplevel 2>/dev/null')
+      return substitute(l:root, '\n\+$', '', '')
+    endfunction
+    augroup AleIsortConfig
+      autocmd!
+      autocmd BufEnter *.py let b:ale_python_isort_options =
+        \ '--settings-path=/Users/jason/pyproject.toml --src ' . GetGitRoot()
+    augroup END
+
     let g:ale_python_black_options='--config=/Users/jason/pyproject.toml'
     let g:ale_python_pylint_options = '--rcfile=/Users/jason/pyproject.toml'
     let g:ale_python_pylint_change_directory=0
     let g:ale_yaml_yamllint_options='-c /Users/jason/.yamllint'
-    let g:ale_python_mypy_options='--ignore-missing-imports'
+    let g:ale_python_mypy_options = ' --config-file ~/pyproject.toml '
     let g:ale_writegood_options='--no-passive'
+    let g:ale_redpen_options = '-c ~/.config/redpen/config.xml'
     let g:ale_markdown_markdownlint_options='--config /Users/jason/.config/markdownlint/config.jsonc'
+    let g:ale_python_ruff_options ='--config ~/pyproject.toml'
+    let g:ale_disable_lsp = 1
 
-    " vim-indent-guides settings
-    let g:indent_guides_start_level = 2 "
     " Set this. Airline will handle the rest.
     let g:airline#extensions#ale#enabled = 1
 
@@ -895,6 +995,9 @@
     " Also search for the current word with \s, but that competes for time
     map <leader>s  :GrepperGit <cword><CR> " Grep for the current word
 
+    " git add the current file
+    nnoremap <leader>fa :Git add %<CR>
+
     " vimdiff settings
     " TODO: remap <C-j> and <C-k>
     if &diff
@@ -902,8 +1005,44 @@
       nnoremap <expr> <C-K> '[c'
     endif
 
+    " Fugitive settings
+    nnoremap gdf :Gdiffsplit<CR>
+
+    " vim-test plugin settings
+    " Override the default pytest executable since I use poetry, but manage my own
+    " environments. Vim-test doesn't provide a way to do this, so I must override their
+    " function in test files.
+    augroup TestPytestOverride
+      autocmd!
+      " Only trigger on Python test files
+      autocmd BufRead,BufNewFile test_*.py call s:override_pytest_executable()
+    augroup END
+    function! s:override_pytest_executable() abort
+      function! test#python#pytest#executable() abort
+        return 'pytest'
+      endfunction
+    endfunction
+    augroup TestRspecOverride
+      autocmd!
+      " Only trigger on ruby test files
+      autocmd BufRead,BufNewFile *spec.rb call s:override_rspec_executable()
+    augroup END
+    function! s:override_rspec_executable() abort
+      function! test#ruby#rspec#executable() abort
+        return "docker compose exec api bundle exec rspec"
+      endfunction
+    endfunction
+
+    " Color settings should be set in ~/.vim/lua/user/colorscheme.lua
+    lua require("user.colorscheme")
 " }}}
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " ## Testing Section (should be empty at commit) {{{
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+
+" # TODO @jweir: look into these:
+" https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-starter.md
+" https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-diff.md
+" https://github.com/echasnovski/mini.nvim/blob/main/readmes/mini-move.md
+
 " }}}

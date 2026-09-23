@@ -1,5 +1,6 @@
 // vim: filetype=jsonc
 {
+  "suggest.noselect": true,
   "diagnostic": {
     "displayByAle": true,
   },
@@ -13,6 +14,10 @@
     },
   },
   "solargraph": {
+    "commandPath": "/Users/jason/.frum/versions/3.3.4/bin/solargraph",
+    "rubyCommand": "/Users/jason/.frum/versions/3.3.4/bin/ruby",
+
+    // "useBundler": true,
     // Disabled becase termly isn't compatible with the latest rubocop.
     // Everything needs updating to re-enable this.
     "checkGemVersion": false,
