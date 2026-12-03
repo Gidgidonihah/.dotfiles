@@ -1,10 +1,123 @@
-# NOTE: Some of these values are overriden, such as user.email, user.signingkey,
-# gpg.program, etc.
-# See the bottom of the file for those overrides
+# Some of the settings were updated from various locations. For future reference:
+# https://jvns.ca/blog/2024/02/16/popular-git-config-options/
+# https://blog.gitbutler.com/how-git-core-devs-configure-git
+# https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration#_external_merge_tools
+# https://luppeng.wordpress.com/2020/10/10/when-to-use-each-of-the-git-diff-algorithms/
 
+# NOTE: The include below [user] overrides some values, such as user.email,
+# user.signingkey, gpg.program, etc. Main-file settings below the include win over it.
 [user]
     name = Jason Weir
     email = jason@rata.com
+
+# ---- Includes ----
+# Local uncommitted settings (signing key, gpg.program). ~/.install/gpg.sh creates it.
+[include]
+    path = ~/.gitconfig.local.inc
+
+# ---- Core ----
+[core]
+    excludesfile = ~/.config/git/ignore
+    quotepath = false
+    whitespace = trailing-space,space-before-tab
+    pager = delta # https://github.com/dandavison/delta
+    fsmonitor = true
+    untrackedCache = true
+[init]
+    templatedir = ~/.gittemplate
+    defaultBranch = main
+[help]
+    autocorrect = 1 # Accept after 0.1 seconds
+[credential]
+    helper = osxkeychain
+[url "ssh://git@github.com"]
+    insteadOf = https://github.com
+# TODO @jweir: Disabled for now. `*` turns off git's repo ownership check for every path.
+# Uncomment it, or list specific paths, if "detected dubious ownership" errors come back.
+# Otherwise, delete it if you come across this and have forgotten about it.
+# [safe]
+#     directory = *
+
+# ---- Committing ----
+# Commit signing (commit.gpgsign, user.signingkey, gpg.program) is set in includes.
+# See above.
+[commit]
+    verbose = true
+[hooks]
+    tagmatchpattern = jweir|todo
+# git-secrets (https://github.com/awslabs/git-secrets) blocks commits that contain
+# credentials. Most settings come from `git secrets --register-aws --global`.
+[secrets]
+    providers = git secrets --aws-provider # Blocks the actual key values in ~/.aws/credentials
+
+    # All patterns are to match common secret keys. They stack and many are from AWS cli
+    patterns = private_key
+    patterns = (A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16} # AWS access key ID
+    patterns = "(\"|')?(AWS|aws|Aws)?_?(SECRET|secret|Secret)?_?(ACCESS|access|Access)?_?(KEY|key|Key)(\"|')?\\s*(:|=>|=)\\s*(\"|')?[A-Za-z0-9/\\+=]{40}(\"|')?"
+    patterns = "(\"|')?(AWS|aws|Aws)?_?(ACCOUNT|account|Account)_?(ID|id|Id)?(\"|')?\\s*(:|=>|=)\\s*(\"|')?[0-9]{4}\\-?[0-9]{4}\\-?[0-9]{4}(\"|')?"
+
+    # Example keys from AWS's documentation, so docs and test fixtures pass
+    allowed = AKIAIOSFODNN7EXAMPLE
+    allowed = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
+
+# ---- Branches and remotes ----
+[branch]
+    autosetuprebase = always
+    autosetupmerge = true
+    sort = committerdate
+[fetch]
+    prune = true
+    pruneTags = true
+    all = true
+[pull]
+    rebase = true
+[push]
+    autoSetupRemote = true # Automatically track remote branches
+    default = simple # Also: nothing, current, upstream, simple, matching
+[rebase]
+    autosquash = true
+    autostash = true
+    updateRefs = true
+[tag]
+    sort = version:refname
+
+# ---- Merging ----
+[merge]
+    conflictstyle = zdiff3
+    tool = vimdiff
+    stat = true
+[mergetool]
+    keepBackup = false
+[rerere]
+    enabled = true
+    autoupdate = true
+
+# ---- Diffs and output ----
+[diff]
+    algorithm = histogram
+    colorMoved = true
+    renames = copies
+    mnemonicprefix = true
+    submodule = diff
+[interactive]
+    diffFilter = delta --color-only # Highlighted hunks in `git add -p`
+[delta]
+    line-numbers = true
+    navigate = true # n/N jump between files
+    side-by-side = true
+[diff "sopsdiffer"]
+    textconv = sops -d
+[filter "lfs"]
+    clean = git-lfs clean -- %f
+    smudge = git-lfs smudge -- %f
+    process = git-lfs filter-process
+    required = true
+[grep]
+    lineNumber = true
+    patternType = perl
+[status]
+    submoduleSummary = true
+# These match git's defaults. They're listed so the setting is explicit.
 [color]
     branch = auto
     diff = auto
@@ -16,11 +129,6 @@
     current = green bold
     local = green
     remote = red bold
-[color "diff"]
-    meta = yellow bold
-    frag = magenta bold
-    old = red bold
-    new = green bold
 [color "status"]
     added = green bold
     changed = yellow bold
@@ -28,79 +136,64 @@
 [color "grep"]
     filename = yellow bold
     linenumber = green
-[color "sh"]
-    branch = yellow
-[merge]
-    tool = vimdiff
-    stat = true
-[push]
-    default = current # Also: nothing, current, upstream, simple, matching
-[branch]
-    autosetuprebase = always
-[diff]
-    renames = copies
-    mnemonicprefix = true
-[svn]
-    r
+
+################################
+# Testing
+[feature]
+    experimental = true
+################################
+
 [alias]
     ad = add
     st = status
     ci = commit
-    civ = commit --no-verify
     br = branch
     co = checkout
+    wt = worktree
+    wta = worktree add
+    wtr = worktree remove
+    wtrm = worktree remove
     df = diff
     dfw = diff --color-words -b
     dfs = diff --staged
-    cherry-pick = cherry-pick --no-commit
+    dfn = diff origin/main --name-only
     cp = cherry-pick --no-commit
-    ammend = commit --amend -C HEAD
     fp = push --force-with-lease
-    rm = rm --ignore-unmatch
+
+    changed-files = "!f() { { git diff --diff-filter=d --name-only \"$(git merge-base main HEAD)\" HEAD; git diff --diff-filter=d --name-only HEAD; } | sort -u; }; f"
+
+    dfstat = "!f() { git diff --stat \"$(git merge-base main HEAD)\"; }; f"
+
+    # Edit in vim all modified and untracked files
+    vi = "!f() { git status --porcelain | sed -nE 's/^( M|\\?\\?) //p' | tr \"\\n\" ' ' | xargs bash -c 'vim \"$@\" < /dev/tty' ignoreme; }; f"
 
     # Used to copy the last commit message because github reformats like a butt
     cplm = "!f() { \
         git log HEAD^.. | grep '^ ' | sed 's/^ *//' | tail -n +3 | pbcopy; \
     }; f"
 
-    # Used by other aliases
-    remoterepo = "!f() { \
-        repo=$(git remote -v | grep origin | grep -m 1 \"(push)\" | sed -e 's/.*github.com.\\(.*\\) .*/\\1/g' | sed -e 's/\\.git//g' ); \
-        echo $repo; \
-    }; f"
+    # Used by other aliases START
+    remoterepo = "!gh repo view --json nameWithOwner -q .nameWithOwner"
     reponame = "!f() { \
         name=$(basename $(git remote get-url origin) .git); \
         echo $name; \
     }; f"
-    defaultbranch = "!f() { \
-        git remote show origin | grep 'HEAD branch' | cut -d' ' -f5; \
-    }; f"
+    # Used by other aliases END
 
     # Open Repo in github
-    hub = "!f() { repo=$(git remoterepo); \
-        url=https://github.com/$repo; echo $url; echo ''; \
-        open $url > /dev/null 2>&1; \
-    }; f"
+    hub = !gh browse
     # Github Pull Request
-    pr = "!f() { gh pr create --reviewer $(cat ~/.config/gh/reviewers | tr '\n' ',') ; }; f"
+    pr = "!f() { gh pr create \"$@\" && gh pr view --web; }; f"
     prurl = "!f() { branch=$(git rev-parse --abbrev-ref HEAD); \
         repo=$(git remoterepo); \
         url=https://github.com/$repo/pull/new/$branch; echo $url; echo ''; \
         git cplm; \
         open $url > /dev/null 2>&1; \
     }; f"
-    prurlcp = "!f() { \
-        url=$(BROWSER=echo gh pr view --web); \
-        echo $url | pbcopy; \
-        echo $url copied to clipboard; \
-    }; f"
-    propen = "!f() { \
-        branch=$(git rev-parse --abbrev-ref HEAD); \
-        defaultbranch=$(git defaultbranch); \
-        git track && git pull && git push && git prurl && echo '' && \
-        git co $defaultbranch && git br -d $branch; \
-    }; f"
+    prurlcp = "!f() { url=$(gh pr view --json url -q .url); echo $url | pbcopy; echo $url copied to clipboard; }; f"
+    propen = "!f() { gh pr view --web; }; f"
     openpr=propen
+    prview=propen
 
     # Open CircleCI: opens url https://circleci.com/gh/<ORG>/<REPO>
     cci = "!f() { repo=$(git remoterepo); \
@@ -114,138 +207,18 @@
         open $url > /dev/null 2>&1; \
     }; f"
 
-    # Replace a file with the version at a specific hash
-    overwrite = "!f() { \
-        commit=0dd165a; \
-        for file in $@; do \
-            git show $commit:$file > $file; \
-            git add $file; \
-        done; \
-    }; f"
-    ow=overwrite
-
-    # Pick a single file for which to show the diff using facebook path picker
-    dff = "!f() { git -c color.status=always status | fpp -c 'git df'; }; f"
-    # Pick a single file for which to checkout using facebook path picker
-    cof = "!f() { git -c color.status=always status | fpp -c 'git co'; }; f"
-
-    # Edit in vim all modified and untracked files
-    vi = "!f() { git status --porcelain | sed -n 's/^\\( M\\|??\\) //p' | tr \"\\n\" ' ' | xargs bash -c 'vim \"$@\" < /dev/tty' ignoreme; }; f"
-
-    # Commit with branch name appended
-    cim = "!f() { branch=$(git rev-parse --abbrev-ref HEAD) && git commit -m \"$1 -- $branch\"; }; f"
-
-    # create branch on remote
-    cob = "!f() { git pull && git co -b $1 && branch=$(git rev-parse --abbrev-ref HEAD) && git push --set-upstream origin $branch; }; f"
-
-    # forget this --set-upstream business.
-    track = "!f(){ branch=$(git rev-parse --abbrev-ref HEAD); cmd=\"git branch --set-upstream-to=${1:-origin}/${2:-$branch} ${2:-$branch}\"; $cmd; }; f"
-
     # unstash files
     unstash = stash apply --index
 
     # pull/push
     pp = "!git pull && git push"
 
-    # 'add all' stages all new+changed+deleted files
-    aa = !git ls-files -d | xargs -r git rm && git ls-files -m -o --exclude-standard | xargs -r git add
-    #
-    aup = "!sh -c 'git ls-files -m | grep $1 | xargs -r git add' -"
-    # 'add grep' stages all new+changed that match $1
-    ag = "!sh -c 'git ls-files -m -o --exclude-standard | grep $1 | xargs -r git add' -"
-    #
-    agp = "!sh -c 'git ls-files -m -o --exclude-standard | grep $1 | xargs -r git add -p' -"
-    # 'checkout grep' checkouts any files that match $1
-    cg = "!sh -c 'git ls-files -m | grep $1 | xargs -r git checkout' -"
-    # 'diff grep' diffs any files that match $1
-    dg = "!sh -c 'git ls-files -m | grep $1 | xargs -r git diff' -"
-    # 'patch grep' diff --cached any files that match $1
-    pg = "!sh -c 'git ls-files -m | grep $1 | xargs -r git diff --cached' -"
-    # 'remove grep' remove any files that match $1
-    rmg = "!sh -c 'git ls-files -d | grep $1 | xargs -r git rm' -"
-    # 'reset grep' reset any files that match $1
-    rsg = "!sh -c 'git ls-files -c | grep $1 | xargs -r git reset' -"
     # nice log output
     lg = log --graph --pretty=oneline --abbrev-commit --decorate
-    # rerun svn show-ignore -> exclude
-    si = !git svn show-ignore > .git/info/exclude
-    # start git-sh
-    sh = !git-sh
     # Grep like ack
     ack = grep --break --heading --line-number --color=always -I
     ick = grep --break --heading --line-number --color=always -I --ignore-case
+
     # Pretend I haven't changed things
     ignore = update-index --assume-unchanged
     unignore = update-index --no-assume-unchanged
-[core]
-    excludesfile = ~/.config/git/ignore
-    quotepath = false
-    whitespace = trailing-space,space-before-tab
-    pager = diff-so-fancy | less --tabs=4 -RFX
-[init]
-    templatedir = ~/.gittemplate
-    defaultBranch = main
-[grep]
-    lineNumber = true
-[branch]
-    autosetupmerge = true
-[hooks]
-    tagmatchpattern = jweir|todo
-[flake8]
-    strict = true
-[pull]
-    rebase = false
-[commit]
-    gpgsign = true
-[gpg]
-    program = /opt/homebrew/bin/gpg
-[diff "sopsdiffer"]
-    textconv = sops -d
-[url "ssh://git@github.com"]
-    insteadOf = https://github.com
-[credential]
-    helper = osxkeychain
-[help]
-    autocorrect = 1
-# TODO: test out p4merge
-# https://git-scm.com/book/en/v2/Customizing-Git-Git-Configuration#_external_merge_tools
-# [merge]
-#   tool = extMerge
-# [mergetool "extMerge"]
-#   cmd = extMerge "$BASE" "$LOCAL" "$REMOTE" "$MERGED"
-#   trustExitCode = false
-# [diff]
-#   external = extDiff
-[mergetool]
-    keepBackup = false
-[rerere]
-    enabled = true
-[secrets]
-    providers = git secrets --aws-provider
-    patterns = (A3T[A-Z0-9]|AKIA|AGPA|AIDA|AROA|AIPA|ANPA|ANVA|ASIA)[A-Z0-9]{16}
-    patterns = (\"|')?(AWS|aws|Aws)?_?(SECRET|secret|Secret)?_?(ACCESS|access|Access)?_?(KEY|key|Key)(\"|')?\\s*(:|=>|=)\\s*(\"|')?[A-Za-z0-9/\\+=]{40}(\"|')?
-    patterns = (\"|')?(AWS|aws|Aws)?_?(ACCOUNT|account|Account)_?(ID|id|Id)?(\"|')?\\s*(:|=>|=)\\s*(\"|')?[0-9]{4}\\-?[0-9]{4}\\-?[0-9]{4}(\"|')?
-    allowed = AKIAIOSFODNN7EXAMPLE
-    allowed = wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY
-    patterns = private_key
-    patterns = private_key_id
-[interactive]
-    diffFilter = diff-so-fancy --patch
-    textconv = sops -d
-[filter "lfs"]
-    clean = git-lfs clean -- %f
-    smudge = git-lfs smudge -- %f
-    process = git-lfs filter-process
-    required = true
-
-# Include local uncommitted changes (signing key, gpg.program, etc.)
-[includeIf "gitdir:~/"]
-    path = ~/.gitconfig.local.inc
-
-# Include local overrides for termly (user)
-[includeIf "gitdir:~/Sites/termly/"]
-    path = ~/Sites/termly/.gitconfig.inc
-[includeIf "gitdir:/tmp/"]
-    path = ~/Sites/termly/.gitconfig.inc
-[safe]
-    directory = *

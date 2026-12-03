@@ -11,7 +11,7 @@ brew tap homebrew/cask-versions
 # Required packages
 REQUIRED_PKGS=(
     "cmake" # Cross-platform make
-    "diff-so-fancy" # Good-lookin' diffs with diff-highlight and more
+    "git-delta" # A fancy diff viewer for git
     "gnupg" # GNU Pretty Good Privacy (PGP) package
     "mas" # Mac App Store command-line interface
     "node" # JS Engine
