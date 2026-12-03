@@ -178,7 +178,7 @@
     ignore = update-index --assume-unchanged
     unignore = update-index --no-assume-unchanged
 [core]
-    excludesfile = ~/.gitignore_global
+    excludesfile = ~/.config/git/ignore
     quotepath = false
     whitespace = trailing-space,space-before-tab
     pager = diff-so-fancy | less --tabs=4 -RFX
