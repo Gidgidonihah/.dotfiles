@@ -118,3 +118,14 @@ karabiner
 /.zoomus/
 /.zsh-update
 /.zsh_sessions/
+
+# Termly
+.bin/httermlyp
+.httermlyp/
+
+# AI tools and editors I don't use consistently enough to commit them yet
+/.codex/
+/.vscode-oss/
+
+# Homebrew's trust.json is committed. Its lock file isn't.
+/.homebrew/*.lock

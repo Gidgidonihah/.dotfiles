@@ -1,6 +1,8 @@
 # vim stuff #
 #############
 .nvimrc
+# Ignore generated helptags in submodule repos
+/doc/tags
 
 # git attributes #
 ##################
@@ -72,3 +74,4 @@ Thumbs.db
 ## AI tools. Ignore them if they aren't committed.
 .claude/
 CLAUDE.md
+**/.claude/settings.local.json
