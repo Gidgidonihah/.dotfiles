@@ -93,6 +93,13 @@ if [ -n "$five_display" ] || [ -n "$week_display" ]; then
   [ -n "$week_display" ] && left="$left $(printf '%b' "$week_display")"
 fi
 
+session_id=$(echo "$input" | jq -r '.session_id // empty')
+# Peer-messaging name (e.g. "termly-1e"), falling back to the session ID
+peer_name=""
+[ -n "$session_id" ] && peer_name=$(grep -l "\"sessionId\":\"$session_id\"" "$HOME"/.claude/sessions/*.json 2>/dev/null | head -1 | xargs jq -r '.name // empty' 2>/dev/null)
+label=${peer_name:-$session_id}
+[ -n "$label" ] && left="$left │ $(printf "\033[0;94m%s\033[0m" "$label")"
+
 printf '%s' "$left"
 
 printf '\n'

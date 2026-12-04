@@ -7,6 +7,9 @@ commit messages, PR descriptions, review replies, Jira tickets, Slack messages, 
 
 @~/.claude/agent_docs/voice.md
 
+Never put punctuation directly after a filename (leave a space), so the filename can be
+easily copied.
+
 ## Modal usage
 
 Unless told otherwise, when planning implementation use Opus.
@@ -21,6 +24,10 @@ When doing the actual implementation, use Sonnet.
 
 - Request clarification for anything unclear or ambiguous.
 - Never use git to stage, commit, stash or unstash changes unless explicitly instructed.
+- `TESTS_PASSING=1` skips the pre-commit hook that asks whether tests and coverage were
+  checked. Pass it only when both are true: You have been told to commit, *and* you have
+  run every spec or test file modified on the branch and they passed after the last code
+  change. If either is missing, don't pass it. Never use `GIT_NO_VERIFY=1`.
 - Never submit code review responses unless explicitly instructed. Only draft them.
 
 ## Styleguide
@@ -63,3 +70,8 @@ what remains.
 
 Never try to access production (or staging) without explicit direction to do so. Instead
 provide what would be run on production, or prompt for a decision.
+
+## Commit message and PR descriptions
+
+Never include a comment about being written by AI, or coauthored by claude or any such
+nonsense. An example that is explicitly forbidden: `🤖 Generated with Claude Code`
