@@ -890,14 +890,6 @@
     nmap <silent> <C-k> <Plug>(ale_previous_wrap)
     nmap <silent> <C-j> <Plug>(ale_next_wrap)
 
-    " TODO @jweir: test using the nvim diagnostics api: g:ale_use_neovim_diagnostics_api=1
-    " TODO @jweir: re-enable virtualtext using a very muted highlight
-    " let g:ale_virtualtext_cursor = 0
-    " highlight ALEWarning ctermbg=DarkMagenta
-    " highlight ALEVirtualTextError guifg=grey
-    " highlight ALEWarning ctermfg=168 guifg=#d33682
-    " TODO @jweir: See these settings https://github.com/dense-analysis/ale/blob/115ad17ace047cab20ccc67f79c943aaf3f0f291/doc/ale.txt#L124
-
     let g:ale_fix_on_save = 1
     let g:ale_echo_msg_error_str = 'E'
     let g:ale_echo_msg_warning_str = 'W'

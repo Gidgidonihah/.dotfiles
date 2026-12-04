@@ -21,5 +21,8 @@
     // Disabled becase termly isn't compatible with the latest rubocop.
     // Everything needs updating to re-enable this.
     "checkGemVersion": false,
+  },
+  "json.schemaDownload.trustedDomains": {
+    "https://www.schemastore.org": true
   }
 }
