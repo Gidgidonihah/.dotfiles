@@ -6,6 +6,9 @@ alias pylint="pylint --rcfile=/Users/jason/pyproject.toml"
 # Unit testing
 alias cover="coverage run --branch -m --omit='*test*' --source=. pytest -s; coverage report; coverage html &"
 alias pytest="PYTHONPATH=. pytest"
+: ${LINTCONFIG:=$HOME/pyproject.toml}
+alias pycover='pytest --cov=. --cov-report=term --cov-report=html --cov-config="$LINTCONFIG" .'
+alias ,pycover=pycover
 function wunittest(){
     # TODO: add param for no network
     # TODO: add param for coverage

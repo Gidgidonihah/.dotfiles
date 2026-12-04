@@ -31,7 +31,7 @@ rules:
   new-lines: enable
   octal-values: enable
   quoted-strings:
-    quote-type: single
+    quote-type: any # Sometimes you want double. Sometimes you don't. See https://symfony.com/doc/current/reference/formats/yaml.html
     required: false
   trailing-spaces: enable
   truthy:
