@@ -18,7 +18,6 @@ EXPIRED_APPS=(
   '425955336 - Skitch - Snap. Mark up. Share. (2.9)'
   '1384080005 - Tweetbot (3.1)'
   '1054607607 - Helium (2.0)'
-  '1475897096 - Jira Cloud (139.0.0)'
 )
 
 echo """
@@ -54,6 +53,7 @@ APPS=(
     '803453959'  # Slack (3.3.2)
     '1176895641' # Spark (2.0.13)
     '1153157709' # Speedtest (1.5)
+    '1556419263' # Typewriter for Markdown (1.1.19)
     '1320666476' # Wipr (1.4)
     '497799835'  # Xcode (10.0)
 )

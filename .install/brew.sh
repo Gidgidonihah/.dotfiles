@@ -17,6 +17,8 @@ REQUIRED_PKGS=(
     "node" # JS Engine
     "pinentry-mac" # Pinentry for GPG on Mac
     "python" # Python programming language
+    "frum" # Ruby version manager. Required because it's part of shell startup
+    "virtualenvwrapper" # Required because it's part of shell startup
 )
 brew install ${REQUIRED_PKGS[@]}
 
@@ -31,6 +33,7 @@ BREW_PKGS=(
     "fx" # Terminal JSON viewer
     "fzf" # Command-line fuzzy finder
     "gh" # GitHub CLI
+    "glow" # CLI Markdown formatter
     "git" # ... git
     "git-secrets" # Prevents you from committing sensitive information to a git repo
     "git-extras" # Extra git commands
@@ -38,8 +41,10 @@ BREW_PKGS=(
     "gping" # Ping, but with a graph
     "grip" # Github-flavored markdown previewer
     "gron" # Make JSON greppable
+    "gum" # A tool for glamorous shell scripts.
     "hadolint" # Dockerfile linter
     "helm" # K8s Package Manager
+    "howdoi" # CLI quick answer (see also TLDR)
     "hr" # <hr />, for your terminal window
     "httpie" # User-friendly cURL replacement
     "iredis" # Redis CLI replacement
@@ -70,16 +75,17 @@ BREW_PKGS=(
     "watch" # Executes a program periodically, showing output fullscreen
     "wget" # Internet File Retriever
     "yamllint" # YAML linter
+    "yap" # CLI transcription tool
     "yarn" # JS package manager
 
-    # Casks
+    "watchman" # Used by coc-pyright
 
+    # Casks
     "homebrew/cask/aerial" # AppleTV Aerial Screensaver - Needed? Directly replaced by MacOS
     "homebrew/cask/base" # SQLite 3 database App
     "homebrew/cask/bloop" # AI Code search engine
     "homebrew/cask/google-cloud-sdk" # Manage Google Cloud
     "homebrew/cask/iterm2" # A better MacOS Terminal
-    "homebrew/cask/macdown" # Open-source Markdown editor App
     "homebrew/cask/sequel-pro" # MySQL/MariaDB database management platform
     "homebrew/cask/vimr" # GUI for the Neovim text editor
     "homebrew/cask/visual-studio-code" # Open-source code editor
@@ -119,6 +125,7 @@ BREW_PKGS=(
     # "homebrew/cask/imagealpha" # Front-end tooling
     # "homebrew/cask/imageoptim" # Front-end tooling
     # "homebrew/cask/muzzle" # Feature is built in to OSX now.
+    # "homebrew/cask/macdown" # Abandonware. Requires rosetta.
 )
 
 multi_select_from_list "${BREW_PKGS[@]}"
