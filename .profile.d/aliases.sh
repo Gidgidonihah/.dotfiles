@@ -80,3 +80,4 @@ alias ,ghacconvert="~/.bin/gh-ac-convert"
 # Git aliases
 alias ,ghreview="gh search prs --review-requested=@me --state=open -- -reviewed-by:@me"
 alias ,ghrereview="gh search prs --review-requested=@me --state=open reviewed-by:@me"
+alias ,ghpr="~/.bin/github-pr-status"

@@ -1,0 +1,73 @@
+#!/bin/bash
+# PRs awaiting my review, split by whether I've reviewed them before.
+# `github-pr-status me` shows only my PRs.
+
+if [ "$1" != me ]; then
+    hr
+    printf '\n\e[1m== Followup Review Requests ==\e[0m\n'
+    gh search prs --review-requested=@me --state=open reviewed-by:@me
+    printf '\n'
+    hr
+    printf '\n\e[1m== New Requests ==\e[0m\n'
+    gh search prs --review-requested=@me --state=open -- -reviewed-by:@me
+    printf '\n'
+fi
+hr
+printf '\n\e[1m== Your PRs ==\e[0m\n'
+tty=false
+[ -t 1 ] && tty=true
+# Laid out in jq rather than `column` so multi-line cells work and OSC 8 link escapes don't count toward width
+gh api graphql -f query='{search(query:"is:pr is:open author:@me archived:false", type:ISSUE, first:50){nodes{... on PullRequest{
+    number title url updatedAt repository{nameWithOwner}
+    latestReviews(first:20){nodes{state author{login}}}
+    reviews(states:APPROVED, first:100){nodes{author{login}}}
+    reviewThreads(first:100){nodes{isResolved}}
+    reviewRequests(first:20){nodes{requestedReviewer{... on User{login} ... on Team{name}}}}
+    commits(last:1){nodes{commit{statusCheckRollup{contexts(first:100){nodes{
+        ... on CheckRun{name conclusion detailsUrl startedAt} ... on StatusContext{context state targetUrl createdAt}}}}}}}}}}}' --jq '
+  def ago: (now - fromdate) as $s
+    | if $s < 3600 then "~\($s / 60 | floor)m ago"
+      elif $s < 86400 then "~\($s / 3600 | floor)h ago"
+      else "\($s / 86400 | floor)d ago" end;
+  def tty: '"$tty"';
+  def link($url): if tty and $url then "\u001b]8;;\($url)\u001b\\\(.)\u001b]8;;\u001b\\" else . end;
+  def width: explode | map(if . >= 126976 or (. >= 9728 and . <= 10175) then 2
+                           elif . == 65039 or . == 8205 then 0 else 1 end) | add // 0;
+  def lines: if length > 0 then map([., null]) else [["", null]] end;
+  ([{color: null, cells: (["REPO", "ID", "TITLE", "UPDATED", "#C", "APPROVED", "CHANGES REQUESTED", "REVIEW REQUESTED", "GH CHECKS"] | map([[., null]]))}]
+   + [.data.search.nodes[]
+    | [.latestReviews.nodes[] | select(.state == "APPROVED") | .author.login] as $approved
+    | [.latestReviews.nodes[] | select(.state == "CHANGES_REQUESTED") | .author.login] as $changes
+    | ([.commits.nodes[0].commit.statusCheckRollup.contexts.nodes[]?
+        | {name: (.name // .context), result: (.conclusion // .state), url: (.detailsUrl // .targetUrl), at: (.startedAt // .createdAt // "")}]
+        | group_by(.name) | map(max_by(.at)
+          | select(.result | IN("FAILURE", "ERROR", "TIMED_OUT", "CANCELLED", "ACTION_REQUIRED", "STARTUP_FAILURE"))
+          | select(.name | test("coveralls"; "i") | not))) as $failing
+    | ([.reviews.nodes[].author.login | select(. != "ben-termly")] | unique | length) as $ever
+    | ([.reviewRequests.nodes[].requestedReviewer | .login // .name | select(. != "ben-termly")] | length) as $requests
+    | ($ever >= 2 and ($approved | length) > 0) as $approved_enough
+    | ($approved_enough or ($ever >= 1 and $requests >= 1) or $requests >= 2) as $reviews_covered
+    | {
+      color: (if ($changes | length) > 0 or ($failing | length) > 0 then 31
+              elif any(.reviewThreads.nodes[]; .isResolved | not) or ($reviews_covered | not) then 33
+              elif $approved_enough then 32
+              else null end),
+      cells: [
+        [[.repository.nameWithOwner, .url]],
+        [["#\(.number)", .url]],
+        [[.title, null]],
+        [[.updatedAt | ago, null]],
+        [[[.reviewThreads.nodes[] | select(.isResolved | not)] | length | tostring, null]],
+        ($approved | lines),
+        ($changes | lines),
+        ([.reviewRequests.nodes[].requestedReviewer | .login // .name] | lines),
+        ($failing | if length > 0 then map([.name, .url]) else [["✅", null]] end)
+      ]
+    }]) as $rows
+  | [range($rows[0].cells | length) as $i | [$rows[].cells[$i][][0] | width] | max] as $widths
+  | $rows[] as {$color, cells: $row}
+  | range([$row[] | length] | max) as $l
+  | [range($row | length) as $i | ($row[$i][$l] // ["", null]) as [$t, $u]
+     | ($t | link($u)) + (" " * ($widths[$i] - ($t | width)))]
+  | join("  ") | sub(" +$"; "")
+  | if tty and $color then "\u001b[\($color)m\(.)\u001b[0m" else . end'
