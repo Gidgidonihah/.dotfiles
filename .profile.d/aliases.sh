@@ -9,6 +9,7 @@ alias mv='mv -i'
 alias ls='ls -AG'
 alias lh="ls -alh"
 alias dc='docker compose'
+alias dclogs='docker compose logs -f -n30'
 alias xdg-open="open"
 alias tf=terraform
 alias copy="tr -d '\n' | pbcopy"
@@ -65,6 +66,7 @@ alias fpp="fpp --non-interactive"
 alias vvim="/usr/local/bin/vim"
 alias vim="nvim"
 alias vi="nvim"
+alias vimdiff='nvim -d'
 
 # Open vim without a user profile
 alias ,uvim="vi -u NONE"
@@ -74,3 +76,7 @@ alias ,uuid='uuidgen | tr -d "\n" | tr "[:upper:]" "[:lower:]" | pbcopy'
 
 # Custom bin scripts
 alias ,ghacconvert="~/.bin/gh-ac-convert"
+
+# Git aliases
+alias ,ghreview="gh search prs --review-requested=@me --state=open -- -reviewed-by:@me"
+alias ,ghrereview="gh search prs --review-requested=@me --state=open reviewed-by:@me"

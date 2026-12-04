@@ -1,17 +1,3 @@
-function ,pycover(){
-    LOCATION=${1:-discover}
-    echo "Running tests against $LOCATION"
-    find . -iname '*.py' | entr -c -s "hr; coverage run -m --omit='*test*' --source=. unittest $LOCATION && coverage html"
-}
-
-function retailcomic(){
-    cd ~/Library/Mobile\ Documents/com~apple~CloudDocs/App\ Sync/RetailComic
-    python3 retailcomic.py
-    open -a Safari retailcomic.html
-    sleep 1
-    cd -
-}
-
 function ,colortail() {
     tail $@ | bat --paging=never -l log --style=numbers
 }
@@ -48,8 +34,7 @@ shrug(){
 }
 alias ,shrug=shrug
 rainymood() {
-    FILE=$((RANDOM%4))
-    URL="https://rainymood.com/audio1110/${FILE}.ogg"
+    URL="https://media.rainymood.com/0.m4a"
     mpv "$URL" && rainymood
 }
 alias ,rainymood=rainymood
@@ -57,11 +42,66 @@ ztheme(){
     export ZSH_THEME="$@" && source $ZSH/oh-my-zsh.sh
 }
 
-,jiralink() {
-    local arg1=$1
-    local arg2=$2
-    local link_type=${3:-Blocks}
-    local prefix=${4:-TER}
-
-    jira issue link "$prefix-$arg1" "$prefix-$arg2" "$link_type"
+function ,grip {
+    setopt localoptions extendedglob
+    local -a args=( "${@%%[[:punct:]]##}" )
+    echo "Opening $args with grip and sending to the background..."
+    grip -b "${args[@]}" &> /dev/null &
 }
+
+# Claude functions
+ccm() { # Claude Commit Message
+    claude --model sonnet --permission-mode auto "/commit-message"
+}
+alias ,ccm=ccm
+alias ,gcm=ccm
+
+cac() { # Claude Acceptance Criteria
+    claude --model sonnet --permission-mode auto "/acceptance-criteria"
+}
+alias ,cac=cac
+alias ,gac=cac
+
+csr() { # Claude Self Review
+    claude "/self-review"
+}
+alias ,csr=csr
+alias ,gsr=csr
+
+claudereview() { # Claude PR Review
+    local pr="$1"
+    local model="${2:-}"
+    gh pr checkout "$pr" || return
+    if [ -n "$model" ]; then
+        claude --permission-mode auto --model "$model" "/code-review $pr"
+    else
+        claude --permission-mode auto "/code-review $pr"
+    fi
+    git checkout origin/main
+}
+alias ,review=claudereview
+alias ,cr=claudereview
+
+claudereview_opus() { claudereview "$1" opus; }
+claudereview_sonnet() { claudereview "$1" sonnet; }
+alias ,cro=claudereview_opus
+alias ,crs=claudereview_sonnet
+
+followupreview() {
+    local pr="$1"
+    local model="${2:-}"
+    gh pr checkout "$pr" || return
+    if [ -n "$model" ]; then
+        claude --permission-mode auto --model "$model" "/followup-review $pr"
+    else
+        claude --permission-mode auto "/followup-review $pr"
+    fi
+    git checkout origin/main
+}
+alias ,fur=followupreview
+
+autoprreview() { # PR number, then optional --dry-run
+    gum spin --show-output --align right --title "Reviewing $*" -- \
+        claude -p --permission-mode auto --permission-prompts none --verbose "/automated-pr-review $*"
+}
+alias ,apr=autoprreview
