@@ -23,6 +23,11 @@ You may want to copy and use https if you don't have access.
 ### Vim tweaks, updates and things to try
 
 - [ ] See .config/nvim/init.vim
+- [ ] Find a better tool than coc?
+    * Seems like I run into issues every time I have to set it up again
+    * https://www.reddit.com/r/neovim/comments/14pvyo4/why_is_nobody_using_coc_anymore/
+- [ ] Install coc extensions automatically on setup (maybe `nvim +CocInstall ...`)
+    * https://github.com/neoclide/coc.nvim/wiki/Install-coc.nvim
 - [ ] Is there a better way?
     * https://github.com/nicolashery/mac-dev-setup
     * https://github.com/thoughtbot/laptop
