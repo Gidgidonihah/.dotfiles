@@ -92,7 +92,6 @@ BREW_PKGS=(
     "homebrew/cask/slite" # Team communication and collaboration software
     "homebrew/cask/fellow" # Collaborative meeting agendas, notes, and action items
     "homebrew/cask/docker" # Docker CE
-    "homebrew/cask/macvim" # GUI app for the Vim text editor
     "homebrew/cask/notion-calendar" # Calendar for professionals and teams
     "homebrew/cask/zoom" # Calendar for professionals and teams
     ## Browsers

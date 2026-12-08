@@ -545,7 +545,6 @@ for APP in \
   'SPACER' \
   'iTerm' \
   'Messages' \
-  'MacVim' \
   'SPACER'
 do
   if [ "$APP" = 'SPACER' ]; then
