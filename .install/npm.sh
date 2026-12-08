@@ -7,7 +7,6 @@ echo "🥤   Installing global npm packages"
 npm install -g typescript
 
 NPM_PKGS=(
-    "@bigcommerce/stencil-cli"
     "@microsoft/inshellisense"
     "caniuse-cli"
     "eslint-cli"
