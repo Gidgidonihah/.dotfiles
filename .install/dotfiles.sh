@@ -8,7 +8,3 @@ echo "🥤   Cloning dotfiles"
 git clone --recurse-submodules -j8 git@github.com:Gidgidonihah/.dotfiles.git ~/.dotfiles
 mv -f ~/.dotfiles/* ~/.dotfiles/.* ~/
 rmdir ~/.dotfiles
-
-cd ~/.vim/pack/git-plugins/opt/YouCompleteMe
-./install.py
-cd -

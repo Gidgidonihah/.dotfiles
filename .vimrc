@@ -599,33 +599,8 @@
     let Tlist_GainFocus_On_ToggleOpen = 1
     map <C-t> :TlistToggle<CR>
 
-    " Enable and configure plugins for vim
-    if !has('nvim')
-        " Start all my vim only plugins
-        packadd YouCompleteMe
-
-        " Set some YCM YouCompleteMe Symantic Triggers
-        let g:ycm_semantic_triggers = {
-            \   'css': [ 're!\s{4}', 're!:\s+', ],
-            \   'html': [ '<', ' ' ],
-            \ }
-        let g:ycm_language_server =
-            \ [
-            \   {
-            \     'name': 'ruby',
-            \     'cmdline': [ '/Users/jason/.asdf/shims/solargraph', 'stdio' ],
-            \     'filetypes': ['ruby', 'rb']
-            \   }
-            \ ]
-        let g:ycm_autoclose_preview_window_after_completion = 1
-        let g:ycm_autoclose_preview_window_after_insertion = 1
-        map <leader>g  :YcmCompleter GoToDefinitionElseDeclaration<CR> " Goto definition
-
-        " vim-indent-guides settings
-        packadd vim-indent-guides
-        let g:indent_guides_start_level = 2 "
-    " Enable and configure plugins for vim
-    else
+    " Enable and configure plugins for neovim
+    if has('nvim')
         packadd coc.nvim
 
         packadd mini.nvim | helptags ALL

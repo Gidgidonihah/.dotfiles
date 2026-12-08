@@ -3,9 +3,6 @@
 # NPM Global Installs
 echo "🥤   Installing global npm packages"
 
-# Not prompted, because required for YCM Completion
-npm install -g typescript
-
 NPM_PKGS=(
     "@microsoft/inshellisense"
     "caniuse-cli"

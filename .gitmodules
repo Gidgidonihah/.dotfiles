@@ -134,14 +134,6 @@
     url = https://github.com/ngalaiko/tree-sitter-go-template
 
 # Vim-only plugins
-[submodule ".vim/bundle/YouCompleteMe"]
-    path = .vim/pack/git-plugins/opt/YouCompleteMe
-    url = https://github.com/Valloric/YouCompleteMe.git
-[submodule ".vim/pack/git-plugins/opt/vim-indent-guides"]
-    path = .vim/pack/git-plugins/opt/vim-indent-guides
-    url = https://github.com/nathanaelkane/vim-indent-guides.git
-
-# Nvim-only plugins
 [submodule ".vim/pack/git-plugins/opt/coc.nvim"]
     path = .vim/pack/git-plugins/opt/coc.nvim
     url = https://github.com/neoclide/coc.nvim.git
