@@ -126,6 +126,7 @@
     " ### Searching
     set hlsearch " Hilight the found searches
     set incsearch " Incremental Searching
+    set cursorline " Shade the line the cursor is on
     set ignorecase " ignore case in searching
     set smartcase " Smart case (case insensitive when until an uppercase letter is typed)
     set fileformat=unix

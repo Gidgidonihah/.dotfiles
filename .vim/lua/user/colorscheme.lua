@@ -50,3 +50,10 @@ vim.cmd([[
     " highlight DiagnosticVirtualTextWarn ctermbg=13 gui=undercurl guifg=#5c5658
   augroup END
 ]])
+
+-- Make the search match under the cursor stand out from the other matches
+local function set_cursearch()
+  vim.api.nvim_set_hl(0, "CurSearch", { fg = "#232237", bg = "#ff5f87", bold = true })
+end
+set_cursearch()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = set_cursearch })

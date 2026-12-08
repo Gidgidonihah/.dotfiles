@@ -25,7 +25,6 @@ source ~/.vimrc
 " - [ ] remap <leader>vre to edit vimrc, rather than this file, but only after all the
 "       other TODOs in this file are dones
 " - [ ] Check out this frontend candidates config: https://github.com/afreidz/nvim
-" - [ ] Try replacing the pulse line function with https://github.com/inside/vim-search-pulse
 " - [ ] Take a look at incorporating parts of these
 "     * https://git.herrbischoff.com/awesome-macos-command-line/about/
 "     * https://git.herrbischoff.com/awesome-command-line-apps/about/
