@@ -69,7 +69,6 @@ plugins=(
   emoji
   extract
   fast-syntax-highlighting
-  gcloud
   git
   git-extras
   httpie
@@ -117,7 +116,7 @@ export SAVEHIST=999999
 export PATH="$HOME/.local/bin:$PATH"
 
 # Update path
-export PATH="$HOME/.rbenv/shims:$HOME/.bin:/usr/local/sbin:$PATH"
+export PATH="$HOME/.bin:/usr/local/sbin:$PATH"
 # Add non VC scripts (stored on icloud for backup, but not ready for commit)
 export PATH="$HOME/Documents/.bin:$PATH"
 

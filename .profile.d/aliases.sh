@@ -46,10 +46,6 @@ alias ,kns=kubens
 # Typo aliases
 # See typos.sh
 
-# SSH to common servers
-alias sshm='ssh 192.168.1.50'
-alias sshg='ssh gidgidonihah.com'
-
 # Remove some oh-my-zsh plugin aliases
 unalias y 2> /dev/null
 
@@ -63,7 +59,6 @@ alias ,nonet="sandbox-exec -f ~/no-network.sandbox"
 alias fpp="fpp --non-interactive"
 
 # Officially switching over to neovim
-alias vvim="/usr/local/bin/vim"
 alias vim="nvim"
 alias vi="nvim"
 alias vimdiff='nvim -d'
