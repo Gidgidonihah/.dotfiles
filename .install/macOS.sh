@@ -1097,15 +1097,6 @@ if command -v joplin &> /dev/null; then
 fi
 
 ###############################################################################
-# Icons                                                                    #
-###############################################################################
-echo "🥤   Setting up Icons"
-
-# Change the default MacVim icon
-yes | cp ~/.custom-icons/macvim\ solarized.icns /Applications/MacVim.app/Contents/Resources/MacVim.icns
-touch /Applications/MacVim.app
-
-###############################################################################
 # Screensaver                                                                 #
 ###############################################################################
 echo "🥤   Setting up Screensaver"
