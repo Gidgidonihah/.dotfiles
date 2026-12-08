@@ -34,7 +34,7 @@
     insteadOf = https://github.com
 # TODO @jweir: Disabled for now. `*` turns off git's repo ownership check for every path.
 # Uncomment it, or list specific paths, if "detected dubious ownership" errors come back.
-# Otherwise, delete it if you come across this and have forgotten about it.
+# Otherwise, delete it on or after 2027-02-07.
 # [safe]
 #     directory = *
 
