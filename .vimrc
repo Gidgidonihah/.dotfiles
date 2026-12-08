@@ -130,13 +130,6 @@
     set smartcase " Smart case (case insensitive when until an uppercase letter is typed)
     set fileformat=unix
 
-    " Keep search matches in the middle of the window and pulse the line when moving to them.
-    if has("gui_running")
-        " Only run in the GUI. Doesn't work and simply slows down searching in the terminal
-        nnoremap n n:call PulseCursorLine()<cr>
-        nnoremap N N:call PulseCursorLine()<cr>
-    endif
-
     " store swap files in one of these directories
     set directory=~/.vim/.tmp,~/tmp,/tmp
 
@@ -266,9 +259,6 @@
     syntax enable " Syntax highlighting is the shiz
 
     " Remember where my cursor was last time I was in this file
-    if !has('nvim')
-        set viminfo='10,\"1000,:20,%,n~/.viminfo
-    endif
     autocmd BufReadPost * if line("'\"") > 0|if line("'\"") <= line("$")|exe("norm '\"")|else|exe "norm $"|endif|endif
 
     " Set Filetypes based on extension
@@ -326,11 +316,7 @@
 
     " Enable persistent undo and keep them together in Home
     if has("persistent_undo")
-        if has('nvim')
-            set undodir=~/.undodir-nvim/
-        else
-            set undodir=~/.undodir/
-        endif
+        set undodir=~/.undodir-nvim/
         set undofile
     endif
 " }}}
@@ -339,14 +325,8 @@
 " ## Text and Whitespace {{{
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 
-    " Larger font size for MacVim
-    set guifont=Noto\ Mono\ for\ Powerline:h18
-    if has('nvim')
-        " set guicursor=n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,a:ver1-CocCursorTransparent/lCursor
-        set guicursor=n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20
-    else
-        " # TODO
-    endif
+    " set guicursor=n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20,a:ver1-CocCursorTransparent/lCursor
+    set guicursor=n-v-c-sm:block,i-ci-ve:ver25,r-cr-o:hor20
 
     " Allow wrapping on word boundries
     set linebreak
@@ -477,45 +457,6 @@
             catch /^Vim\%((\a\+)\)\=:E\%(776\|42\):/
             endtry
         endif
-    endfunction
-    " }}}
-
-    " Pulse {{{
-    function! PulseCursorLine()
-        let current_window = winnr()
-
-        windo set nocursorline
-        execute current_window . 'wincmd w'
-
-        setlocal cursorline
-
-        redir => old_hi
-            silent execute 'hi CursorLine'
-        redir END
-        let old_hi = split(old_hi, '\n')[0]
-        let old_hi = substitute(old_hi, 'xxx', '', '')
-
-        hi CursorLine guibg=#3a3a3a
-        redraw
-        sleep 20m
-
-        hi CursorLine guibg=#4a4a4a
-        redraw
-        sleep 30m
-
-        hi CursorLine guibg=#3a3a3a
-        redraw
-        sleep 30m
-
-        hi CursorLine guibg=#2a2a2a
-        redraw
-        sleep 20m
-
-        execute 'hi ' . old_hi
-
-        windo set cursorline
-        execute current_window . 'wincmd w'
-        " TODO Currently this overwrites the end of file notification. That's not helpful
     endfunction
     " }}}
 " }}}
@@ -698,11 +639,7 @@
         endfunction
 
         " Use <c-space> to trigger completion.
-        if has('nvim')
-          inoremap <silent><expr> <c-space> coc#refresh()
-        else
-          inoremap <silent><expr> <c-@> coc#refresh()
-        endif
+        inoremap <silent><expr> <c-space> coc#refresh()
 
         " Make <CR> auto-select the first completion item and notify coc.nvim to
         " format on enter, <cr> could be remapped by other vim plugin
@@ -826,14 +763,6 @@
         nnoremap <silent><nowait> <space>p  :<C-u>CocListResume<CR>
         " ============================================="=
         "
-        if has("gui_running")
-          nnoremap <S-D-{> :tabp<CR>
-          vnoremap <S-D-{> :tabp<CR>
-          inoremap <S-D-{> :tabp<CR>
-          nnoremap <S-D-}> :tabn<CR>
-          vnoremap <S-D-}> :tabn<CR>
-          inoremap <S-D-}> :tabn<CR>
-        endif
     endif
 
     "Remapping FZF to my muscle memory
