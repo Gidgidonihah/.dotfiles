@@ -34,10 +34,5 @@ You may want to copy and use https if you don't have access.
     * https://github.com/adamisntdead/DevMyMac
 - [ ] Be secure
     * https://github.com/drduh/macOS-Security-and-Privacy-Guide
-- [ ] Find a clipboard manager you like at a good price point
-    * https://maccy.app
-    * https://pasteapp.io
-    * https://techpp.com/2022/01/11/best-clipboard-managers-for-mac/#1_Paste_-_Clipboard_Manager
-    * https://www.slant.co/topics/2622/~best-clipboard-managers-for-mac
 - [ ] Make things more awesome
     * https://github.com/iCHAIT/awesome-macOS
