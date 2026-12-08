@@ -527,6 +527,9 @@
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " ## Plugin Settings {{{
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+    " Codeium is off by default. Turn it on for a session with :CodeiumEnable
+    let g:codeium_enabled = v:false
+
     " Codeium keybindings (tab conflicts)
     " Defaults found here: https://github.com/Exafunction/codeium.vim?tab=readme-ov-file#%EF%B8%8F-keybindings
     let g:codeium_no_map_tab = 1
