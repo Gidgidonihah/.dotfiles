@@ -24,9 +24,6 @@
 [submodule ".vim/bundle/bufexplorer"]
     path = .vim/pack/git-plugins/start/bufexplorer
     url = https://github.com/jlanzarotta/bufexplorer
-[submodule ".vim/bundle/salt-vim"]
-    path = .vim/pack/git-plugins/start/salt-vim
-    url = https://github.com/saltstack/salt-vim
 [submodule ".vim/bundle/html5.vim"]
     path = .vim/pack/git-plugins/start/html5.vim
     url = https://github.com/othree/html5.vim
@@ -129,11 +126,6 @@
 [submodule ".vim/pack/git-plugins/start/vim-lark-syntax"]
     path = .vim/pack/git-plugins/start/vim-lark-syntax
     url = https://github.com/lark-parser/vim-lark-syntax
-[submodule ".vim/pack/git-plugins/opt/tree-sitter-go-template"]
-    path = .vim/pack/git-plugins/opt/tree-sitter-go-template
-    url = https://github.com/ngalaiko/tree-sitter-go-template
-
-# Vim-only plugins
 [submodule ".vim/pack/git-plugins/opt/coc.nvim"]
     path = .vim/pack/git-plugins/opt/coc.nvim
     url = https://github.com/neoclide/coc.nvim.git

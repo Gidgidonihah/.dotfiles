@@ -55,7 +55,6 @@ vim -u ~/.vimrc-empty
     + [html5.vim](#html5vim)
     + [phpcomplete.vim](#phpcompletevim)
     + [python.vim](#pythonvim)
-    + [salt-vim](#salt-vim)
     + [SimpylFold](#simpylfold)
     + [typescript-vim](#typescript-vim)
     + [vim-fugitive](#vim-fugitive)
@@ -310,10 +309,6 @@ Improves PHP Completion.
 
 #### [python.vim](https://github.com/vim-scripts/python.vim) (python)
 Adds a few nicities for python dev.
-
-#### [salt-vim](https://github.com/saltstack/salt-vim) (salt)
-Adds syntax highlighting for YAML + Jinja files and
-other nicities in sls files.
 
 #### [SimpylFold](https://github.com/tmhedberg/SimpylFold) (python)
 Makes folding in python, super easy.
