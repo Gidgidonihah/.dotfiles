@@ -16,8 +16,6 @@ source ~/.vimrc
 " TODO:
 " - [ ] don't load all plugins at start. Load them as needed. e.g. rails only needed if
 "       ruby code. phpcomplete.vim only if php. vim-go if go etc.
-" - [ ] Drop solarized in favor of a monokai based on solarized
-"       https://github.com/chriskempson/base16
 " - [ ] Use bg=dark/light based on os sytem setting
 "       https://www.reddit.com/r/vim/comments/kchos2/macos_autoset_background/
 " - [ ] investigate plugins below

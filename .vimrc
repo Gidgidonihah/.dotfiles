@@ -885,7 +885,6 @@
     nnoremap <leader>fa :Git add %<CR>
 
     " vimdiff settings
-    " TODO: remap <C-j> and <C-k>
     if &diff
       nnoremap <expr> <C-J> ']c'
       nnoremap <expr> <C-K> '[c'
