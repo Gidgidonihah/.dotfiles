@@ -77,17 +77,10 @@ BREW_PKGS=(
     "yap" # CLI transcription tool
     "yarn" # JS package manager
 
-    "watchman" # Used by coc-pyright
-
     # Casks
-    "homebrew/cask/aerial" # AppleTV Aerial Screensaver - Needed? Directly replaced by MacOS
-    "homebrew/cask/base" # SQLite 3 database App
-    "homebrew/cask/bloop" # AI Code search engine
-    "homebrew/cask/google-cloud-sdk" # Manage Google Cloud
     "homebrew/cask/iterm2" # A better MacOS Terminal
     "homebrew/cask/sequel-pro" # MySQL/MariaDB database management platform
     "homebrew/cask/vimr" # GUI for the Neovim text editor
-    "homebrew/cask/visual-studio-code" # Open-source code editor
     "homebrew/cask/slite" # Team communication and collaboration software
     "homebrew/cask/fellow" # Collaborative meeting agendas, notes, and action items
     "homebrew/cask/docker" # Docker CE

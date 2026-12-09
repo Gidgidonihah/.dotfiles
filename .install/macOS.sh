@@ -953,7 +953,6 @@ defaults write com.surteesstudios.Bartender "bartender.storedPositions" -dict \
   "com.apple.systemuiserver-Siri" -int 89 \
   "com.davidcaddy.bartunes-Item-0" -int 288 \
   "com.dustinsenos.littleipsum-Item-0" -int 377 \
-  "com.flexibits.fantastical2.mac-Fantastical" -int "196.80078125" \
   "com.getdropbox.dropbox-Item-0" -int 307 \
   "com.incident57.Muzzle-Item-0" -int 333 \
   "io.sipapp.Sip-paddle-Item-0" -int 336 \
@@ -973,17 +972,6 @@ defaults write com.manytricks.Moom "Keyboard Controls" -dict \
   "Key Code" -int 126 \
   "Modifier Flags" -int 11665674 \
   "Visual Representation" -string '\\U21e7\\U2318\\U2191'
-
-###############################################################################
-# Fantastical                                                                 #
-###############################################################################
-echo "🥤   Setting up Fantastical"
-
-# Set font size to small
-defaults write com.flexibits.fantastical2.mac ListTextSize -int 3
-
-# Hide the dock icon
-defaults write com.flexibits.fantastical2.mac HideDockIcon -bool true
 
 ###############################################################################
 # Google Chrome & Google Chrome Canary                                        #
@@ -1078,27 +1066,6 @@ if command -v joplin &> /dev/null; then
 fi
 
 ###############################################################################
-# Screensaver                                                                 #
-###############################################################################
-echo "🥤   Setting up Screensaver"
-
-# Set default screen saver to Aerial
-HARDWARE_UUID=$(ioreg -d2 -c IOPlatformExpertDevice | awk -F\" '/IOPlatformUUID/{print $(NF-1)}')
-defaults -currentHost write com.apple.screensaver moduleDict -dict-add moduleName Aerial path "${HOME}/Library/Screen Savers/Aerial.save" type 0
-plutil -replace differentDisplays -bool 1 "${HOME}/Library/Preferences/ByHost/com.JohnCoates.Aerial.${HARDWARE_UUID}.plist"
-
-###############################################################################
-# Fantastical 2                                                               #
-###############################################################################
-echo "🥤   Setting up Fantastical"
-
-# Hide dock icon
-defaults write com.flexibits.fantastical2.mac HideDockIcon -bool true
-
-# Show menu bar icon
-defaults write com.flexibits.fantastical2.mac HideStatusItem -bool false
-
-###############################################################################
 # Kill affected applications                                                  #
 ###############################################################################
 echo "🥤   Setting up UI/UX"
@@ -1110,7 +1077,6 @@ for app in "Activity Monitor" \
   "cfprefsd" \
   "Contacts" \
   "Dock" \
-  "Fantastical 2" \
   "Finder" \
   "Google Chrome" \
   "Mail" \
@@ -1132,7 +1098,7 @@ echo "Done. Note that some of these changes will require a logout/restart to tak
 echo "🥤   Setting up Startup"
 
 for APP in "Choosy" "BarTunes" "Muzzle" "Rocket" "Moom"; do
-    # TODO: don't prompt if not installed.
+    [ -d "/Applications/$APP.app" ] || continue
     confirm_to_continue "Please ensure that $APP is set to start at login"
 done
 

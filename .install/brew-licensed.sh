@@ -7,10 +7,8 @@ LICENSED_PKGS=(
     "homebrew/cask/bartender"
     "homebrew/cask/choosy"
     "homebrew/cask/devutils"
-    "homebrew/cask/fantastical"
     "homebrew/cask/paw"
     "homebrew/cask/rocket"
-    "homebrew/cask/transmit4"
 )
 
 
@@ -29,8 +27,3 @@ if [[ " ${selected_packages[*]} " =~ " dropbox " ]]; then
     confirm_to_continue "Is Dropbox syncing?"
 fi
 
-if [[ " ${selected_packages[*]} " =~ " fantastical " ]]; then
-    enter_to_continue "Please add your accounts to Fantastical (private, personal, professional, work, etc.)"
-    open /Applications/Fantastical\ 2.app
-    confirm_to_continue "Is Fantastical syncing?"
-fi
