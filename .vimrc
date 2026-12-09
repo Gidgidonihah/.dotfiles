@@ -39,11 +39,6 @@
 "
 "   Remember to run `:Helptags` to generate helptags from installed bundles
 "
-"   BufExplorer:
-"       <leader>be - Open a buffer from a list of buffers in a buffer
-"       <leader>bs - hSplit Open a buffer from a list of buffers in a buffer
-"       <leader>bt - Toggle (Close/Open) a buffer from a list of buffers in a buffer
-"       <leader>bv - vSplit Open a buffer from a list of buffers in a buffer
 "   LoremIpsum:
 "       :Loremipsum[!] [WORDCOUNT] [PARAGRAPH_TEMPLATE] [PREFIX POSTFIX] - Insert some random text.
 "       :Loreplace [REPLACEMENT] [PREFIX] [POSTFIX] - Replace the random text with something else or simply remove it.
