@@ -118,7 +118,7 @@
     path = .vim/pack/git-plugins/start/vim-fold-rspec
     url = https://github.com/rlue/vim-fold-rspec.git
 [submodule ".vim/pack/git-plugins/start/codeium.vim"]
-    path = .vim/pack/git-plugins/start/codeium.vim
+    path = .vim/pack/git-plugins/opt/codeium.vim
     url = https://github.com/Exafunction/codeium.vim
 [submodule ".vim/pack/git-plugins/start/vim-lark-syntax"]
     path = .vim/pack/git-plugins/start/vim-lark-syntax

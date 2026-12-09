@@ -213,7 +213,7 @@ Search with git grep and other tools. `<leader>x` searches for the word under th
 Work with git from within vim.
 
 #### [codeium.vim](https://github.com/Exafunction/codeium.vim) (general)
-AI completion. Off by default, turn it on with `:CodeiumEnable`.
+AI completion. It's in `opt/`, so load it for a session with `:packadd codeium.vim`.
 
 #### [commentary](https://github.com/tpope/vim-commentary) (general)
 Comment and uncomment lines with `gc`.

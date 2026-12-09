@@ -527,13 +527,11 @@
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " ## Plugin Settings {{{
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-    " Codeium is off by default. Turn it on for a session with :CodeiumEnable
-    let g:codeium_enabled = v:false
-
+    " Codeium is in opt/, so it's off until loaded for a session with :packadd codeium.vim
     " Codeium keybindings (tab conflicts)
     " Defaults found here: https://github.com/Exafunction/codeium.vim?tab=readme-ov-file#%EF%B8%8F-keybindings
     let g:codeium_no_map_tab = 1
-    imap <script><silent><nowait><expr> <C-i> codeium#Accept()
+    imap <script><silent><nowait><expr> <C-i> exists('g:loaded_codeium') ? codeium#Accept() : "\<C-i>"
 
     " Point the taglist plugin to the ctags executable
     " let Tlist_Ctags_Cmd = '/usr/bin/ctags'
