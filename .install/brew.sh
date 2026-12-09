@@ -25,7 +25,7 @@ BREW_PKGS=(
     "awscli" # Official Amazon AWS command-line interface
     "bat" # A better cat
     "colordiff" # Color-highlighted diff(1) output
-    "ctags" # Generate tags found in source files
+    "universal-ctags" # Generate tags found in source files
     "entr" # Run arbitrary commands when files change
     "fd" # Simple, fast and user-friendly alternative to find
     "fpp" # Facebook Path Picker
