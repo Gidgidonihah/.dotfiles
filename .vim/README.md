@@ -218,9 +218,6 @@ AI completion. It's in `opt/`, so load it for a session with `:packadd codeium.v
 #### [commentary](https://github.com/tpope/vim-commentary) (general)
 Comment and uncomment lines with `gc`.
 
-#### [bufexplorer](https://github.com/jlanzarotta/bufexplorer) (general)
-A list of open buffers to switch between.
-
 #### [FastFold](https://github.com/Konfekt/FastFold) (general)
 Makes computing folds faster.
 
