@@ -7,9 +7,6 @@
 [submodule ".oh-my-zsh"]
     path = .oh-my-zsh
     url = https://github.com/robbyrussell/oh-my-zsh.git
-[submodule ".oh-my-zsh-custom/plugins/notify"]
-    path = .oh-my-zsh-custom/plugins/notify
-    url = https://github.com/marzocchi/zsh-notify.git
 [submodule ".oh-my-zsh-custom/themes/powerlevel10k"]
     path = .oh-my-zsh-custom/themes/powerlevel10k
     url = https://github.com/romkatv/powerlevel10k.git

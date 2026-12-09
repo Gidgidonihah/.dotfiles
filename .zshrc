@@ -35,7 +35,6 @@ DISABLE_UNTRACKED_FILES_DIRTY="true"
 plugins=(
   # TODO:
   # fancy-ctrl-z  # TODO @jweir: why is this not working? I WANT it!
-  # notify # TODO @jweir: perhaps try built in bgnotify instead?
 
   # Trying out
   frum # Ruby version manager
