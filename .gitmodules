@@ -75,9 +75,6 @@
 [submodule ".vim/bundle/vim-table-mode"]
     path = .vim/pack/git-plugins/start/vim-table-mode
     url = https://github.com/dhruvasagar/vim-table-mode.git
-[submodule ".vim/bundle/vim-markdown"]
-    path = .vim/pack/git-plugins/start/vim-markdown
-    url = https://github.com/plasticboy/vim-markdown.git
 [submodule ".vim/bundle/swift.vim"]
     path = .vim/pack/git-plugins/start/swift.vim
     url = https://github.com/keith/swift.vim.git
@@ -135,6 +132,9 @@
 [submodule ".vim/pack/git-plugins/opt/mini.nvim"]
     path = .vim/pack/git-plugins/opt/mini.nvim
     url = https://github.com/echasnovski/mini.nvim
+[submodule ".vim/pack/git-plugins/opt/render-markdown.nvim"]
+    path = .vim/pack/git-plugins/opt/render-markdown.nvim
+    url = https://github.com/MeanderingProgrammer/render-markdown.nvim.git
 
 # Vim/Nvim Colorschemes
 [submodule ".vim/pack/colorschemes/start/base16-nvim"]

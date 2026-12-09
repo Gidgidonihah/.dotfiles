@@ -282,8 +282,11 @@ Swift syntax and indentation.
 #### [vim-gdscript3](https://github.com/calviken/vim-gdscript3) (godot game development)
 Adds syntax highlighting and completion for GDScript.
 
-#### [vim-markdown](https://github.com/preservim/vim-markdown) (markdown)
-Markdown syntax highlighting and folding.
+#### [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) (markdown, Neovim)
+Renders markdown in the buffer: headings, lists, checkboxes, tables, code blocks and
+callouts. The line under the cursor shows raw text. Toggle it with `<leader>md`.
+Neovim's built-in markdown support adds `gO` for an outline of the headings (like a
+table of contents) and `]]`/`[[` to jump between headings.
 
 #### [vim-table-mode](https://github.com/dhruvasagar/vim-table-mode) (markdown)
 Makes dealing with markdown tables super simple and NOT a nightmare.

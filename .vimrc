@@ -208,14 +208,6 @@
 
         " Open the current markdown file in MacDown
         nnoremap <silent> <leader>emd :!open -a Typewriter %:p<CR>
-        " TODO @jweir: set this up, but also when run, set up an autocmd to kill it when
-        " vim exists
-        " nnoremap <silent> <leader>smd :!grip . > /dev/null 2>&1 &; open http://localhost:6419<CR>
-        "augroup autocom
-        "    autocmd!
-        "    "executes the command on quit
-        "     autocmd VimLeave *.md !ps aux | grep -i grip | grep -v grep | awk '{ print $2 }' | xargs kill
-        "augroup END
 
         " Highlight conflict markers
         match ErrorMsg '^\(<\||\|=\|>\)\{7\}\([^=].\+\)\?$'
@@ -554,6 +546,10 @@
         packadd indent-blankline.nvim
         lua require("user.indent-blankline")
         map <leader>ig  :IBLToggle<CR>
+
+        packadd render-markdown.nvim
+        lua require("user.render-markdown")
+        map <leader>md :RenderMarkdown toggle<CR>
 
         " =====================================================
         " Some servers have issues with backup files, see #649.

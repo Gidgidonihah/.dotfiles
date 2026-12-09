@@ -15,6 +15,7 @@ require'nvim-treesitter.configs'.setup {
     "json5",
     "lua",
     "markdown",
+    "markdown_inline",
     "mermaid",
     "nginx",
     "python",
