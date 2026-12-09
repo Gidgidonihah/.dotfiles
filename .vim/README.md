@@ -1,9 +1,16 @@
 # VIM notes
 
-Generic vim has none of the nicieties, but with all the power. For example, opening HUGE files isn't a problem.
-If you have a vimrc set up, you can start fresh by providing a differnt vimrc file:
+Below are some notes I made when going through my vim config years ago with a co-worker.
+They undoubtedly are outdated, but I wanted to keep them around. I'd actually love to turn
+this into a sharpen the saw talk, but maybe one day. Meantime, here are the notes.
+
+I use Neovim now. `~/.config/nvim/init.vim` sources `~/.vimrc`, and the plugins live in
+`~/.vim/pack/`, so most of these notes still apply.
+
+Vim with no config has none of the niceties, but all of the power. For example, opening
+HUGE files isn't a problem. To start without my config:
 ```
-vim -u ~/.vimrc-empty
+nvim --clean
 ```
 
 <!-- toc -->
@@ -28,39 +35,12 @@ vim -u ~/.vimrc-empty
 - [Plugins](#plugins)
   * [Installation](#installation)
   * [General Usage Plugins](#general-usage-plugins)
-    + [ctrlp.vim](#ctrlpvim)
-    + [YouCompleteMe](#youcompleteme)
-    + [ale](#ale)
-    + [vim-airline](#vim-airline)
-    + [vim-airline-themes](#vim-airline-themes)
-    + [vim-indent-guides](#vim-indent-guides)
-    + [FastFold](#fastfold)
-    + [LargeFile](#largefile)
-    + [dracula-theme](#dracula-theme)
-    + [editorconfig-vim](#editorconfig-vim)
-    + [loremipsum](#loremipsum)
-    + [shuffle.vim](#shufflevim)
-    + [taglist.vim](#taglistvim)
-    + [undotree](#undotree)
-    + [vim-colors-solarized](#vim-colors-solarized)
-    + [vim-repeat](#vim-repeat)
-    + [vim-surround](#vim-surround)
   * [Domain Specific Plugins](#domain-specific-plugins)
-    + [csscomplete.vim](#csscompletevim)
-    + [csv.vim](#csvvim)
-    + [html5.vim](#html5vim)
-    + [phpcomplete.vim](#phpcompletevim)
-    + [python.vim](#pythonvim)
-    + [salt-vim](#salt-vim)
-    + [SimpylFold](#simpylfold)
-    + [typescript-vim](#typescript-vim)
-    + [vim-fugitive](#vim-fugitive)
-    + [vim-gdscript3](#vim-gdscript3)
-    + [vim-javascript](#vim-javascript)
-    + [vim-jsx](#vim-jsx)
-    + [vim-sort-imports](#vim-sort-imports)
-    + [vim-table-mode](#vim-table-mode)
+  * [Colorschemes](#colorschemes)
 - [Other topics to cover](#other-topics-to-cover)
+  * [Marks](#marks)
+  * [Macros](#macros)
+  * [Other](#other)
 - [My Vim Config](#my-vim-config)
 
 <!-- tocstop -->
@@ -156,7 +136,7 @@ vi <path to file 1> <path to file 2> …
 
 ### They act like tabs.
 If you use my setup (plugin: vim-airline), they actually show up AS tabs.
-They can be FuzzyFound with ctrlp. `:ls` will show open buffers.
+They can be fuzzy found with fzf (`<leader>T`). `:ls` will show open buffers.
 With the right settings you can switch between them without saving and they keep a history.
 `:e <path to file>`
 `:b3`
@@ -182,82 +162,70 @@ There are of course different tools for this.
 ## Plugins
 
 ### Installation
-Plugins are installed with vim's native package manager.
-Makes installation of plugins SUPER easy.
-For example, I installed the vim-test plugin with the following command
+Plugins are installed with vim's native package manager, as git submodules.
+Plugins in `start/` load automatically. Plugins in `opt/` load only when `.vimrc` runs
+`packadd` on them, which is how the Neovim-only plugins are loaded.
+For example, I installed the vim-test plugin with:
 ```
-cd .vim/pack/git-plugins/start
-git submoule add https://github.com/vim-test/vim-test.git
+cd ~/.vim/pack/git-plugins/start
+git submodule add https://github.com/vim-test/vim-test.git
 ```
 
 ### General Usage Plugins
 
-If I had to pick my 5 favorite plugins, they would be:
-* ctrlp
-* YouCompleteMe
-* ale
-* vim-airline
-* as a distant 5th, vim-indent-guides
+#### [fzf.vim](https://github.com/junegunn/fzf.vim) (general)
+Fuzzy find files, buffers, lines and more. `Ctrl-p` finds files, `<leader>T` finds open
+buffers.
 
-#### [ctrlp.vim](https://github.com/ctrlpvim/ctrlp.vim) (general)
-The best vim plugin out there IMO. Fuzzy find files in your CWD or your open buffers.
-Basically, it works like this:
-1. Open vim
-2. Remember that your file is somewhere inside a directory called include
-3. Remember that the file you want is called something like `doodad.py`
-4. Invoke CtrlP
-5. Type `incddoda` and hit enter
-6. Your file will be opened
+#### [coc.nvim](https://github.com/neoclide/coc.nvim) (general, Neovim)
+Completion, go to definition and other language server features.
 
-You can also fuzzy find open buffers by invoking `CtrlPBuffer`.
-Will parse your entire tree from the CWD. Can be set to parse the tree from the nearest ancestor that contains
-source code revision directories (.git, .gh, .svn). In other words navigate to anywhere within your repo and use
-CtrlP to fuzzy find any other file within your repo.
-
-#### [YouCompleteMe](https://github.com/Valloric/YouCompleteMe) (general)
-THE completion engine for Vim. A _real_ *PITA* to install, but *totally* worth it.
-![YouCompleteMe in action](https://camo.githubusercontent.com/1f3f922431d5363224b20e99467ff28b04e810e2/687474703a2f2f692e696d6775722e636f6d2f304f50346f6f642e676966)
-
-#### [ale](https://github.com/w0rp/ale) (general)
+#### [ale](https://github.com/dense-analysis/ale) (general)
 Asynchronous linting and syntax checking.
 Lints your file and checks syntax without getting in your way.
-I used to use syntastic, but it's synchronous and gets in your way.
-Ale is better!
-![ALE](https://raw.githubusercontent.com/w0rp/ale/master/img/example.gif)
 
 #### [vim-airline](https://github.com/vim-airline/vim-airline) (general)
-Awesome little status and tabline.
-Adds a status bar at the bottom. Easily configured to show the information you want.
-![airline demo](https://github.com/vim-airline/vim-airline/wiki/screenshots/demo.gif)
-
-Adds a tab bar at the top of vim when working with buffers.
-![tabline](https://f.cloud.github.com/assets/306502/1072623/44c292a0-1495-11e3-9ce6-dcada3f1c536.gif)
-
-Setup includes also installing `vim-airline-themes` as well as
-[installing a patched powerline font](https://github.com/vim-airline/vim-airline#integrating-with-powerline-fonts).
+A status line at the bottom, and a tab line at the top that shows open buffers.
+Easily configured to show the information you want.
 
 #### [vim-airline-themes](https://github.com/vim-airline/vim-airline-themes) (general)
-Themes for the airline plugin. I use `simple`
+Themes for the airline plugin. I use `simple`.
 
-#### [vim-indent-guides](https://github.com/nathanaelkane/vim-indent-guides) (general)
+#### [indent-blankline.nvim](https://github.com/lukas-reineke/indent-blankline.nvim) (general, Neovim)
 Shows indentation levels.
-Can be toggled on/off. By default: `<leader>ig`
-![Indentation Guides](http://i.imgur.com/ONgoj.png)
+
+#### [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter) (general, Neovim)
+Treesitter-based syntax highlighting.
+
+#### [mini.nvim](https://github.com/echasnovski/mini.nvim) (general, Neovim)
+A collection of small, independent modules.
+
+#### [toggleterm.nvim](https://github.com/akinsho/toggleterm.nvim) (general, Neovim)
+A terminal you can toggle open and closed. vim-test runs tests in it.
+
+#### [vim-test](https://github.com/vim-test/vim-test) (general)
+Run tests from vim. `tn` runs the nearest test, `tf` runs the file.
+
+#### [vim-grepper](https://github.com/mhinz/vim-grepper) (general)
+Search with git grep and other tools. `<leader>x` searches for the word under the cursor.
+
+#### [vim-fugitive](https://github.com/tpope/vim-fugitive) (git)
+Work with git from within vim.
+
+#### [codeium.vim](https://github.com/Exafunction/codeium.vim) (general)
+AI completion. Off by default, turn it on with `:CodeiumEnable`.
+
+#### [commentary](https://github.com/tpope/vim-commentary) (general)
+Comment and uncomment lines with `gc`.
+
+#### [bufexplorer](https://github.com/jlanzarotta/bufexplorer) (general)
+A list of open buffers to switch between.
 
 #### [FastFold](https://github.com/Konfekt/FastFold) (general)
 Makes computing folds faster.
 
 #### [LargeFile](https://github.com/vim-scripts/LargeFile) (general)
 Makes working with large files in vim supposedly faster.
-
-#### [dracula-theme](https://github.com/dracula/vim) (general)
-A dark theme for Vim.
-![Screenshot](https://draculatheme.com/assets/img/screenshots/vim.png)
-
-#### [editorconfig-vim](https://github.com/editorconfig/editorconfig-vim) (general)
-Reads and respects [EditorConfig](https://editorconfig.org) files.
-EditorConfig helps maintain consistent coding styles for multiple developers
-working on the same project across various editors and IDEs.
 
 #### [loremipsum](https://github.com/vim-scripts/loremipsum) (general)
 A dummy text generator.
@@ -266,24 +234,22 @@ A dummy text generator.
 Do a random shuffle of lines.
 
 #### [taglist.vim](https://github.com/vim-scripts/taglist.vim) (general)
-Source code brower.
-![taglist](http://vim-taglist.sourceforge.net/images/taglist_php.gif)
+Source code browser. Toggle it with `F3` or `Ctrl-t`.
 
 #### [undotree](https://github.com/mbbill/undotree) (general)
 Visual tree for undo history. Because vim keeps your undo/redo history as a tree,
 you can redo things after you've undone them and gone down a different branch.
+Toggle it with `F5`.
 
-![UndoTree Screenshot](https://camo.githubusercontent.com/56430626a5444ea2f0249d71f9288775277c7f5d/68747470733a2f2f73697465732e676f6f676c652e636f6d2f736974652f6d6262696c6c2f756e646f747265655f6e65772e706e67)
-
-#### [vim-colors-solarized](https://github.com/altercation/vim-colors-solarized) (general)
-A Solarized colorscheme for Vim
+#### [vim-minimap](https://github.com/severin-lemaignan/vim-minimap) (general)
+A minimap of the current buffer.
 
 #### [vim-repeat](https://github.com/tpope/vim-repeat) (general)
 Allows repeating plugin maps with `.`.
 I installed it for use with vim-surround.
 
 #### [vim-surround](https://github.com/tpope/vim-surround) (general)
-Makes changing surrounding characters easy. Quickly change a `'` to a `"` surrounding a word or sentace with 3 keypresses.
+Makes changing surrounding characters easy. Quickly change a `'` to a `"` surrounding a word or sentence with 3 keypresses.
 Or braces to brackets. Spaces or no spaces. Even wrap html tags around things.
 
 
@@ -293,48 +259,63 @@ Or braces to brackets. Spaces or no spaces. Even wrap html tags around things.
 Up to date CSS completion.
 
 #### [csv.vim](https://github.com/chrisbra/csv.vim) (csv)
-Makes working with CSVs a touch nicer:
-![Screenshot](http://www.256bit.org/~chrisbra/csv.gif)
+Makes working with CSVs a touch nicer.
 
 #### [html5.vim](https://github.com/othree/html5.vim) (html)
 HTML5 and inline SVG omnicomplete function, indent and syntax for Vim
 
-#### [phpcomplete.vim](https://github.com/shawncplus/phpcomplete.vim) (php)
-Improves PHP Completion.
-
 #### [python.vim](https://github.com/vim-scripts/python.vim) (python)
-Adds a few nicities for python dev.
-
-#### [salt-vim](https://github.com/saltstack/salt-vim) (salt)
-Adds syntax highlighting for YAML + Jinja files and
-other nicities in sls files.
+Adds a few niceties for python dev.
 
 #### [SimpylFold](https://github.com/tmhedberg/SimpylFold) (python)
 Makes folding in python, super easy.
 
-#### [typescript-vim](https://github.com/leafgarland/typescript-vim) (typescript)
-Adds Typescript syntax highlighting.
-
-#### [vim-fugitive](https://github.com/tpope/vim-fugitive) (git)
-Work with git from within vim.
-
-#### [vim-gdscript3](https://github.com/calviken/vim-gdscript3) (godot game developement)
-Adds syntax highlighting and completion for GDScript.
+#### [vim-fold-rspec](https://github.com/rlue/vim-fold-rspec) (ruby)
+Folding for RSpec files.
 
 #### [vim-javascript](https://github.com/pangloss/vim-javascript) (javascript)
 Improved javascript indentation and syntax support.
 
-#### [vim-jsx](https://github.com/mxw/vim-jsx) (javascript)
-Adds syntax highlighting for JSX.
+#### [vim-go](https://github.com/fatih/vim-go) (go)
+Go development support.
 
-#### [vim-sort-imports](https://github.com/ruanyl/vim-sort-imports) (javascript)
-Uses import-sort to sort javascript imports. Similar to iSort.
+#### [swift.vim](https://github.com/keith/swift.vim) (swift)
+Swift syntax and indentation.
+
+#### [vim-gdscript3](https://github.com/calviken/vim-gdscript3) (godot game development)
+Adds syntax highlighting and completion for GDScript.
+
+#### [vim-markdown](https://github.com/preservim/vim-markdown) (markdown)
+Markdown syntax highlighting and folding.
 
 #### [vim-table-mode](https://github.com/dhruvasagar/vim-table-mode) (markdown)
 Makes dealing with markdown tables super simple and NOT a nightmare.
 
-Many other plugins not listed here are installed. Check the .gitmodules (or
-`.vim/pack/git-plugins/start`) to see which.
+#### [vim-terraform](https://github.com/hashivim/vim-terraform) (terraform)
+Terraform syntax highlighting.
+
+#### [vim-toml](https://github.com/cespare/vim-toml) (toml)
+TOML syntax highlighting.
+
+#### [vim-dbml](https://github.com/jidn/vim-dbml) (dbml)
+DBML syntax highlighting.
+
+#### [vim-lark-syntax](https://github.com/lark-parser/vim-lark-syntax) (lark)
+Syntax highlighting for Lark grammars.
+
+#### [vim-plist](https://github.com/darfink/vim-plist) (plist)
+Read and write macOS property list files, binary ones included.
+
+### Colorschemes
+
+[nebulous.nvim](https://github.com/Yagua/nebulous.nvim) is the active one, set in
+`~/.vim/lua/user/colorscheme.lua`. These are installed too:
+[base16-nvim](https://github.com/RRethy/base16-nvim),
+[dracula.nvim](https://github.com/Mofiqul/dracula.nvim),
+[monokai.nvim](https://github.com/tanvirtin/monokai.nvim),
+[onedarkpro.nvim](https://github.com/olimorris/onedarkpro.nvim),
+[sonokai](https://github.com/sainnhe/sonokai) and
+[vim-colors-solarized](https://github.com/altercation/vim-colors-solarized).
 
 ## Other topics to cover
 
@@ -348,6 +329,29 @@ Many other plugins not listed here are installed. Check the .gitmodules (or
 * ~ will change case
 * My personal vim config
 * Piping into vim
+* marks
+* macros
+
+### Marks
+
+You can mark a spot in your file to be able to come back to real easy like. m+mark name
+(i.e. ma ) will mark the location of the cursor. Navigate, do other things, the hit 'a and
+you’ll be back at your mark.
+
+### Macros
+
+The other thing that I use every once in a while is macros. With `.` you can redo the last
+command, but if you want to redo the last several commands together, that would be a
+macro.
+
+### Other
+
+Also, with vim if you want to open a file and jump to a specific line:
+```sh
+vim path/to/example.omg +123
+```
+Will open example.omg and your cursor will be on line 123
+
 
 ## My Vim Config
 
