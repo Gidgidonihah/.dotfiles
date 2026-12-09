@@ -36,9 +36,6 @@ plugins=(
   # TODO:
   # fancy-ctrl-z  # TODO @jweir: why is this not working? I WANT it!
 
-  # Trying out
-  frum # Ruby version manager
-
   # Removed, but want a reference for now
   # pyenv
 

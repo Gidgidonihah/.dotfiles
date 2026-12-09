@@ -6,7 +6,6 @@ echo "🥤   Installing licensed packages"
 LICENSED_PKGS=(
     "homebrew/cask/bartender"
     "homebrew/cask/choosy"
-    "homebrew/cask/dash" # TODO @jweir: needs to be installed with cask
     "homebrew/cask/devutils"
     "homebrew/cask/fantastical"
     "homebrew/cask/paw"

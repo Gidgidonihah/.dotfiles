@@ -1067,24 +1067,6 @@ echo "🥤   Setting up wipr"
 defaults write com.giorgiocalderolla.Wipr-Mac enable_login_item -int 1
 
 ###############################################################################
-# Dash.app                                                                    #
-###############################################################################
-echo "🥤   Setting up Dash"
-
-# Set up syncing
-defaults write com.kapeli.dashdoc snippetSQLPath -string "${HOME}/Library/Mobile Documents/com~apple~CloudDocs/App Sync/Dash/Snippets.dash";
-defaults write com.kapeli.dashdoc syncFolderPath -string "${HOME}/Library/Mobile Documents/com~apple~CloudDocs/App Sync/Dash";
-
-# Start at login
-defaults write com.kapeli.dashdoc shouldStartAtLogin -bool true
-
-# Hide from dock
-defaults write com.kapeli.dashdoc showInDock -bool false
-
-# Show menu bar icon
-defaults write com.kapeli.dashdoc shouldShowStatusIcon -bool false
-
-###############################################################################
 # Joplin                                                                      #
 ###############################################################################
 
@@ -1149,7 +1131,7 @@ echo "Done. Note that some of these changes will require a logout/restart to tak
 ###############################################################################
 echo "🥤   Setting up Startup"
 
-for APP in "Choosy" "BarTunes" "Dash" "Muzzle" "Rocket" "Moom"; do
+for APP in "Choosy" "BarTunes" "Muzzle" "Rocket" "Moom"; do
     # TODO: don't prompt if not installed.
     confirm_to_continue "Please ensure that $APP is set to start at login"
 done

@@ -17,7 +17,6 @@ REQUIRED_PKGS=(
     "node" # JS Engine
     "pinentry-mac" # Pinentry for GPG on Mac
     "python" # Python programming language
-    "frum" # Ruby version manager. Required because it's part of shell startup
     "virtualenvwrapper" # Required because it's part of shell startup
 )
 brew install ${REQUIRED_PKGS[@]}
