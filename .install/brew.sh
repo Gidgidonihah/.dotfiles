@@ -25,6 +25,7 @@ BREW_PKGS=(
     "awscli" # Official Amazon AWS command-line interface
     "bat" # A better cat
     "colordiff" # Color-highlighted diff(1) output
+    "dockutil" # Manage Dock items from the command line
     "universal-ctags" # Generate tags found in source files
     "entr" # Run arbitrary commands when files change
     "fd" # Simple, fast and user-friendly alternative to find
@@ -49,6 +50,7 @@ BREW_PKGS=(
     "iredis" # Redis CLI replacement
     "jq" # Command-line JSON processor
     "jsonlint" # JSON validator
+    "k9s" # Terminal UI for Kubernetes
     "kubectx" # Switch between kubectl contexts easily
     "kubernetes-cli" # ... k8s CLI
     "litecli" # SQLite CLI
@@ -78,12 +80,18 @@ BREW_PKGS=(
     "yarn" # JS package manager
 
     # Casks
+    "homebrew/cask/1password" # Password manager
+    "homebrew/cask/bambu-studio" # Slicer for Bambu Lab 3D printers
+    "homebrew/cask/chatgpt" # OpenAI's desktop app
+    "homebrew/cask/claude" # Anthropic's desktop app
     "homebrew/cask/iterm2" # A better MacOS Terminal
+    "homebrew/cask/privadovpn" # VPN
+    "homebrew/cask/slack" # Team chat
+    "homebrew/cask/tailscale-app" # Private network between my devices
     "homebrew/cask/sequel-pro" # MySQL/MariaDB database management platform
     "homebrew/cask/vimr" # GUI for the Neovim text editor
     "homebrew/cask/slite" # Team communication and collaboration software
     "homebrew/cask/fellow" # Collaborative meeting agendas, notes, and action items
-    "homebrew/cask/docker" # Docker CE
     "homebrew/cask/notion-calendar" # Calendar for professionals and teams
     "homebrew/cask/zoom" # Calendar for professionals and teams
     ## Browsers
@@ -123,3 +131,9 @@ multi_select_from_list "${BREW_PKGS[@]}"
 
 echo "🥤   Installing: ${selected_packages[@]}"
 brew install ${selected_packages[@]}
+
+if [[ " ${selected_packages[*]} " =~ "1password " ]]; then
+    open /Applications/1Password.app
+    enter_to_continue "Please sign in to 1Password and install the browser extensions"
+    confirm_to_continue "Have you installed the 1password browser plugins?"
+fi

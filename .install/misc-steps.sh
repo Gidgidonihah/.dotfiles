@@ -29,20 +29,25 @@ confirm "Would you like to set up a homebrew github token?" && request_github_to
 confirm "Would you like to set up a gren (github-tools/github-release-notes) github token?" && request_github_token 'gren' 'repo'
 
 # Install fonts
-find ${HOME}/Library/Mobile\ Documents/com~apple~CloudDocs/Fonts -name "*.icloud"  | tr \\n \\0 | xargs -0 brctl download
+FONT_DIR="${HOME}/Library/Mobile Documents/com~apple~CloudDocs/Fonts"
+find "$FONT_DIR" -name "*.icloud" | tr \\n \\0 | xargs -0 brctl download
 curl -fL https://raw.githubusercontent.com/powerline/fonts/master/NotoMono/Noto%20Mono%20for%20Powerline.ttf -o ~/Library/Fonts/Noto\ Mono\ for\ Powerline.ttf
 curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/MesloLGS%20NF%20Regular.ttf -o ~/Library/Fonts/MesloLGS\ NF\ Regular.ttf
 curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/MesloLGS%20NF%20Bold.ttf -o ~/Library/Fonts/MesloLGS\ NF\ Bold.ttf
 curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/MesloLGS%20NF%20Italic.ttf -o ~/Library/Fonts/MesloLGS\ NF\ Italic.ttf
 curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/MesloLGS%20NF%20Bold%20Italic.ttf -o ~/Library/Fonts/MesloLGS\ NF\ Bold\ Italic.ttf
 
-# TODO: would be nice to smartly loop and check for existing .icloud files, but I don't have time to work that out right now.
-# Something like:
-# while ls ${HOME}/Library/Mobile\ Documents/com~apple~CloudDocs/Fonts/.*.icloud &> /dev/null; do
-# sleep 1
-# if > 120 seconds, break
-# done
-sleep 30
-cp ${HOME}/Library/Mobile\ Documents/com~apple~CloudDocs/Fonts/* ${HOME}/Library/Fonts/
+# Wait (up to 2 minutes) for iCloud to replace the .icloud placeholders with the fonts
+for _ in $(seq 120); do
+  [ -z "$(find "$FONT_DIR" -name "*.icloud" -print -quit)" ] && break
+  sleep 1
+done
+cp "$FONT_DIR"/* "${HOME}/Library/Fonts/"
 
+# Preview3MF: Quick Look previews for 3MF files. There's no Homebrew cask for it.
+PREVIEW3MF_ZIP="${TMPDIR:-/tmp}/Preview3MF.zip"
+curl -fsSL "$(curl -fsSL https://api.github.com/repos/cavoco/Preview3MF/releases/latest | grep -o 'https://[^"]*\.zip' | head -1)" -o "$PREVIEW3MF_ZIP" \
+  && ditto -x -k "$PREVIEW3MF_ZIP" /Applications \
+  && open -g /Applications/Preview3MF.app
+rm -f "$PREVIEW3MF_ZIP"
 confirm_to_continue "Have you setup time machine backups?"

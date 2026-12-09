@@ -518,47 +518,36 @@ sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.a
 # sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator (Watch).app" "/Applications/Simulator (Watch).app"
 
 
-# Add a spacer to the left side of the Dock (where the applications are)
-defaults write com.apple.dock persistent-apps -array-add '{tile-data={}; tile-type="spacer-tile";}'
+# The OnShape web app has to exist before it can go in the Dock
+confirm_to_continue "Please create the OnShape web app (open https://cad.onshape.com in Safari, then File > Add to Dock)"
 
-# Add a spacer to the right side of the Dock (where the Trash is)
-defaults write com.apple.dock persistent-others -array-add '{tile-data={}; tile-type="spacer-tile";}'
-
-# Clear all apps from the dock
-defaults write com.apple.dock persistent-apps -array
-
-# Add my apps to the dock
-# TODO @jweir: this section doesn't work at all and instead jacks up my system
+# Set the Dock apps. Apps that aren't installed are skipped.
+dockutil --remove all --no-restart
 for APP in \
-  'Siri' \
-  'App Store' \
-  'SPACER' \
+  'Mail' \
+  'Calendar' \
   'Safari' \
-  'Safari Technology Preview' \
-  'Google Chrome' \
-  'Firefox' \
+  'Reminders' \
   'SPACER' \
-  'Spark' \
-  'Music' \
-  'Reeder' \
   'Slack' \
+  'Music' \
   'SPACER' \
   'iTerm' \
-  'Messages' \
+  'Claude' \
+  'OnShape' \
   'SPACER'
 do
   if [ "$APP" = 'SPACER' ]; then
-    defaults write com.apple.dock persistent-apps -array-add '{tile-data={}; tile-type="spacer-tile";}'
-  else
-    APPNAME="/Applications/$APP.app"
-    defaults write com.apple.dock persistent-apps -array-add "<dict><key>tile-data</key><dict><key>file-data</key><dict><key>_CFURLString</key><string>$APPNAME</string><key>_CFURLStringType</key><integer>0</integer></dict></dict></dict>"
+    dockutil --add '' --type spacer --section apps --no-restart
+    continue
   fi
+  for DIR in /Applications /System/Applications "${HOME}/Applications"; do
+    if [ -d "$DIR/$APP.app" ]; then
+      dockutil --add "$DIR/$APP.app" --no-restart
+      break
+    fi
+  done
 done
-
-# My previous commands done screwed up the app icon cache. Clear that cache in all the possible ways.
-sudo rm -rfv /Library/Caches/com.apple.iconservices.store;
-sudo find /private/var/folders/ \( -name com.apple.dock.iconcache -or -name com.apple.iconservices \) -exec rm -rfv {} \;
-sleep 3; sudo touch /Applications/*
 
 ###############################################################################
 # Hot Corners                                                                 #
@@ -938,7 +927,6 @@ for APPNAME in \
   "com.apple.Spotlight" \
   "com.dustinsenos.littleipsum" \
   "com.getdropbox.dropbox" \
-  "com.incident57.Muzzle" \
   "io.sipapp.Sip-paddle" \
   "net.matthewpalmer.Rocket"
 do
@@ -954,7 +942,6 @@ defaults write com.surteesstudios.Bartender "bartender.storedPositions" -dict \
   "com.davidcaddy.bartunes-Item-0" -int 288 \
   "com.dustinsenos.littleipsum-Item-0" -int 377 \
   "com.getdropbox.dropbox-Item-0" -int 307 \
-  "com.incident57.Muzzle-Item-0" -int 333 \
   "io.sipapp.Sip-paddle-Item-0" -int 336 \
   "net.matthewpalmer.Rocket-Item-0" -int 275
 
@@ -1097,9 +1084,13 @@ echo "Done. Note that some of these changes will require a logout/restart to tak
 ###############################################################################
 echo "🥤   Setting up Startup"
 
-for APP in "Choosy" "BarTunes" "Muzzle" "Rocket" "Moom"; do
+for APP in "Choosy" "BarTunes" "Rocket" "Moom"; do
     [ -d "/Applications/$APP.app" ] || continue
     confirm_to_continue "Please ensure that $APP is set to start at login"
 done
 
-# TODO @jweir: set capslock to control
+###############################################################################
+# Keyboard                                                                    #
+###############################################################################
+# macOS stores modifier key mappings per keyboard, so set this one by hand
+confirm_to_continue "Please map Caps Lock to Control (System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys)"

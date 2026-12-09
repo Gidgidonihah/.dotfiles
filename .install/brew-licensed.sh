@@ -7,7 +7,7 @@ LICENSED_PKGS=(
     "homebrew/cask/bartender"
     "homebrew/cask/choosy"
     "homebrew/cask/devutils"
-    "homebrew/cask/paw"
+    "homebrew/cask/moom"
     "homebrew/cask/rocket"
 )
 
