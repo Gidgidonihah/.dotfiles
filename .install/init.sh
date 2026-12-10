@@ -27,4 +27,4 @@ git sparse-checkout set .install
 
 cd .install
 
-./main.sh
+./main.sh "$@"

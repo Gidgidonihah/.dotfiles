@@ -62,6 +62,12 @@ ask() {
         prompt="$prompt/?"
     fi
 
+    if [[ $ACCEPT_DEFAULTS && $default ]]; then
+        echo "$1 ${dim}[$prompt]${reset} $default"
+        [[ $default == Y ]]
+        return
+    fi
+
     while true; do
         # Ask the question (not using "read -p" as it uses stderr not stdout)
         echo -n "$1 ${dim}[$prompt]${reset} "

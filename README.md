@@ -15,8 +15,8 @@ If you would like to simply apply the dotfiles:
 ```
 /bin/bash <(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/master/.install/dotfiles.sh)
 ```
-Please note that by default that script uses ssh to clone.
-You may want to copy and use https if you don't have access.
+The script asks whether to clone with ssh or https. Add `-y` to either command to accept
+every prompt's default (ssh, in this case). Prompts with no default still ask.
 
 ## Personal TODO
 
