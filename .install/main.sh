@@ -25,6 +25,9 @@ for f in $(ls $DIR/lib/*.sh); do source $f; done
 # Clone dotfiles (should be done after public key is added to github)
 . "$DIR/dotfiles.sh"
 
+# Configure Claude Code
+. "$DIR/claude.sh"
+
 # Clone commonly used repos
 . "$DIR/repos.sh"
 

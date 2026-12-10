@@ -84,6 +84,7 @@ BREW_PKGS=(
     "homebrew/cask/bambu-studio" # Slicer for Bambu Lab 3D printers
     "homebrew/cask/chatgpt" # OpenAI's desktop app
     "homebrew/cask/claude" # Anthropic's desktop app
+    "homebrew/cask/claude-code" # Anthropic's terminal app
     "homebrew/cask/iterm2" # A better MacOS Terminal
     "homebrew/cask/privadovpn" # VPN
     "homebrew/cask/slack" # Team chat
