@@ -8,12 +8,12 @@ and has since grown.
 
 If you are setting up a new system, you can simply run:
 ```
-/bin/bash <(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/master/.install/init.sh)
+/bin/bash <(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/main/.install/init.sh)
 ```
 
 If you would like to simply apply the dotfiles:
 ```
-/bin/bash <(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/master/.install/dotfiles.sh)
+/bin/bash <(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/main/.install/dotfiles.sh)
 ```
 The script asks whether to clone with ssh or https. Add `-y` to either command to accept
 every prompt's default (ssh, in this case). Prompts with no default still ask.
