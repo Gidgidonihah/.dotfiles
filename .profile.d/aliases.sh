@@ -35,6 +35,14 @@ alias ,imgdim='sips -g pixelHeight -g pixelWidth $1'
 alias ping="ping -c4"
 alias ,stfp="git status | fpp"
 
+# Finder (functions from the oh-my-zsh macos plugin)
+alias ,pfd=pfd # Print the front Finder window's folder
+alias ,pfs=pfs # Print the files selected in Finder
+alias ,cdf=cdf # cd to the front Finder window's folder
+alias ,pushdf=pushdf # pushd to the front Finder window's folder
+alias ,ofd=ofd # Open the current directory in Finder
+alias ,ql=quick-look # Quick Look a file
+
 # k8s aliases
 alias k=kubectl
 alias ,k=kubectl
