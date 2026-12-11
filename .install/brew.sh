@@ -86,6 +86,7 @@ BREW_PKGS=(
     "homebrew/cask/claude" # Anthropic's desktop app
     "homebrew/cask/claude-code" # Anthropic's terminal app
     "homebrew/cask/iterm2" # A better MacOS Terminal
+    "homebrew/cask/orbstack" # Docker containers and Linux VMs (replaces Docker Desktop)
     "homebrew/cask/privadovpn" # VPN
     "homebrew/cask/slack" # Team chat
     "homebrew/cask/tailscale-app" # Private network between my devices
