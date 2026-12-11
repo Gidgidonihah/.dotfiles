@@ -1,5 +1,9 @@
 {
   "trustedtaps": [
     "keith/formulae"
+  ],
+  "trustedformulae": [
+    "openai/tools/softnet",
+    "openai/tools/tart"
   ]
 }
