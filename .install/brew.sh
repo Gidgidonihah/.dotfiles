@@ -5,9 +5,6 @@ source lib/brew-pkg-select.sh
 # Brew Install packages
 echo "🥤   Installing homebrew packages"
 
-# Tap the cask-versions repo
-brew tap homebrew/cask-versions
-
 # Required packages
 REQUIRED_PKGS=(
     "cmake" # Cross-platform make
@@ -101,8 +98,8 @@ BREW_PKGS=(
     "homebrew/cask/firefox"
     "homebrew/cask/google-chrome"
         # "homebrew/cask/brave-browser"
-        # "homebrew/cask-versions/safari-technology-preview"
-        # "homebrew/cask-versions/google-chrome-canary"
+        # "homebrew/cask/safari-technology-preview"
+        # "homebrew/cask/google-chrome@canary"
 
     # Custom taps
     "keith/formulae/reminders-cli" # Do I actually use this?
