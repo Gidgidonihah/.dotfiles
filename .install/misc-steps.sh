@@ -47,4 +47,8 @@ curl -fsSL "$(curl -fsSL https://api.github.com/repos/cavoco/Preview3MF/releases
   && ditto -x -k "$PREVIEW3MF_ZIP" /Applications \
   && open -g /Applications/Preview3MF.app
 rm -f "$PREVIEW3MF_ZIP"
+
+# Download the Vale styles named in ~/.vale.ini
+command -v vale >/dev/null && (cd ~ && vale sync)
+
 confirm_to_continue "Have you setup time machine backups?"

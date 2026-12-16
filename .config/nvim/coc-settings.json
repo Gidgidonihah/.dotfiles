@@ -24,5 +24,22 @@
   },
   "json.schemaDownload.trustedDomains": {
     "https://www.schemastore.org": true
-  }
+  },
+  // Grammar checking. Its diagnostics show through ALE with the rest.
+  "languageserver": {
+    "harper": {
+      "command": "harper-ls",
+      "args": ["--stdio"],
+      "filetypes": ["markdown", "text", "gitcommit"],
+      "settings": {
+        "harper-ls": {
+          "linters": {
+            "SpellCheck": false, // Neovim's spell checker covers spelling
+            "UseTitleCase": false, // Vale's Google style wants sentence-case headings
+            "ExpandConfiguration": false, // "config" is fine in technical docs
+          },
+        },
+      },
+    },
+  },
 }

@@ -778,7 +778,6 @@
     let g:ale_echo_msg_error_str = 'E'
     let g:ale_echo_msg_warning_str = 'W'
     let g:ale_echo_msg_format = '[%linter%] %s (%code%) [%severity%]'
-    let g:ale_writegood_options = '--no-adverb --no-tooWordy --no-passive --no-thereIs'
     let g:ale_fixers = {
     \   '*': ['remove_trailing_lines', 'trim_whitespace'],
     \   'javascript': ['eslint', 'remove_trailing_lines', 'trim_whitespace'],
@@ -812,8 +811,6 @@
     let g:ale_python_pylint_change_directory=0
     let g:ale_yaml_yamllint_options='-c /Users/jason/.yamllint'
     let g:ale_python_mypy_options = ' --config-file ~/pyproject.toml '
-    let g:ale_writegood_options='--no-passive'
-    let g:ale_redpen_options = '-c ~/.config/redpen/config.xml'
     let g:ale_markdown_markdownlint_options='--config /Users/jason/.config/markdownlint/config.jsonc'
     let g:ale_python_ruff_options ='--config ~/pyproject.toml'
     let g:ale_disable_lsp = 1
