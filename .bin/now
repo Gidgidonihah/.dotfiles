@@ -1,0 +1,6 @@
+#!/bin/bash
+# Print the local date and time in RFC 3339, like 2026-12-11T16:45:12-07:00, with no trailing newline.
+set -euo pipefail
+
+d="$(date '+%Y-%m-%dT%H:%M:%S%z')"
+printf '%s' "${d%??}:${d: -2}"

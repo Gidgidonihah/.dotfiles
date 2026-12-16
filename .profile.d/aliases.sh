@@ -12,7 +12,6 @@ alias dc='docker compose'
 alias dclogs='docker compose logs -f -n30'
 alias xdg-open="open"
 alias tf=terraform
-alias copy="tr -d '\n' | pbcopy"
 alias cat="bat"
 alias ff="fzf --preview 'bat --color=always --style=numbers --line-range=:500 {}'"
 alias grep="grep --exclude-dir=node_modules" # I never want to grep node modules...
@@ -42,6 +41,20 @@ alias ,cdf=cdf # cd to the front Finder window's folder
 alias ,pushdf=pushdf # pushd to the front Finder window's folder
 alias ,ofd=ofd # Open the current directory in Finder
 alias ,ql=quick-look # Quick Look a file
+
+alias ,copy=copy # Copy stdin to the clipboard, minus the final newline
+alias ,pasta=pasta # Paste the clipboard to stdout
+alias ,scratch=scratch # Open a new temp file in $EDITOR
+alias ,nato=nato # Spell text in the NATO alphabet
+alias ,rn=rn # Print the time, the date and this month's calendar
+alias ,prettypath=prettypath # Print $PATH one entry per line
+alias ,emoji=emoji # Print emoji, filtered by keyword
+alias ,httpstatus=httpstatus # Describe an HTTP status code
+alias ,today=today # Print today's date
+alias ,now=now # Print the current time in the local time zone
+alias ,utcnow=utcnow # Print the current time in UTC
+alias ,tempe=tempe # cd into a fresh private temp directory
+alias ,boop=boop # Play a sound for the previous command's exit status
 
 # k8s aliases
 alias k=kubectl

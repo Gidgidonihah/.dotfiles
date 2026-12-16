@@ -105,3 +105,22 @@ autoprreview() { # PR number, then optional --dry-run
         claude -p --permission-mode auto --permission-prompts none --verbose "/automated-pr-review $*"
 }
 alias ,apr=autoprreview
+
+# cd into a fresh private temp directory, or a named subdirectory of one: `tempe foo`
+function tempe() {
+    cd "$(mktemp -d)" && chmod 700 . || return
+    if [ -n "$1" ]; then
+        mkdir -p "$1" && cd "$1"
+    fi
+}
+
+# Play a happy or sad sound for how the previous command exited: `make test; boop`
+function boop() {
+    local s=$?
+    if [ $s -eq 0 ]; then
+        (afplay /System/Library/Sounds/Glass.aiff &)
+    else
+        (afplay /System/Library/Sounds/Basso.aiff &)
+    fi
+    return $s
+}

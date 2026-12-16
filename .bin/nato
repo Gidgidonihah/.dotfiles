@@ -1,0 +1,21 @@
+#!/bin/bash
+# Spell the arguments in the NATO phonetic alphabet, one word per line.
+# `nato bar` prints "Bravo Alfa Romeo".
+
+for word in $*; do
+    out=()
+    while IFS= read -r -n1 c; do
+        [ -z "$c" ] && continue
+        case "$(echo "$c" | tr '[:upper:]' '[:lower:]')" in
+            a) c=Alfa ;; b) c=Bravo ;; c) c=Charlie ;; d) c=Delta ;; e) c=Echo ;;
+            f) c=Foxtrot ;; g) c=Golf ;; h) c=Hotel ;; i) c=India ;; j) c=Juliett ;;
+            k) c=Kilo ;; l) c=Lima ;; m) c=Mike ;; n) c=November ;; o) c=Oscar ;;
+            p) c=Papa ;; q) c=Quebec ;; r) c=Romeo ;; s) c=Sierra ;; t) c=Tango ;;
+            u) c=Uniform ;; v) c=Victor ;; w) c=Whiskey ;; x) c=X-ray ;; y) c=Yankee ;;
+            z) c=Zulu ;; 1) c=One ;; 2) c=Two ;; 3) c=Three ;; 4) c=Four ;;
+            5) c=Five ;; 6) c=Six ;; 7) c=Seven ;; 8) c=Eight ;; 9) c=Nine ;; 0) c=Zero ;;
+        esac
+        out+=("$c")
+    done <<< "$word"
+    echo "${out[*]}"
+done

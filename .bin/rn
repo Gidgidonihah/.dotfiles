@@ -1,0 +1,7 @@
+#!/bin/bash
+# Print the current time and date, and this month's calendar.
+set -eu
+
+date "+%l:%M%p on %A, %B %e, %Y"
+echo
+cal

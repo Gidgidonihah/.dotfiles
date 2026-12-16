@@ -1,0 +1,5 @@
+#!/bin/bash
+# Print today's date, like 2026-12-11, with no trailing newline.
+set -euo pipefail
+
+printf '%s' "$(date '+%Y-%m-%d')"

@@ -1,0 +1,4 @@
+#!/bin/bash
+# Print $PATH one entry per line.
+
+echo "$PATH" | tr : '\n'

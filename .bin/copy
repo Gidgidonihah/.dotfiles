@@ -1,0 +1,5 @@
+#!/bin/bash
+# Copy stdin to the clipboard, dropping only the final trailing newline.
+set -euo pipefail
+
+perl -pe 'chomp if eof' | pbcopy

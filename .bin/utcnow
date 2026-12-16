@@ -1,0 +1,5 @@
+#!/bin/bash
+# Print the UTC date and time in RFC 3339, like 2026-12-11T23:45:12Z, with no trailing newline.
+set -euo pipefail
+
+printf '%s' "$(date -u '+%Y-%m-%dT%H:%M:%SZ')"
