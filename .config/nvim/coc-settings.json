@@ -37,6 +37,7 @@
             "SpellCheck": false, // Neovim's spell checker covers spelling
             "UseTitleCase": false, // Vale's Google style wants sentence-case headings
             "ExpandConfiguration": false, // "config" is fine in technical docs
+            "ToDoHyphen": false, // TODO stays TODO
           },
         },
       },
