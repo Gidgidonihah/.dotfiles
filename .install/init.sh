@@ -7,9 +7,15 @@ fi
 
 # macOS.sh writes protected settings, which needs Full Disk Access. The terminal
 # only gets it after a restart, so check before anything is installed.
-if ! /bin/ls "$HOME/Library/Application Support/com.apple.TCC" > /dev/null 2>&1; then
+# macOS has no prompt for it, so show the terminal in Finder, ready to drag into the list.
+if /bin/ls "$HOME/Library/Safari" 2>&1 | grep -q 'Operation not permitted'; then
+  case $TERM_PROGRAM in
+    iTerm.app) TERMINAL_APP=/Applications/iTerm.app ;;
+    *) TERMINAL_APP=/System/Applications/Utilities/Terminal.app ;;
+  esac
   open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
-  echo "Turn on ${TERM_PROGRAM:-your terminal} under Privacy & Security > Full Disk Access, choose Quit & Reopen, then run this again."
+  open -R "$TERMINAL_APP"
+  echo "Drag ${TERMINAL_APP##*/} from Finder into the Full Disk Access list, turn it on, choose Quit & Reopen, then run this again."
   exit 1
 fi
 
