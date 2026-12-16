@@ -19,8 +19,8 @@ cat > /tmp/gpg-key-script <<EOF
      %commit
      %echo done
 EOF
-gpg --batch --gen-key /tmp/gpg-key-script
 chmod 700 ~/.gnupg
+gpg --batch --gen-key /tmp/gpg-key-script
 
 # Get the key id
 KEY=$(gpg -K --keyid-format SHORT | grep -i "sec.*rsa" | sed "s/sec.*\/\([^ ]*\) .*/\1/")

@@ -3,6 +3,7 @@
     "keith/formulae"
   ],
   "trustedformulae": [
+    "keith/formulae/reminders-cli",
     "openai/tools/softnet",
     "openai/tools/tart"
   ]

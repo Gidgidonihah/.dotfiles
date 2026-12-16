@@ -11,7 +11,7 @@ multi_select_from_list() {
     else
         while true; do
             picked=()
-            while IFS= read -r line; do picked+=("$line"); done < <(
+            while IFS= read -r line; do [[ $line ]] && picked+=("$line"); done < <(
                 gum choose --no-limit --ordered --height 25 --header "$header" --selected "$selected" "${options[@]}"
             )
             printf '  %s\n' "${picked[@]}"

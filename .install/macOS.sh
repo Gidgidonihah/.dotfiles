@@ -807,4 +807,5 @@ done
 # Keyboard                                                                    #
 ###############################################################################
 # macOS stores modifier key mappings per keyboard, so set this one by hand
-confirm_to_continue "Please map Caps Lock to Control (System Settings > Keyboard > Keyboard Shortcuts > Modifier Keys)"
+open "x-apple.systempreferences:com.apple.Keyboard-Settings.extension"
+confirm_to_continue "In Keyboard settings, click Keyboard Shortcuts..., then Modifier Keys, and map Caps Lock to Control. Done?"

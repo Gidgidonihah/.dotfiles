@@ -3,9 +3,6 @@
 # Install Apps from Mac App Store
 echo "🥤   Executing misc steps"
 
-# Instal virtualenvwrapper
-pip3 install virtualenvwrapper
-
 # Install github tokens
 request_github_token() {
   TYPE=$1
@@ -17,20 +14,16 @@ request_github_token() {
   MSG="Please enter your github token for $TYPE"
   TOKEN=$(get_input 'Enter your access token')
 
-  if [ $TYPE = "gren" ]; then
-    TOKEN_NAME='GREN_GITHUB_TOKEN'
-  else
-    TOKEN_NAME="$(echo $TYPE | awk '{print toupper($0)}')_GITHUB_API_TOKEN"
-  fi
+  TOKEN_NAME="$(echo $TYPE | awk '{print toupper($0)}')_GITHUB_API_TOKEN"
 
   echo "export $TOKEN_NAME=$TOKEN" >> ~/.profile.d/private.github-tokens.sh
 }
 confirm "Would you like to set up a homebrew github token?" && request_github_token 'Homebrew'
-confirm "Would you like to set up a gren (github-tools/github-release-notes) github token?" && request_github_token 'gren' 'repo'
 
 # Install fonts
+mkdir -p ~/Library/Fonts
 FONT_DIR="${HOME}/Library/Mobile Documents/com~apple~CloudDocs/Fonts"
-find "$FONT_DIR" -name "*.icloud" | tr \\n \\0 | xargs -0 brctl download
+[ -d "$FONT_DIR" ] && find "$FONT_DIR" -name "*.icloud" | tr \\n \\0 | xargs -0 brctl download
 curl -fL https://raw.githubusercontent.com/powerline/fonts/master/NotoMono/Noto%20Mono%20for%20Powerline.ttf -o ~/Library/Fonts/Noto\ Mono\ for\ Powerline.ttf
 curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/MesloLGS%20NF%20Regular.ttf -o ~/Library/Fonts/MesloLGS\ NF\ Regular.ttf
 curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/MesloLGS%20NF%20Bold.ttf -o ~/Library/Fonts/MesloLGS\ NF\ Bold.ttf
@@ -38,11 +31,15 @@ curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/Me
 curl -fL https://raw.githubusercontent.com/romkatv/powerlevel10k-media/master/MesloLGS%20NF%20Bold%20Italic.ttf -o ~/Library/Fonts/MesloLGS\ NF\ Bold\ Italic.ttf
 
 # Wait (up to 2 minutes) for iCloud to replace the .icloud placeholders with the fonts
-for _ in $(seq 120); do
-  [ -z "$(find "$FONT_DIR" -name "*.icloud" -print -quit)" ] && break
-  sleep 1
-done
-cp "$FONT_DIR"/* "${HOME}/Library/Fonts/"
+if [ -d "$FONT_DIR" ]; then
+  for _ in $(seq 120); do
+    [ -z "$(find "$FONT_DIR" -name "*.icloud" -print -quit)" ] && break
+    sleep 1
+  done
+  cp "$FONT_DIR"/* "${HOME}/Library/Fonts/"
+else
+  echo "${yellow}iCloud Drive has no Fonts folder. Sign in to iCloud, then copy the fonts from it into ~/Library/Fonts${reset}"
+fi
 
 # Preview3MF: Quick Look previews for 3MF files. There's no Homebrew cask for it.
 PREVIEW3MF_ZIP="${TMPDIR:-/tmp}/Preview3MF.zip"

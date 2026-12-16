@@ -4,6 +4,8 @@
 echo "🥤   Generating SSH key for github"
 
 mkdir -p ~/.ssh
+# GitHub's published host key, so the first clone doesn't stop to ask about it
+echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' >> ~/.ssh/known_hosts
 
 # Prompt for settings
 KEYFILE=$(get_input_with_default "Where would you like to save the key" "${HOME}/.ssh/id_rsa")
