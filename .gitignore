@@ -129,3 +129,6 @@ karabiner
 
 # Homebrew's trust.json is committed. Its lock file isn't.
 /.homebrew/*.lock
+
+# Tart virtual machines
+/.tart/

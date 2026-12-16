@@ -1,14 +1,13 @@
 #!/bin/bash
-source lib/functions.sh
-source lib/brew-pkg-select.sh
-
 # Brew Install packages
 echo "🥤   Installing homebrew packages"
 
 # Required packages
 REQUIRED_PKGS=(
     "cmake" # Cross-platform make
+    "dockutil" # Manage Dock items from the command line (macOS.sh sets the Dock)
     "git-delta" # A fancy diff viewer for git
+    "gum" # Checklists for these install scripts
     "gnupg" # GNU Pretty Good Privacy (PGP) package
     "mas" # Mac App Store command-line interface
     "node" # JS Engine
@@ -19,90 +18,86 @@ REQUIRED_PKGS=(
 brew install ${REQUIRED_PKGS[@]}
 
 BREW_PKGS=(
-    "awscli" # Official Amazon AWS command-line interface
-    "bat" # A better cat
-    "colordiff" # Color-highlighted diff(1) output
-    "dockutil" # Manage Dock items from the command line
-    "universal-ctags" # Generate tags found in source files
-    "entr" # Run arbitrary commands when files change
-    "fd" # Simple, fast and user-friendly alternative to find
-    "fpp" # Facebook Path Picker
-    "fx" # Terminal JSON viewer
-    "fzf" # Command-line fuzzy finder
-    "gh" # GitHub CLI
-    "glow" # CLI Markdown formatter
-    "git" # ... git
-    "git-secrets" # Prevents you from committing sensitive information to a git repo
-    "git-extras" # Extra git commands
-    "go" # The Go programming language
-    "gping" # Ping, but with a graph
-    "grip" # Github-flavored markdown previewer
-    "gron" # Make JSON greppable
-    "gum" # A tool for glamorous shell scripts.
-    "hadolint" # Dockerfile linter
-    "helm" # K8s Package Manager
-    "howdoi" # CLI quick answer (see also TLDR)
-    "hr" # <hr />, for your terminal window
-    "httpie" # User-friendly cURL replacement
-    "iredis" # Redis CLI replacement
-    "jq" # Command-line JSON processor
-    "jsonlint" # JSON validator
-    "k9s" # Terminal UI for Kubernetes
-    "kubectx" # Switch between kubectl contexts easily
-    "kubernetes-cli" # ... k8s CLI
-    "litecli" # SQLite CLI
-    "markdownlint-cli" # CLI for a markdown linter
-    "mycli" # MySQL CLI
-    "nvim" # Neovim
-    "nvm" # Node Version Manager
-    "oha" # HTTP load generator, inspired by rakyll/hey
-    "pgcli" # Postgres CLI
-    "pv" # Monitor data's progress through a pipe
-    "pyenv" # Python version manager
-    "python-yq" # Command-line YAML and XML processor that wraps jq
-    "redpen" # Proofreading tool to help writers of technical documentation
-    "ripgrep" # Search tool like grep and The Silver Searcher
-    "sops" # Simple and flexible tool for managing secrets
-    "spacer" # Small command-line utility for adding spacers to command output
-    "tailspin" # Log colorizer
-    "terminal-notifier" # Send macOS User Notifications from the command-line
-    "thefuck" # Programmatically correct mistyped console commands
-    "tidy-html5" # Granddaddy of HTML tools, with support for modern standards
-    "tldr" # Simplified and community-driven man pages
-    "tree" # Display directories as trees
-    "watch" # Executes a program periodically, showing output fullscreen
-    "wget" # Internet File Retriever
-    "yamllint" # YAML linter
-    "yap" # CLI transcription tool
-    "yarn" # JS package manager
+    "awscli # Official Amazon AWS command-line interface"
+    "bat # A better cat"
+    "colordiff # Color-highlighted diff(1) output"
+    "universal-ctags # Generate tags found in source files"
+    "entr # Run arbitrary commands when files change"
+    "fd # Simple, fast and user-friendly alternative to find"
+    "fpp # Facebook Path Picker"
+    "fx # Terminal JSON viewer"
+    "fzf # Command-line fuzzy finder"
+    "gh # GitHub CLI"
+    "glow # CLI Markdown formatter"
+    "git # ... git"
+    "git-secrets # Prevents you from committing sensitive information to a git repo"
+    "git-extras # Extra git commands"
+    "go # The Go programming language"
+    "gping # Ping, but with a graph"
+    "grip # Github-flavored markdown previewer"
+    "gron # Make JSON greppable"
+    "hadolint # Dockerfile linter"
+    "helm # K8s Package Manager"
+    "howdoi # CLI quick answer (see also TLDR)"
+    "hr # <hr />, for your terminal window"
+    "httpie # User-friendly cURL replacement"
+    "iredis # Redis CLI replacement"
+    "jq # Command-line JSON processor"
+    "jsonlint # JSON validator"
+    "k9s # Terminal UI for Kubernetes"
+    "kubectx # Switch between kubectl contexts easily"
+    "kubernetes-cli # ... k8s CLI"
+    "litecli # SQLite CLI"
+    "markdownlint-cli # CLI for a markdown linter"
+    "mycli # MySQL CLI"
+    "nvim # Neovim"
+    "nvm # Node Version Manager"
+    "oha # HTTP load generator, inspired by rakyll/hey"
+    "pgcli # Postgres CLI"
+    "pv # Monitor data's progress through a pipe"
+    "pyenv # Python version manager"
+    "python-yq # Command-line YAML and XML processor that wraps jq"
+    "redpen # Proofreading tool to help writers of technical documentation"
+    "ripgrep # Search tool like grep and The Silver Searcher"
+    "sops # Simple and flexible tool for managing secrets"
+    "spacer # Small command-line utility for adding spacers to command output"
+    "tailspin # Log colorizer"
+    "terminal-notifier # Send macOS User Notifications from the command-line"
+    "thefuck # Programmatically correct mistyped console commands"
+    "tidy-html5 # Granddaddy of HTML tools, with support for modern standards"
+    "tlrc # tldr: simplified and community-driven man pages"
+    "tree # Display directories as trees"
+    "watch # Executes a program periodically, showing output fullscreen"
+    "wget # Internet File Retriever"
+    "yamllint # YAML linter"
+    "yap # CLI transcription tool"
+    "yarn # JS package manager"
 
     # Casks
-    "homebrew/cask/1password" # Password manager
-    "homebrew/cask/bambu-studio" # Slicer for Bambu Lab 3D printers
-    "homebrew/cask/chatgpt" # OpenAI's desktop app
-    "homebrew/cask/claude" # Anthropic's desktop app
-    "homebrew/cask/claude-code" # Anthropic's terminal app
-    "homebrew/cask/iterm2" # A better MacOS Terminal
-    "homebrew/cask/orbstack" # Docker containers and Linux VMs (replaces Docker Desktop)
-    "homebrew/cask/privadovpn" # VPN
-    "homebrew/cask/slack" # Team chat
-    "homebrew/cask/tailscale-app" # Private network between my devices
-    "homebrew/cask/sequel-pro" # MySQL/MariaDB database management platform
-    "homebrew/cask/vimr" # GUI for the Neovim text editor
-    "homebrew/cask/slite" # Team communication and collaboration software
-    "homebrew/cask/fellow" # Collaborative meeting agendas, notes, and action items
-    "homebrew/cask/notion-calendar" # Calendar for professionals and teams
-    "homebrew/cask/zoom" # Calendar for professionals and teams
+    "homebrew/cask/1password # Password manager"
+    "homebrew/cask/bambu-studio # Slicer for Bambu Lab 3D printers"
+    "homebrew/cask/chatgpt # OpenAI's desktop app"
+    "homebrew/cask/claude # Anthropic's desktop app"
+    "homebrew/cask/claude-code # Anthropic's terminal app"
+    "homebrew/cask/iterm2 # A better MacOS Terminal"
+    "homebrew/cask/orbstack # Docker containers and Linux VMs (replaces Docker Desktop)"
+    "homebrew/cask/privadovpn # VPN"
+    "homebrew/cask/slack # Team chat"
+    "homebrew/cask/tailscale-app # Private network between my devices"
+    "homebrew/cask/sequel-pro # MySQL/MariaDB database management platform"
+    "homebrew/cask/vimr # GUI for the Neovim text editor"
+    "homebrew/cask/slite # Team communication and collaboration software"
+    "homebrew/cask/fellow # Collaborative meeting agendas, notes, and action items"
+    "homebrew/cask/notion-calendar # Calendar for professionals and teams"
     ## Browsers
-    "homebrew/cask/arc"
-    "homebrew/cask/firefox"
     "homebrew/cask/google-chrome"
+        # "homebrew/cask/firefox"
         # "homebrew/cask/brave-browser"
         # "homebrew/cask/safari-technology-preview"
         # "homebrew/cask/google-chrome@canary"
 
     # Custom taps
-    "keith/formulae/reminders-cli" # Do I actually use this?
+    "keith/formulae/reminders-cli # A CLI tool for working with Apple Reminders"
 
     # Previously used but no longer requested on install. These are here for reference
     # as I sometimes want to go remember what they were and install them. "What did I
@@ -122,17 +117,36 @@ BREW_PKGS=(
     # "yadm" Yet Another Dotfiles Manager. Should I use this?
     # "homebrew/cask/imagealpha" # Front-end tooling
     # "homebrew/cask/imageoptim" # Front-end tooling
+    # "homebrew/cask/arc"
+    # "homebrew/cask/devutils"
+    # "homebrew/cask/firefox"
+    # "homebrew/cask/zoom"
     # "homebrew/cask/muzzle" # Feature is built in to OSX now.
     # "homebrew/cask/macdown" # Abandonware. Requires rosetta.
 )
 
-multi_select_from_list "${BREW_PKGS[@]}"
+# Apps that need a license or sign-in after installing
+LICENSED_PKGS=(
+    "homebrew/cask/choosy # Pick a browser for each link"
+    "homebrew/cask/moom # Window manager"
+    "homebrew/cask/rocket # Emoji picker"
+    # "homebrew/cask/bartender # Menu bar organizer. Purchased, but not using it right now"
+)
+
+multi_select_from_list "Homebrew packages" "${BREW_PKGS[@]}" "${LICENSED_PKGS[@]}"
 
 echo "🥤   Installing: ${selected_packages[@]}"
-brew install ${selected_packages[@]}
+# One unknown name fails the whole install, so retry one at a time
+brew install "${selected_packages[@]}" || for PKG in "${selected_packages[@]}"; do brew install "$PKG"; done
 
 if [[ " ${selected_packages[*]} " =~ "1password " ]]; then
     open /Applications/1Password.app
     enter_to_continue "Please sign in to 1Password and install the browser extensions"
     confirm_to_continue "Have you installed the 1password browser plugins?"
 fi
+
+LICENSED=()
+for PKG in "${LICENSED_PKGS[@]%% *}"; do
+    [[ " ${selected_packages[*]} " == *" $PKG "* ]] && LICENSED+=("${PKG##*/}")
+done
+[[ ${#LICENSED[@]} -gt 0 ]] && confirm_to_continue "Have you entered your licenses for: ${LICENSED[*]}?"

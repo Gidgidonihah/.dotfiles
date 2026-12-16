@@ -31,25 +31,23 @@ confirm "Would you like to open the purchase history on the Mac App Store?" && o
 
 echo "Installing from Mac App Store"
 APPS=(
-    '1457744893' # EmojiFinder
-    '937984704'  # Amphetamine (5.3.2)
-    '444425546'  # BarTunes (1.2)
-    '427475982'  # BreakTime (2.5.2)
-    '411643860'  # DaisyDisk (4.6.5)
-    '1438243180' # Dark Reader (1.4.4)
-    '409183694'  # Keynote (8.2)
-    '1006739057' # NepTunes (4.2.1)
-    '409203825'  # Numbers (5.2)
-    '1540160809' # OneTab (1.48)
-    '429449079'  # Patterns (1.1.2)
-    '1552536109' # PasteNow (2.44)
-    '1289583905' # Pixelmator Pro (2.1.4)
-    '1556419263' # Typewriter for Markdown (1.1.19)
-    '1662217862' # Wipr (2.48.2)
-    '497799835'  # Xcode (10.0)
+    '1457744893 # EmojiFinder'
+    '937984704 # Amphetamine'
+    '444425546 # BarTunes'
+    '427475982 # BreakTime'
+    '411643860 # DaisyDisk'
+    '1438243180 # Dark Reader'
+    '361285480 # Keynote'
+    '1006739057 # NepTunes'
+    '361304891 # Numbers'
+    '429449079 # Patterns'
+    '1552536109 # PasteNow'
+    '1289583905 # Pixelmator Pro'
+    '1662217862 # Wipr'
+    '497799835 # Xcode'
 )
 
-multi_select_app_from_list "${APPS[@]}"
+multi_select_from_list "Mac App Store apps" "${APPS[@]}"
 
 echo "🥤   Installing: ${selected_packages[@]}"
 for APP in "${selected_packages[@]}"; do
@@ -69,47 +67,34 @@ if [[ " ${selected_packages[*]} " =~ " 1384080005 " ]]; then
     confirm_to_continue "Have you logged into Tweetbot?"
 fi
 
-confirm_to_continue "Has terminal been granted assistive access?"
-# Request assistive access for terminal (silly way of doing so, but it works)
-# Required for applescripts to run
-osascript <<END
-tell application "Terminal"
-    activate
-    tell application "System Events"
-        tell process "Terminal"
-            click menu item "Merge All Windows" of menu "Window" of menu bar 1
-        end tell
-    end tell
+# AppleScript needs Accessibility access to click through other apps' windows.
+# The first attempt makes macOS add the terminal to the Accessibility list.
+has_accessibility() {
+    osascript -e 'tell application "System Events" to get name of menu bar items of menu bar 1 of process "Finder"' > /dev/null 2>&1
+}
+if ! has_accessibility; then
+    open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
+    until has_accessibility; do
+        enter_to_continue "In System Settings, turn on ${TERM_PROGRAM:-your terminal} under Privacy & Security > Accessibility"
+        sleep 1
+    done
+fi
+
+EXTENSIONS=()
+[[ " ${selected_packages[*]} " =~ " 1662217862 " ]] && EXTENSIONS+=("Wipr (all 3)")
+[[ " ${selected_packages[*]} " =~ " 1438243180 " ]] && EXTENSIONS+=("Dark Reader")
+if [[ ${#EXTENSIONS[@]} -gt 0 ]]; then
+    osascript > /dev/null <<'END'
+tell application "Safari" to activate
+delay 1
+tell application "System Events" to tell process "Safari"
+    keystroke "," using command down
+    repeat 50 times
+        if exists button "Extensions" of toolbar 1 of window 1 then exit repeat
+        delay 0.2
+    end repeat
+    click button "Extensions" of toolbar 1 of window 1
 end tell
 END
-confirm_to_continue "Has terminal been granted assistive access?"
-
-openSafariExtensionsWindow() {
-    osascript -e '
-    tell application "Safari" to activate
-
-    tell application "System Events"
-        click menu bar item "Safari" of menu bar 1 of application process "Safari"
-        click menu item 4 of menu 1 of menu bar item "Safari" of menu bar 1 of application process "Safari"
-        click UI element "Extensions" of toolbar 1 of window 1 of application process "Safari"
-    end tell
-    '
-}
-
-if [[ " ${selected_packages[*]} " =~ " 1662217862 " ]]; then
-    # Enable Wipr Safari Extensions
-    openSafariExtensionsWindow
-    confirm_to_continue "Have you enabled wipr's blocking (all 3 extensions) in Safari?"
-fi
-
-if [[ " ${selected_packages[*]} " =~ " 1438243180 " ]]; then
-    # Enable Dark Reader extension
-    openSafariExtensionsWindow
-    confirm_to_continue "Have you enabled the Dark Reader extension in Safari?"
-fi
-
-if [[ " ${selected_packages[*]} " =~ " 1540160809 " ]]; then
-    # Enable Dark Reader extension
-    openSafariExtensionsWindow
-    confirm_to_continue "Have you enabled the OneTab extension in Safari?"
+    confirm_to_continue "Have you turned on these Safari extensions: $(IFS=,; echo "${EXTENSIONS[*]}" | sed 's/,/, /g')?"
 fi

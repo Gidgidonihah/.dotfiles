@@ -10,9 +10,6 @@ for f in $(ls $DIR/lib/*.sh); do source $f; done
 # Brew Install packages
 . "$DIR/brew.sh"
 
-# Install Homebrew Casks
-. "$DIR/brew-licensed.sh"
-
 # Install Mac App Store Apps
 . "$DIR/mas.sh"
 

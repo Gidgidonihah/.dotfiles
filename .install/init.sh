@@ -5,6 +5,14 @@ if [ -d /tmp/.install ] || [ -d ~/.install ]; then
   exit 1
 fi
 
+# macOS.sh writes protected settings, which needs Full Disk Access. The terminal
+# only gets it after a restart, so check before anything is installed.
+if ! /bin/ls "$HOME/Library/Application Support/com.apple.TCC" > /dev/null 2>&1; then
+  open "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles"
+  echo "Turn on ${TERM_PROGRAM:-your terminal} under Privacy & Security > Full Disk Access, choose Quit & Reopen, then run this again."
+  exit 1
+fi
+
 # Install the Xcode Command Line Tools (for git) and wait for them. Homebrew's own
 # attempt can fail, then lets you continue before the install has finished.
 if [ ! -x /Library/Developer/CommandLineTools/usr/bin/git ]; then

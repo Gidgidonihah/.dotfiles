@@ -20,7 +20,7 @@ echo "🥤   Setting up UI/UX"
 ln -s "${HOME}/Library/Mobile Documents/com~apple~CloudDocs" "${HOME}/iCloud Drive"
 
 # Add custom tones to the system sounds
-[ -d ~/.aiff_tones/ ] && ln -s ~/.aiff_tones/ ~/Library/Sounds/Custom\ Tones
+[ -d ~/.aiff_tones/ ] && mkdir -p ~/Library/Sounds && ln -s ~/.aiff_tones/ ~/Library/Sounds/Custom\ Tones
 
 # Disable guest access
 sudo /usr/bin/dscl . -delete /Users/Guest
@@ -100,7 +100,7 @@ defaults write com.apple.print.PrintingPrefs "Quit When Finished" -bool true
 defaults write com.apple.LaunchServices LSQuarantine -bool false
 
 # Remove duplicates in the “Open With” menu (also see `lscleanup` alias)
-/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -kill -r -domain local -domain system -domain user
+/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -r -domain local -domain system -domain user
 
 # Display ASCII control characters using caret notation in standard text views
 # Try e.g. `cd /tmp; unidecode "\x{0000}" > cc.txt; open -e cc.txt`
@@ -383,7 +383,8 @@ sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.a
 # sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator (Watch).app" "/Applications/Simulator (Watch).app"
 
 # The OnShape web app has to exist before it can go in the Dock
-confirm_to_continue "Please create the OnShape web app (open https://cad.onshape.com in Safari, then File > Add to Dock)"
+open -a Safari https://cad.onshape.com
+confirm_to_continue "In Safari, choose File > Add to Dock to create the OnShape web app. Done?"
 
 # Set the Dock apps. Apps that aren't installed are skipped.
 dockutil --remove all --no-restart
@@ -405,9 +406,9 @@ do
     dockutil --add '' --type spacer --section apps --no-restart
     continue
   fi
-  for DIR in /Applications /System/Applications "${HOME}/Applications"; do
-    if [ -d "$DIR/$APP.app" ]; then
-      dockutil --add "$DIR/$APP.app" --no-restart
+  for APP_DIR in /Applications /System/Applications "${HOME}/Applications"; do
+    if [ -d "$APP_DIR/$APP.app" ]; then
+      dockutil --add "$APP_DIR/$APP.app" --no-restart
       break
     fi
   done
@@ -451,7 +452,6 @@ echo "🥤   Setting up Safari & Webkit"
 # Safari and Mail keep their settings in protected containers
 open -a Safari && sleep 2 && osascript -e 'tell application "Safari" to quit'
 open -a Mail && sleep 2 && osascript -e 'tell application "Mail" to quit'
-confirm_to_continue "Please give the terminal running this script Full Disk Access (System Settings > Privacy & Security > Full Disk Access), then restart the script if macOS asks"
 SAFARI="${HOME}/Library/Containers/com.apple.Safari/Data/Library/Preferences/com.apple.Safari"
 MAIL="${HOME}/Library/Containers/com.apple.mail/Data/Library/Preferences/com.apple.mail"
 
@@ -800,7 +800,7 @@ echo "🥤   Setting up Startup"
 
 for APP in "Choosy" "BarTunes" "Rocket" "Moom"; do
     [ -d "/Applications/$APP.app" ] || continue
-    confirm_to_continue "Please ensure that $APP is set to start at login"
+    osascript -e "tell application \"System Events\" to make login item at end with properties {path:\"/Applications/$APP.app\", hidden:false}" > /dev/null
 done
 
 ###############################################################################
