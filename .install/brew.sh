@@ -2,6 +2,9 @@
 # Brew Install packages
 echo "🥤   Installing homebrew packages"
 
+# Packages were already picked from the checklist, so don't confirm each install
+export HOMEBREW_NO_ASK=1
+
 # Required packages
 REQUIRED_PKGS=(
     "cmake" # Cross-platform make
@@ -84,7 +87,7 @@ BREW_PKGS=(
     "homebrew/cask/privadovpn # VPN"
     "homebrew/cask/slack # Team chat"
     "homebrew/cask/tailscale-app # Private network between my devices"
-    "homebrew/cask/sequel-pro # MySQL/MariaDB database management platform"
+    "homebrew/cask/sequel-ace # MySQL/MariaDB database management platform (Sequel Pro's successor)"
     "homebrew/cask/vimr # GUI for the Neovim text editor"
     "homebrew/cask/slite # Team communication and collaboration software"
     "homebrew/cask/fellow # Collaborative meeting agendas, notes, and action items"
