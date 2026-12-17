@@ -36,16 +36,20 @@ confirm() {
     info "$msg No"
     return 1
   fi
+  section
+  echo >&2
   gum confirm --default=false "$msg"
 }
 
 # Show instructions (markdown) for something done by hand, and wait until it's done
 manual_step() {
+  section
+  echo
   gum format -- "$1"
   [[ $ACCEPT_DEFAULTS ]] && return 0
   local rc
   while true; do
-    gum confirm --affirmative "Done" --negative "Not yet" "${2:-Done?}"
+    gum confirm --default=false --affirmative "Done" --negative "Not yet" "${2:-Done?}"
     rc=$?
     [[ $rc == 0 ]] && return 0
     [[ $rc == 130 ]] && exit 130 # ctrl-c
@@ -58,6 +62,8 @@ ask() {
     echo "$2"
     return 0
   fi
+  section
+  echo >&2
   gum input --header "$1" --value "$2" --placeholder "${2:-Type here}"
 }
 
@@ -65,9 +71,24 @@ ask() {
 # A failure is logged by title for main.sh's summary.
 spin() {
   local title=$1; shift
-  gum spin --show-error --title "$title" -- "$@" && return
+  gum spin --show-error --title "$title" -- "$@" && { info "$title Done ✅ "; return; }
   local rc=$?
   error "$title failed"
   echo "$title: $*" >> "${FAILURES_LOG:-/dev/null}"
   return $rc
+}
+
+# Spinner over a block of commands: section <title> starts one, and the next section
+# call (with or without a title) ends it with a done line. Prompts end it first.
+section() {
+  if [[ $SECTION_PID ]]; then
+    kill "$SECTION_PID" 2> /dev/null || true
+    wait "$SECTION_PID" 2> /dev/null || true
+    info "$SECTION Done ✅ "
+    SECTION_PID=
+  fi
+  [[ $1 ]] || return 0
+  SECTION=$1
+  gum spin --title "$1" -- sleep 86400 &
+  SECTION_PID=$!
 }

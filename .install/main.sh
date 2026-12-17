@@ -41,6 +41,7 @@ for i in "${!STEPS[@]}"; do
   # The ERR trap records each failed command for the summary.
   (
     # Skip failed returns: spin logs its own failures, and bash then reports the trap's own line
+    trap section EXIT # end a section spinner left running
     trap 'c=$BASH_COMMAND; case $c in return* | *BASH_COMMAND* | *\$c*) ;; *) grep -qxF -- "$c" "$FAILURES_LOG" || echo "$c" >> "$FAILURES_LOG" ;; esac' ERR
     . "$DIR/$FILE"
   )

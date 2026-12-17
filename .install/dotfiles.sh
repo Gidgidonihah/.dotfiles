@@ -2,7 +2,7 @@
 
 # Clone dotfiles repo (with all submodules)
 PROTOCOL=ssh
-[[ $ACCEPT_DEFAULTS ]] || PROTOCOL=$(gum choose --header "Clone the dotfiles with" ssh https)
+[[ $ACCEPT_DEFAULTS ]] || PROTOCOL=$(echo >&2; gum choose --header "Clone the dotfiles with" ssh https)
 if [[ $PROTOCOL != https ]] && ! ssh -o StrictHostKeyChecking=accept-new -T git@github.com 2>&1 | grep -q 'successfully authenticated'; then
   warn "GitHub doesn't accept this SSH key yet, so cloning with https"
   PROTOCOL=https

@@ -139,8 +139,8 @@ LICENSED_PKGS=(
 multi_select_from_list "Homebrew packages" "${BREW_PKGS[@]}" "${LICENSED_PKGS[@]}"
 
 info "Installing ${#selected_packages[@]} packages"
-# One unknown name fails the whole install, so retry one at a time
-[[ ${#selected_packages[@]} -gt 0 ]] && { brew install "${selected_packages[@]}" || for PKG in "${selected_packages[@]}"; do brew install "$PKG"; done; }
+# One unknown name fails the whole install, so retry the missing ones one at a time
+[[ ${#selected_packages[@]} -gt 0 ]] && { brew install "${selected_packages[@]}" || for PKG in "${selected_packages[@]}"; do brew list "${PKG##*/}" &> /dev/null || brew install "$PKG"; done; }
 
 if [[ " ${selected_packages[*]} " =~ "1password " ]]; then
     open /Applications/1Password.app
@@ -149,6 +149,14 @@ fi
 
 LICENSED=()
 for PKG in "${LICENSED_PKGS[@]%% *}"; do
-    [[ " ${selected_packages[*]} " == *" $PKG "* ]] && LICENSED+=("${PKG##*/}")
+    NAME=${PKG##*/}
+    [[ " ${selected_packages[*]} " == *" $PKG "* ]] && LICENSED+=("**$(tr a-z A-Z <<< "${NAME:0:1}")${NAME:1}**")
 done
-[[ ${#LICENSED[@]} -gt 0 ]] && manual_step "Enter your licenses for: **${LICENSED[*]}**"
+# Choosy, Moom, and Rocket
+case ${#LICENSED[@]} in
+    0) ;;
+    1) manual_step "Enter your license for ${LICENSED[0]}." ;;
+    2) manual_step "Enter your licenses for ${LICENSED[0]} and ${LICENSED[1]}." ;;
+    *) LIST=$(printf '%s, ' "${LICENSED[@]:0:${#LICENSED[@]}-1}")
+       manual_step "Enter your licenses for ${LIST}and ${LICENSED[${#LICENSED[@]}-1]}." ;;
+esac
