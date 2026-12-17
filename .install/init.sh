@@ -32,6 +32,9 @@ echo "Installing Homebrew"
 # Adjust the the path to include brew, regardless of silicon (install location)
 source /dev/stdin <<< "$(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/main/.profile.d/brew.sh)";
 
+# The rest of the install uses gum for its prompts, spinners and headers
+brew install --quiet gum
+
 # Sparse clone of install scripts to /tmp
 # See https://stackoverflow.com/questions/600079/how-do-i-clone-a-subdirectory-only-of-a-git-repository/52269934#52269934
 cd /tmp

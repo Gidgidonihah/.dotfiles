@@ -1,20 +1,12 @@
 #!/bin/bash
 # TODO: incorporate things from https://git.herrbischoff.com/awesome-macos-command-line/about/
-echo "🥤   Executing OSX Settings. Please enter your system password"
-
 # Close System Settings, to prevent it from overriding settings we’re about to change
 osascript -e 'tell application "System Settings" to quit'
-
-# Ask for the administrator password upfront
-sudo -v
-
-# Keep-alive: update existing `sudo` time stamp until `.osx` has finished
-while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 
 ###############################################################################
 # General UI/UX                                                               #
 ###############################################################################
-echo "🥤   Setting up UI/UX"
+info "Setting up UI/UX"
 
 # Link iCloud Drive from home dir for ease of use
 ln -s "${HOME}/Library/Mobile Documents/com~apple~CloudDocs" "${HOME}/iCloud Drive"
@@ -23,8 +15,11 @@ ln -s "${HOME}/Library/Mobile Documents/com~apple~CloudDocs" "${HOME}/iCloud Dri
 [ -d ~/.aiff_tones/ ] && mkdir -p ~/Library/Sounds && ln -s ~/.aiff_tones/ ~/Library/Sounds/Custom\ Tones
 
 # Disable guest access
-sudo /usr/bin/dscl . -delete /Users/Guest
-sudo /usr/bin/security delete-generic-password -a Guest -s com.apple.loginwindow.guest-account -D "application password" /Library/Keychains/System.keychain
+# A fresh Mac has no Guest account
+if dscl . -read /Users/Guest > /dev/null 2>&1; then
+  sudo /usr/bin/dscl . -delete /Users/Guest
+  sudo /usr/bin/security delete-generic-password -a Guest -s com.apple.loginwindow.guest-account -D "application password" /Library/Keychains/System.keychain
+fi
 sudo defaults write /Library/Preferences/com.apple.loginwindow GuestEnabled -bool FALSE
 
 # Turn on the firewall
@@ -39,8 +34,8 @@ defaults write com.apple.systemuiserver menuExtras -array-add \
   "/System/Library/CoreServices/Menu Extras/TimeMachine.menu"
 
 # Set computer name (as done via System Preferences → Sharing)
-NAME=$(get_input_with_default "What would you like to name this system" "WorkPete")
-echo "🥤   Setting up Computer/Network name"
+NAME=$(ask "What should this Mac be named?" "WorkPete")
+info "Setting up Computer/Network name"
 MACHINE_NAME=${NAME// /-}
 sudo scutil --set ComputerName $NAME
 sudo scutil --set HostName $NAME
@@ -148,7 +143,7 @@ sudo systemsetup -setrestartfreeze on
 ###############################################################################
 # Trackpad, mouse, keyboard, Bluetooth accessories, and input                 #
 ###############################################################################
-echo "🥤   Setting up Trackpad, mouse, keyboard, Bluetooth accessories, and input"
+info "Setting up Trackpad, mouse, keyboard, Bluetooth accessories, and input"
 
 # Trackpad: enable tap to click for this user and for the login screen
 defaults write com.apple.driver.AppleBluetoothMultitouch.trackpad Clicking -bool true
@@ -194,7 +189,7 @@ sudo systemsetup -settimezone "America/Denver" > /dev/null
 ###############################################################################
 # Screen                                                                      #
 ###############################################################################
-echo "🥤   Setting up Screen"
+info "Setting up Screen"
 
 # Require password immediately after sleep or screen saver begins
 defaults write com.apple.screensaver askForPassword -int 1
@@ -212,7 +207,7 @@ defaults write com.apple.screencapture type -string "png"
 ###############################################################################
 # Finder                                                                      #
 ###############################################################################
-echo "🥤   Setting up Finder"
+info "Setting up Finder"
 
 # Finder: allow quitting via ⌘ + Q; doing so will also hide desktop icons
 defaults write com.apple.finder QuitMenuItem -bool true
@@ -307,7 +302,8 @@ defaults write com.apple.finder FXPreferredViewStyle -string "Nlsv"
 # defaults write com.apple.finder WarnOnEmptyTrash -bool false
 
 # Show the ~/Library folder
-chflags nohidden ~/Library && xattr -d com.apple.FinderInfo ~/Library
+# A fresh Mac has no FinderInfo attribute to remove
+chflags nohidden ~/Library && xattr -d com.apple.FinderInfo ~/Library 2> /dev/null || true
 
 # Expand the following File Info panes:
 # “General”, “Open with”, and “Sharing & Permissions”
@@ -319,7 +315,7 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict \
 ###############################################################################
 # Dock                                                                        #
 ###############################################################################
-echo "🥤   Setting up Dock"
+info "Setting up Dock"
 
 # Enable highlight hover effect for the grid view of a stack (Dock)
 defaults write com.apple.dock mouse-over-hilite-stack -bool true
@@ -379,12 +375,12 @@ defaults write com.apple.dock showhidden -bool true
 # defaults write com.apple.dock show-recents -bool false
 
 # Add iOS & Watch Simulator to Apps
-sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app" "/Applications/Simulator.app"
+[ -d /Applications/Xcode.app ] && sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator.app" "/Applications/Simulator.app"
 # sudo ln -sf "/Applications/Xcode.app/Contents/Developer/Applications/Simulator (Watch).app" "/Applications/Simulator (Watch).app"
 
 # The OnShape web app has to exist before it can go in the Dock
 open -a Safari https://cad.onshape.com
-confirm_to_continue "In Safari, choose File > Add to Dock to create the OnShape web app. Done?"
+manual_step "In Safari, choose **File > Add to Dock** to create the OnShape web app."
 
 # Set the Dock apps. Apps that aren't installed are skipped.
 dockutil --remove all --no-restart
@@ -430,7 +426,7 @@ done
 # 13: Lock Screen                                                             #
 # 14: Quick Note                                                              #
 ###############################################################################
-echo "🥤   Setting up Hot Corners"
+info "Setting up Hot Corners"
 
 # Top left screen corner → Mission Control
 # defaults write com.apple.dock wvous-tl-corner -int 2
@@ -447,7 +443,7 @@ defaults write com.apple.dock wvous-tr-modifier -int 0
 ###############################################################################
 # Safari & WebKit                                                             #
 ###############################################################################
-echo "🥤   Setting up Safari & Webkit"
+info "Setting up Safari & Webkit"
 
 # Safari and Mail keep their settings in protected containers
 open -a Safari && sleep 2 && osascript -e 'tell application "Safari" to quit'
@@ -536,7 +532,7 @@ defaults write "$SAFARI" AutoFillPasswords -bool false
 ###############################################################################
 # Music                                                                      #
 ###############################################################################
-echo "🥤   Setting up Music"
+info "Setting up Music"
 
 # Enable Music half stars
 defaults write com.apple.music allow-half-stars -bool TRUE
@@ -544,7 +540,7 @@ defaults write com.apple.music allow-half-stars -bool TRUE
 ###############################################################################
 # Mail                                                                        #
 ###############################################################################
-echo "🥤   Setting up Mail"
+info "Setting up Mail"
 
 # Disable send and reply animations in Mail.app
 # defaults write "$MAIL" DisableReplyAnimations -bool true
@@ -570,7 +566,7 @@ defaults write "$MAIL" DisableInlineAttachmentViewing -bool true
 ###############################################################################
 # Spotlight                                                                   #
 ###############################################################################
-echo "🥤   Setting up Spotlight"
+info "Setting up Spotlight"
 
 # Change indexing order and disable some search results
 # Yosemite-specific search results (remove them if you are using macOS 10.9 or older):
@@ -616,7 +612,7 @@ sudo mdutil -E / > /dev/null
 ###############################################################################
 # Terminal                                                                    #
 ###############################################################################
-echo "🥤   Setting up Terminal"
+info "Setting up Terminal"
 
 # Only use UTF-8 in Terminal.app
 defaults write com.apple.terminal StringEncodings -array 4
@@ -639,7 +635,7 @@ defaults write com.apple.Terminal ShowLineMarks -int 0
 ###############################################################################
 # Time Machine                                                                #
 ###############################################################################
-echo "🥤   Setting up Time Machine"
+info "Setting up Time Machine"
 
 # Prevent Time Machine from prompting to use new hard drives as backup volume
 defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
@@ -647,7 +643,7 @@ defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true
 ###############################################################################
 # Activity Monitor                                                            #
 ###############################################################################
-echo "🥤   Setting up Activity Monitor"
+info "Setting up Activity Monitor"
 
 # Show the main window when launching Activity Monitor
 defaults write com.apple.ActivityMonitor OpenMainWindow -bool true
@@ -665,7 +661,7 @@ defaults write com.apple.ActivityMonitor SortDirection -int 0
 ###############################################################################
 # Contacts, TextEdit, Disk Utility, and QuickTime                             #
 ###############################################################################
-echo "🥤   Setting up Contacts, TextEdit, Disk Utility, and QuickTime"
+info "Setting up Contacts, TextEdit, Disk Utility, and QuickTime"
 
 # Enable the debug menu in Address Book
 # defaults write com.apple.addressbook ABShowDebugMenu -bool true
@@ -690,7 +686,7 @@ defaults write com.apple.QuickTimePlayerX MGPlayMovieOnOpen -bool true
 ###############################################################################
 # Mac App Store                                                               #
 ###############################################################################
-echo "🥤   Setting up Mac App Store"
+info "Setting up Mac App Store"
 
 # Check for and download updates automatically
 sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticCheckEnabled -bool true
@@ -709,7 +705,7 @@ sudo defaults write /Library/Preferences/com.apple.commerce AutoUpdate -bool tru
 ###############################################################################
 # Photos                                                                      #
 ###############################################################################
-echo "🥤   Setting up Photos"
+info "Setting up Photos"
 
 # Prevent Photos from opening automatically when devices are plugged in
 defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
@@ -717,7 +713,7 @@ defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 ###############################################################################
 # Messages                                                                    #
 ###############################################################################
-echo "🥤   Setting up Messages"
+info "Setting up Messages"
 
 # Disable automatic emoji substitution (i.e. use plain text smileys)
 # defaults write com.apple.messageshelper.MessageController SOInputLineSettings -dict-add "automaticEmojiSubstitutionEnablediMessage" -bool false
@@ -731,7 +727,7 @@ echo "🥤   Setting up Messages"
 ###############################################################################
 # Moom                                                                        #
 ###############################################################################
-echo "🥤   Setting up Moom"
+info "Setting up Moom"
 
 # Run as faceless application
 defaults write com.manytricks.Moom "Application Mode" -int 2
@@ -746,7 +742,7 @@ defaults write com.manytricks.Moom "Keyboard Controls" -dict \
 ###############################################################################
 # Google Chrome                                                               #
 ###############################################################################
-echo "🥤   Setting up Chrome"
+info "Setting up Chrome"
 
 # Disable the all too sensitive backswipe on trackpads
 defaults write com.google.Chrome AppleEnableSwipeNavigateWithScrolls -bool false
@@ -763,7 +759,7 @@ defaults write com.google.Chrome PMPrintingExpandedStateForPrint2 -bool true
 ###############################################################################
 # iterm2.app                                                                  #
 ###############################################################################
-echo "🥤   Setting up iTerm"
+info "Setting up iTerm"
 
 # Load preferences, including every profile, from the dotfiles
 defaults write com.googlecode.iterm2 PrefsCustomFolder -string "~/.iterm"
@@ -775,7 +771,7 @@ defaults write com.googlecode.iterm2 PromptOnQuit -bool false
 ###############################################################################
 # Kill affected applications                                                  #
 ###############################################################################
-echo "🥤   Restarting affected applications"
+info "Restarting affected applications"
 
 # Not killing terminal because this script is likely running in terminal and is not the final step
 for app in "Activity Monitor" \
@@ -790,13 +786,13 @@ for app in "Activity Monitor" \
   "Photos" \
   "Safari" \
   "SystemUIServer"; do
-    killall "$app" > /dev/null 2>&1
+    killall "$app" > /dev/null 2>&1 || true # not every app is running
 done
 
 ###############################################################################
 # Startup Items                                                               #
 ###############################################################################
-echo "🥤   Setting up Startup"
+info "Setting up Startup"
 
 for APP in "Choosy" "BarTunes" "Rocket" "Moom"; do
     [ -d "/Applications/$APP.app" ] || continue
@@ -808,4 +804,4 @@ done
 ###############################################################################
 # macOS stores modifier key mappings per keyboard, so set this one by hand
 open "x-apple.systempreferences:com.apple.Keyboard-Settings.extension"
-confirm_to_continue "In Keyboard settings, click Keyboard Shortcuts..., then Modifier Keys, and map Caps Lock to Control. Done?"
+manual_step "In Keyboard settings, click **Keyboard Shortcuts…**, then **Modifier Keys**, and map **Caps Lock** to **Control**."

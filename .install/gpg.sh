@@ -1,10 +1,7 @@
 #!/bin/bash
 
 # Set up GPG
-echo "🥤   Setting up GPG"
-source lib/functions.sh
-
-EMAIL=$(get_input 'Email to use for GPG')
+EMAIL=$(ask "Which email should the GPG key use?")
 NAME='Jason Weir'
 
 # Generate the key without input
@@ -25,11 +22,11 @@ gpg --batch --gen-key /tmp/gpg-key-script
 # Get the key id
 KEY=$(gpg -K --keyid-format SHORT | grep -i "sec.*rsa" | sed "s/sec.*\/\([^ ]*\) .*/\1/")
 
-echo "Key ID: $KEY"
+info "Key ID: $KEY"
 
 # Allow adding additional emails to the key
-while $(confirm 'Would you like to add another (work) email?'); do
-  NEW_EMAIL=$(get_input 'Email')
+while confirm "Add another (work) email to the key?"; do
+  NEW_EMAIL=$(ask "Email")
   {
     echo adduid
     echo $NAME
@@ -48,9 +45,8 @@ gpg --encrypt --sign --armor -u $KEY -r $EMAIL /tmp/gpg-key-script
 gpg --armor --export $KEY | pbcopy
 
 # Open up github for easy entry
-echo "Your public key has been copied to the clipboard. Please add it to github."
-echo "Be sure to check the box to save the passphrase to your keychain or you will regret it."
 open https://github.com/settings/keys
+manual_step "Your public key is on the clipboard. Add it to GitHub as a **New GPG key**."
 
 # Set github to sign with gpg
 git config --file ~/.gitconfig.local.inc gpg.program $(which gpg)

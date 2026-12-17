@@ -1,5 +1,4 @@
 #!/bin/bash
-echo "🥤  Cloning personal repos"
 
 ORIG_PATH=$(pwd)
 
@@ -11,7 +10,7 @@ REPOS=(
 mkdir -p ${HOME}/Sites
 cd ~/Sites
 for REPO in "${REPOS[@]}"; do
-  git clone $REPO > /dev/null 2>&1
+  spin "Cloning ${REPO##*/}" git clone -q $REPO
 done
 
 # Return to where the script started

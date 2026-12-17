@@ -1,19 +1,23 @@
 #!/bin/bash
 
 # Configure Claude Code (installed by brew.sh)
-echo "🤖   Configuring Claude Code"
+if ! command -v claude > /dev/null; then
+  warn "Claude Code isn't installed, so skipping its setup"
+  return
+fi
 
-enter_to_continue "Please run claude and sign in, then exit it"
-confirm_to_continue "Have you signed in to Claude Code?"
+[ -d /Applications/Claude.app ] && open -a Claude
+gum format -- "Sign in to the **Claude** app, and to **Claude Code** here. Then type \`/exit\` to come back."
+claude
 
 # The dotfiles' .gitconfig rewrites GitHub https URLs to SSH. Ignore it, so the
 # public marketplaces and plugins clone without an SSH key on GitHub.
 export GIT_CONFIG_GLOBAL=/dev/null
 
-claude plugin marketplace add anthropics/claude-plugins-official
-claude plugin marketplace add DietrichGebert/ponytail
+spin "Adding the official plugin marketplace" claude plugin marketplace add anthropics/claude-plugins-official
+spin "Adding the ponytail marketplace" claude plugin marketplace add DietrichGebert/ponytail
 # My own plugins. The repo is private, so this needs the SSH key from ssh.sh
-claude plugin marketplace add git@github.com:Gidgidonihah/ai-plugin-marketplace.git
+spin "Adding my plugin marketplace" claude plugin marketplace add git@github.com:Gidgidonihah/ai-plugin-marketplace.git
 
 for PLUGIN in \
   ponytail@ponytail \
@@ -30,9 +34,9 @@ for PLUGIN in \
   ticket-planner@gidgidonihah \
   writing-style@gidgidonihah
 do
-  claude plugin install "$PLUGIN"
+  spin "Installing $PLUGIN" claude plugin install "$PLUGIN"
 done
 
-claude mcp add --scope user --transport http sentry https://mcp.sentry.dev/mcp
+spin "Adding the Sentry MCP server" claude mcp add --scope user --transport http sentry https://mcp.sentry.dev/mcp
 
 unset GIT_CONFIG_GLOBAL

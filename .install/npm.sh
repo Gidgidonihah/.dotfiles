@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # NPM Global Installs
-echo "🥤   Installing global npm packages"
 
 NPM_PKGS=(
     "caniuse-cli # Browser support tables from caniuse.com"
@@ -13,5 +12,4 @@ NPM_PKGS=(
 
 multi_select_from_list "Global npm packages" "${NPM_PKGS[@]}"
 
-echo "🥤   Installing: ${selected_packages[@]}"
-npm install -g ${selected_packages[@]}
+[[ ${#selected_packages[@]} -gt 0 ]] && spin "Installing ${selected_packages[*]}" npm install -g "${selected_packages[@]}"

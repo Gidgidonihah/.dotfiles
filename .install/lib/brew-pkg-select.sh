@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Pick from a checklist (x toggles, enter accepts), then confirm the picks.
-# Each option is "value # description". Sets selected_packages to the chosen values.
+# Each option is "value # description". Sets selected_packages to the chosen values
+# and selected_labels to their descriptions.
 multi_select_from_list() {
     local header=$1; shift
     local options=("${@//,/;}") # gum splits --selected on commas
@@ -19,6 +20,9 @@ multi_select_from_list() {
             selected=$(IFS=,; echo "${picked[*]}")
         done
     fi
-    selected_packages=()
-    for line in "${picked[@]}"; do selected_packages+=("${line%% *}"); done
+    selected_packages=() selected_labels=()
+    for line in "${picked[@]}"; do
+        selected_packages+=("${line%% *}")
+        selected_labels+=("${line#*# }")
+    done
 }

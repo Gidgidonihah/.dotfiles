@@ -1,6 +1,5 @@
 #!/bin/bash
 # Brew Install packages
-echo "🥤   Installing homebrew packages"
 
 # Packages were already picked from the checklist, so don't confirm each install
 export HOMEBREW_NO_ASK=1
@@ -10,7 +9,6 @@ REQUIRED_PKGS=(
     "cmake" # Cross-platform make
     "dockutil" # Manage Dock items from the command line (macOS.sh sets the Dock)
     "git-delta" # A fancy diff viewer for git
-    "gum" # Checklists for these install scripts
     "gnupg" # GNU Pretty Good Privacy (PGP) package
     "mas" # Mac App Store command-line interface
     "node" # JS Engine
@@ -18,6 +16,7 @@ REQUIRED_PKGS=(
     "python" # Python programming language
     "virtualenvwrapper" # Required because it's part of shell startup
 )
+info "Installing the required packages"
 brew install ${REQUIRED_PKGS[@]}
 
 BREW_PKGS=(
@@ -139,18 +138,17 @@ LICENSED_PKGS=(
 
 multi_select_from_list "Homebrew packages" "${BREW_PKGS[@]}" "${LICENSED_PKGS[@]}"
 
-echo "🥤   Installing: ${selected_packages[@]}"
+info "Installing ${#selected_packages[@]} packages"
 # One unknown name fails the whole install, so retry one at a time
-brew install "${selected_packages[@]}" || for PKG in "${selected_packages[@]}"; do brew install "$PKG"; done
+[[ ${#selected_packages[@]} -gt 0 ]] && { brew install "${selected_packages[@]}" || for PKG in "${selected_packages[@]}"; do brew install "$PKG"; done; }
 
 if [[ " ${selected_packages[*]} " =~ "1password " ]]; then
     open /Applications/1Password.app
-    enter_to_continue "Please sign in to 1Password and install the browser extensions"
-    confirm_to_continue "Have you installed the 1password browser plugins?"
+    manual_step "Sign in to **1Password** and install its browser extensions."
 fi
 
 LICENSED=()
 for PKG in "${LICENSED_PKGS[@]%% *}"; do
     [[ " ${selected_packages[*]} " == *" $PKG "* ]] && LICENSED+=("${PKG##*/}")
 done
-[[ ${#LICENSED[@]} -gt 0 ]] && confirm_to_continue "Have you entered your licenses for: ${LICENSED[*]}?"
+[[ ${#LICENSED[@]} -gt 0 ]] && manual_step "Enter your licenses for: **${LICENSED[*]}**"

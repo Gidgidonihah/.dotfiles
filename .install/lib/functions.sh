@@ -5,72 +5,69 @@ if [[ " $* " == *" -y "* ]]; then
   ACCEPT_DEFAULTS=1
 fi
 
+# One color scheme for every gum command: pink (212) highlights, purple (99) headings
+export GUM_CONFIRM_PROMPT_FOREGROUND=99
+export GUM_CHOOSE_HEADER_FOREGROUND=99
+export GUM_INPUT_HEADER_FOREGROUND=99
+export GUM_INPUT_PROMPT_FOREGROUND=212
+export GUM_SPIN_SPINNER=dot
+export GUM_SPIN_SPINNER_FOREGROUND=212
+
+banner() {
+  gum style --border double --border-foreground 212 --foreground 212 --bold \
+    --align center --width 50 --margin "1 0" --padding "1 2" "$@"
+}
+
+# Header for one step of the install: step <number> <total> <title>
+step() {
+  printf '\033]0;[%s/%s] %s\007' "$1" "$2" "$3" # terminal tab title
+  echo
+  gum style --foreground 99 --bold --border rounded --border-foreground 99 --padding "0 1" "[$1/$2] $3"
+}
+
+info() { gum log --time kitchen --level info "$*"; }
+warn() { gum log --time kitchen --level warn "$*"; }
+error() { gum log --time kitchen --level error "$*"; }
+
+# Yes/no question that defaults to no. -y answers no.
 confirm() {
-  # call with a prompt string or use a default
+  local msg="${1:-Are you sure?}"
   if [[ $ACCEPT_DEFAULTS ]]; then
-    echo "${1:-Are you sure?} [y/N] n" >&2
+    info "$msg No"
     return 1
   fi
-  read -r -p "${1:-Are you sure?} [y/N] " response
-  case "$response" in
-    [yY][eE][sS]|[yY])
-      true
-      ;;
-    *)
-      false
-      ;;
-  esac
+  gum confirm --default=false "$msg"
 }
 
-confirm_to_continue() {
-  # call with a prompt string or use a default
-  MSG="${1:-You must confirm to continue. Continue?}"
+# Show instructions (markdown) for something done by hand, and wait until it's done
+manual_step() {
+  gum format -- "$1"
+  [[ $ACCEPT_DEFAULTS ]] && return 0
+  local rc
+  while true; do
+    gum confirm --affirmative "Done" --negative "Not yet" "${2:-Done?}"
+    rc=$?
+    [[ $rc == 0 ]] && return 0
+    [[ $rc == 130 ]] && exit 130 # ctrl-c
+  done
+}
+
+# Text input: ask <question> [default]. -y takes the default.
+ask() {
   if [[ $ACCEPT_DEFAULTS ]]; then
-    echo "$MSG [y/N] y" >&2
+    echo "$2"
     return 0
   fi
-  read -r -p "$MSG [y/N] " response
-  case "$response" in
-    [yY][eE][sS]|[yY])
-      true
-      ;;
-    *)
-      confirm_to_continue "$MSG"
-      ;;
-  esac
+  gum input --header "$1" --value "$2" --placeholder "${2:-Type here}"
 }
 
-red=`tput setaf 1`
-green=`tput setaf 2`
-yellow=`tput setaf 3`
-cyan=`tput setaf 6`
-black=`tput setaf 0`
-reset=`tput sgr0`
-dim=`tput dim`
-
-enter_to_continue() {
-  MSG=$1
-  if [[ $ACCEPT_DEFAULTS ]]; then
-    echo "$MSG" >&2
-    return 0
-  fi
-  read -r -p "${cyan}$MSG ${black}${dim}(press any key to continue) ${reset}"
-}
-
-get_input() {
-  MSG=$1
-  read -p "$MSG: " NEW_INPUT
-  echo $NEW_INPUT
-}
-
-get_input_with_default() {
-  DEFAULT=$2
-  if [[ $ACCEPT_DEFAULTS ]]; then
-    echo "$DEFAULT"
-    return 0
-  fi
-  MSG="$1 ($DEFAULT)"
-  NEW_INPUT=$(get_input "$MSG")
-  LAST_INPUT=${NEW_INPUT:-$DEFAULT}
-  echo $LAST_INPUT
+# Run a command under a spinner, showing its output only if it fails: spin <title> <command...>
+# A failure is logged by title for main.sh's summary.
+spin() {
+  local title=$1; shift
+  gum spin --show-error --title "$title" -- "$@" && return
+  local rc=$?
+  error "$title failed"
+  echo "$title: $*" >> "${FAILURES_LOG:-/dev/null}"
+  return $rc
 }
