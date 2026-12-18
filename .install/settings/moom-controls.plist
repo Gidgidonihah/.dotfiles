@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>Action</key>
+		<integer>10001</integer>
+		<key>Chain Mode</key>
+		<integer>0</integer>
+		<key>Children</key>
+		<array>
+			<dict>
+				<key>Action</key>
+				<integer>61</integer>
+				<key>Identifier</key>
+				<string>9C22F5EA-A481-4404-BB21-166E20A9774A</string>
+			</dict>
+			<dict>
+				<key>Action</key>
+				<integer>1001</integer>
+				<key>Activate Applications</key>
+				<false/>
+				<key>Apply to Overlapping Windows</key>
+				<true/>
+				<key>Auto-Trigger</key>
+				<false/>
+				<key>Auto-Trigger Display Count</key>
+				<integer>1</integer>
+				<key>Generic</key>
+				<true/>
+				<key>Identifier</key>
+				<string>E17AFB37-0BB3-4BF3-B652-D15B5432C8B3</string>
+				<key>Snapshot</key>
+				<array>
+					<dict>
+						<key>Application Name</key>
+						<string>Safari</string>
+						<key>Available Screen Frame</key>
+						<string>{{0, 50}, {2056, 1235}}</string>
+						<key>Bundle Identifier</key>
+						<string>com.apple.safari</string>
+						<key>Screen Frame</key>
+						<string>{{0, 0}, {2056, 1329}}</string>
+						<key>Window Frame</key>
+						<string>{{0, 50}, {1370, 1235}}</string>
+						<key>Window Subrole</key>
+						<string>AXStandardWindow</string>
+						<key>Window Title</key>
+						<string>Untitled</string>
+					</dict>
+					<dict>
+						<key>Application Name</key>
+						<string>Dictionary</string>
+						<key>Available Screen Frame</key>
+						<string>{{0, 50}, {2056, 1235}}</string>
+						<key>Bundle Identifier</key>
+						<string>com.apple.dictionary</string>
+						<key>Screen Frame</key>
+						<string>{{0, 0}, {2056, 1329}}</string>
+						<key>Window Frame</key>
+						<string>{{1371, 50}, {685, 1235}}</string>
+						<key>Window Subrole</key>
+						<string>AXStandardWindow</string>
+						<key>Window Title</key>
+						<string>Dictionary</string>
+					</dict>
+				</array>
+				<key>Snapshot Screens</key>
+				<array>
+					<string>{{0, 0}, {2056, 1329}}</string>
+				</array>
+				<key>Stubborn</key>
+				<false/>
+				<key>Title</key>
+				<string>Sidebar</string>
+			</dict>
+			<dict>
+				<key>Action</key>
+				<integer>1001</integer>
+				<key>Activate Applications</key>
+				<false/>
+				<key>Apply to Overlapping Windows</key>
+				<true/>
+				<key>Auto-Trigger</key>
+				<false/>
+				<key>Auto-Trigger Display Count</key>
+				<integer>1</integer>
+				<key>Generic</key>
+				<true/>
+				<key>Hot Key</key>
+				<dict>
+					<key>Identifier</key>
+					<string>12875232-DED3-4C8A-8E97-1549B68FD7A0</string>
+					<key>Key Code</key>
+					<integer>21</integer>
+					<key>Modifier Flags</key>
+					<integer>256</integer>
+					<key>Visual Representation</key>
+					<string>4</string>
+				</dict>
+				<key>Identifier</key>
+				<string>12875232-DED3-4C8A-8E97-1549B68FD7A0</string>
+				<key>Snapshot</key>
+				<array>
+					<dict>
+						<key>Application Name</key>
+						<string>TextEdit</string>
+						<key>Available Screen Frame</key>
+						<string>{{0, 50}, {2056, 1235}}</string>
+						<key>Bundle Identifier</key>
+						<string>com.apple.textedit</string>
+						<key>Screen Frame</key>
+						<string>{{0, 0}, {2056, 1329}}</string>
+						<key>Window Frame</key>
+						<string>{{0, 50}, {1028, 1235}}</string>
+						<key>Window Subrole</key>
+						<string>AXStandardWindow</string>
+						<key>Window Title</key>
+						<string>1.txt</string>
+					</dict>
+					<dict>
+						<key>Application Name</key>
+						<string>TextEdit</string>
+						<key>Available Screen Frame</key>
+						<string>{{0, 50}, {2056, 1235}}</string>
+						<key>Bundle Identifier</key>
+						<string>com.apple.textedit</string>
+						<key>Screen Frame</key>
+						<string>{{0, 0}, {2056, 1329}}</string>
+						<key>Window Frame</key>
+						<string>{{1029, 50}, {1027, 1235}}</string>
+						<key>Window Subrole</key>
+						<string>AXStandardWindow</string>
+						<key>Window Title</key>
+						<string>2.txt</string>
+					</dict>
+				</array>
+				<key>Snapshot Screens</key>
+				<array>
+					<string>{{0, 0}, {2056, 1329}}</string>
+				</array>
+				<key>Stubborn</key>
+				<false/>
+				<key>Title</key>
+				<string>Left &amp; Right</string>
+			</dict>
+			<dict>
+				<key>Action</key>
+				<integer>1001</integer>
+				<key>Activate Applications</key>
+				<false/>
+				<key>Apply to Overlapping Windows</key>
+				<true/>
+				<key>Auto-Trigger</key>
+				<false/>
+				<key>Auto-Trigger Display Count</key>
+				<integer>1</integer>
+				<key>Generic</key>
+				<true/>
+				<key>Identifier</key>
+				<string>FA526581-DA31-4D15-9791-CFEE402C14A7</string>
+				<key>Snapshot</key>
+				<array>
+					<dict>
+						<key>Application Name</key>
+						<string>Finder</string>
+						<key>Available Screen Frame</key>
+						<string>{{0, 50}, {2056, 1235}}</string>
+						<key>Bundle Identifier</key>
+						<string>com.apple.finder</string>
+						<key>Screen Frame</key>
+						<string>{{0, 0}, {2056, 1329}}</string>
+						<key>Window Frame</key>
+						<string>{{0, 668}, {2056, 617}}</string>
+						<key>Window Subrole</key>
+						<string>AXStandardWindow</string>
+						<key>Window Title</key>
+						<string>Desktop</string>
+					</dict>
+					<dict>
+						<key>Application Name</key>
+						<string>Finder</string>
+						<key>Available Screen Frame</key>
+						<string>{{0, 50}, {2056, 1235}}</string>
+						<key>Bundle Identifier</key>
+						<string>com.apple.finder</string>
+						<key>Screen Frame</key>
+						<string>{{0, 0}, {2056, 1329}}</string>
+						<key>Window Frame</key>
+						<string>{{0, 50}, {2056, 617}}</string>
+						<key>Window Subrole</key>
+						<string>AXStandardWindow</string>
+						<key>Window Title</key>
+						<string>Documents</string>
+					</dict>
+				</array>
+				<key>Snapshot Screens</key>
+				<array>
+					<string>{{0, 0}, {2056, 1329}}</string>
+				</array>
+				<key>Stubborn</key>
+				<false/>
+				<key>Title</key>
+				<string>Top &amp; Bottom</string>
+			</dict>
+			<dict>
+				<key>Action</key>
+				<integer>10001</integer>
+				<key>Chain Mode</key>
+				<integer>0</integer>
+				<key>Children</key>
+				<array>
+					<dict>
+						<key>Action</key>
+						<integer>19</integer>
+						<key>Configuration Grid</key>
+						<dict>
+							<key>Configuration Grid: Columns</key>
+							<integer>3</integer>
+							<key>Configuration Grid: Rows</key>
+							<integer>1</integer>
+						</dict>
+						<key>Identifier</key>
+						<string>096855BE-BDD1-4F64-83FF-D4E4BF1400C0</string>
+						<key>Relative Frame</key>
+						<string>{{0, 0}, {0.33333333333333331, 1}}</string>
+						<key>Title</key>
+						<string>Left Third</string>
+					</dict>
+					<dict>
+						<key>Action</key>
+						<integer>19</integer>
+						<key>Configuration Grid</key>
+						<dict>
+							<key>Configuration Grid: Columns</key>
+							<integer>3</integer>
+							<key>Configuration Grid: Rows</key>
+							<integer>1</integer>
+						</dict>
+						<key>Identifier</key>
+						<string>8568FE14-9E26-41DB-983D-107191CE8BA1</string>
+						<key>Relative Frame</key>
+						<string>{{0.33333333333333331, 0}, {0.33333333333333331, 1}}</string>
+						<key>Title</key>
+						<string>Middle Third</string>
+					</dict>
+					<dict>
+						<key>Action</key>
+						<integer>19</integer>
+						<key>Configuration Grid</key>
+						<dict>
+							<key>Configuration Grid: Columns</key>
+							<integer>3</integer>
+							<key>Configuration Grid: Rows</key>
+							<integer>1</integer>
+						</dict>
+						<key>Identifier</key>
+						<string>174E054D-4356-4597-85FB-8DC1F3D5A018</string>
+						<key>Relative Frame</key>
+						<string>{{0.66666666666666663, 0}, {0.33333333333333337, 1}}</string>
+						<key>Title</key>
+						<string>Right Third</string>
+					</dict>
+					<dict>
+						<key>Action</key>
+						<integer>0</integer>
+						<key>Identifier</key>
+						<string>A5F5C025-CAA3-49C0-A71B-9EE05E6E48D5</string>
+					</dict>
+					<dict>
+						<key>Action</key>
+						<integer>41</integer>
+						<key>Identifier</key>
+						<string>E6AC26BA-266A-42C5-922F-AB1DAA673928</string>
+						<key>Loop Through Displays</key>
+						<true/>
+						<key>Move Direction</key>
+						<integer>5</integer>
+						<key>Resize Proportionally</key>
+						<true/>
+					</dict>
+				</array>
+				<key>Children Expanded</key>
+				<true/>
+				<key>Identifier</key>
+				<string>96EB06D1-DF1E-4044-B37A-A01F4D77E6B8</string>
+				<key>Title</key>
+				<string>More Examples</string>
+			</dict>
+		</array>
+		<key>Children Expanded</key>
+		<true/>
+		<key>Identifier</key>
+		<string>2EB2FF11-F0B4-46A2-9C88-A183086C3E90</string>
+		<key>Title</key>
+		<string>Examples</string>
+	</dict>
+	<dict>
+		<key>Action</key>
+		<integer>-101</integer>
+		<key>Identifier</key>
+		<string>B0F38E7B-DD71-447D-8DE7-E51FFDAFA9E5</string>
+		<key>Title</key>
+		<string>SAMPLE CUSTOM CONTROLS</string>
+	</dict>
+	<dict>
+		<key>Action</key>
+		<integer>19</integer>
+		<key>Configuration Grid</key>
+		<dict>
+			<key>Configuration Grid: Columns</key>
+			<integer>18</integer>
+			<key>Configuration Grid: Rows</key>
+			<integer>14</integer>
+		</dict>
+		<key>Hot Key</key>
+		<dict>
+			<key>Identifier</key>
+			<string>BE020527-10EF-4692-8B82-2913A77DBC7A</string>
+			<key>Key Code</key>
+			<integer>18</integer>
+			<key>Modifier Flags</key>
+			<integer>256</integer>
+			<key>Visual Representation</key>
+			<string>1</string>
+		</dict>
+		<key>Identifier</key>
+		<string>BE020527-10EF-4692-8B82-2913A77DBC7A</string>
+		<key>Relative Frame</key>
+		<string>{{0.1111111111111111, 0.071428571428571425}, {0.77777777777777812, 0.85714285714285687}}</string>
+		<key>Title</key>
+		<string>Resize from Center</string>
+		<key>Window Description</key>
+		<dict>
+			<key>Application Name</key>
+			<string>Microsoft Teams</string>
+			<key>Available Screen Frame</key>
+			<string>{{0, 0}, {2560, 1415}}</string>
+			<key>Bundle Identifier</key>
+			<string>com.microsoft.teams2</string>
+			<key>Screen Frame</key>
+			<string>{{0, 0}, {2560, 1440}}</string>
+			<key>Window Frame</key>
+			<string>{{2226, 30}, {304, 247}}</string>
+			<key>Window Subrole</key>
+			<string>AXSystemDialog</string>
+			<key>Window Title</key>
+			<string>Meeting compact view | Standup | Microsoft Teams</string>
+		</dict>
+	</dict>
+	<dict>
+		<key>Action</key>
+		<integer>51</integer>
+		<key>Hot Key</key>
+		<dict>
+			<key>Identifier</key>
+			<string>C2A85510-61E9-4504-9D88-6DDB27A97399</string>
+			<key>Key Code</key>
+			<integer>86</integer>
+			<key>Modifier Flags</key>
+			<integer>2097408</integer>
+			<key>Visual Representation</key>
+			<string>#4</string>
+		</dict>
+		<key>Identifier</key>
+		<string>C2A85510-61E9-4504-9D88-6DDB27A97399</string>
+		<key>Resize Anchor</key>
+		<integer>1</integer>
+		<key>Resize Height Unit</key>
+		<integer>0</integer>
+		<key>Resize Size</key>
+		<string>{2000, 1200}</string>
+		<key>Resize Width Unit</key>
+		<integer>0</integer>
+		<key>Title</key>
+		<string>Resize from Center (old)</string>
+	</dict>
+	<dict>
+		<key>Action</key>
+		<integer>0</integer>
+		<key>Identifier</key>
+		<string>F1FE3579-CA57-4D0B-B333-F4CB6CD9E7AA</string>
+	</dict>
+	<dict>
+		<key>Action</key>
+		<integer>19</integer>
+		<key>Hot Key</key>
+		<dict>
+			<key>Identifier</key>
+			<string>89EBEA0D-7DFA-4D56-9FCD-F89A496AB137</string>
+			<key>Key Code</key>
+			<integer>19</integer>
+			<key>Modifier Flags</key>
+			<integer>256</integer>
+			<key>Visual Representation</key>
+			<string>2</string>
+		</dict>
+		<key>Identifier</key>
+		<string>89EBEA0D-7DFA-4D56-9FCD-F89A496AB137</string>
+		<key>Relative Frame</key>
+		<string>{{0, 0}, {0.66666700000000001, 1}}</string>
+	</dict>
+	<dict>
+		<key>Action</key>
+		<integer>19</integer>
+		<key>Hot Key</key>
+		<dict>
+			<key>Identifier</key>
+			<string>7D4C207C-F55E-463C-8FE0-06390D393C7B</string>
+			<key>Key Code</key>
+			<integer>20</integer>
+			<key>Modifier Flags</key>
+			<integer>256</integer>
+			<key>Visual Representation</key>
+			<string>3</string>
+		</dict>
+		<key>Identifier</key>
+		<string>7D4C207C-F55E-463C-8FE0-06390D393C7B</string>
+		<key>Relative Frame</key>
+		<string>{{0.66666700000000001, 0}, {0.33333299999999999, 1}}</string>
+	</dict>
+	<dict>
+		<key>Action</key>
+		<integer>19</integer>
+		<key>Hot Key</key>
+		<dict>
+			<key>Identifier</key>
+			<string>D9150314-4090-4DE4-9399-01DEBBE56630</string>
+			<key>Key Code</key>
+			<integer>50</integer>
+			<key>Modifier Flags</key>
+			<integer>256</integer>
+			<key>Visual Representation</key>
+			<string>`</string>
+		</dict>
+		<key>Identifier</key>
+		<string>D9150314-4090-4DE4-9399-01DEBBE56630</string>
+		<key>Relative Frame</key>
+		<string>{{0, 0}, {1, 1}}</string>
+	</dict>
+</array>
+</plist>

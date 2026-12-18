@@ -132,15 +132,27 @@ BREW_PKGS=(
 LICENSED_PKGS=(
     "homebrew/cask/choosy # Pick a browser for each link"
     "homebrew/cask/moom # Window manager"
-    "homebrew/cask/rocket # Emoji picker"
+    # "homebrew/cask/rocket # Emoji picker. Replaced by EmojiFinder (mas.sh)"
     # "homebrew/cask/bartender # Menu bar organizer. Purchased, but not using it right now"
 )
 
 multi_select_from_list "Homebrew packages" "${BREW_PKGS[@]}" "${LICENSED_PKGS[@]}"
 
 info "Installing ${#selected_packages[@]} packages"
+# Moom 4.2 is the last licensed version, and the cask only has the latest
+INSTALL=()
+for PKG in "${selected_packages[@]}"; do
+    [[ $PKG == homebrew/cask/moom ]] || INSTALL+=("$PKG")
+done
+if [[ ${#INSTALL[@]} -lt ${#selected_packages[@]} ]]; then
+    spin "Installing Moom 4.2" bash -c '
+        curl -fsSL -o "$TMPDIR/moom.dmg" https://manytricks.com/download/_do_not_hotlink_/moom420.dmg &&
+        MOUNT=$(hdiutil attach -nobrowse -readonly "$TMPDIR/moom.dmg" 2> /dev/null | awk -F"\t" "/\/Volumes\//{print \$NF}") &&
+        cp -R "$MOUNT/Moom.app" /Applications/ && hdiutil detach -quiet "$MOUNT"'
+fi
+
 # One unknown name fails the whole install, so retry the missing ones one at a time
-[[ ${#selected_packages[@]} -gt 0 ]] && { brew install "${selected_packages[@]}" || for PKG in "${selected_packages[@]}"; do brew list "${PKG##*/}" &> /dev/null || brew install "$PKG"; done; }
+[[ ${#INSTALL[@]} -gt 0 ]] && { brew install "${INSTALL[@]}" || for PKG in "${INSTALL[@]}"; do brew list "${PKG##*/}" &> /dev/null || brew install "$PKG"; done; }
 
 if [[ " ${selected_packages[*]} " =~ "1password " ]]; then
     open /Applications/1Password.app
@@ -152,7 +164,7 @@ for PKG in "${LICENSED_PKGS[@]%% *}"; do
     NAME=${PKG##*/}
     [[ " ${selected_packages[*]} " == *" $PKG "* ]] && LICENSED+=("**$(tr a-z A-Z <<< "${NAME:0:1}")${NAME:1}**")
 done
-# Choosy, Moom, and Rocket
+# Choosy and Moom
 case ${#LICENSED[@]} in
     0) ;;
     1) manual_step "Enter your license for ${LICENSED[0]}." ;;

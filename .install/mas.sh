@@ -25,13 +25,14 @@ APPS=(
     '411643860 # DaisyDisk'
     '1438243180 # Dark Reader'
     '361285480 # Keynote'
-    '1006739057 # NepTunes'
     '361304891 # Numbers'
     '429449079 # Patterns'
     '1552536109 # PasteNow'
     '1289583905 # Pixelmator Pro'
     '1662217862 # Wipr'
     '497799835 # Xcode'
+    # Dropped, but kept for reference
+    # '1006739057 # NepTunes' # Asks to pay for pro for the features I used
 )
 
 multi_select_from_list "Mac App Store apps" "${APPS[@]}"

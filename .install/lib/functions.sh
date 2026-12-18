@@ -78,17 +78,33 @@ spin() {
   return $rc
 }
 
+# Preferences path of a sandboxed app, for defaults: container_prefs <bundle id>
+# macOS creates the container on the app's first launch, so open it once if needed.
+# Then quit it, since it writes its own settings back when it quits.
+container_prefs() {
+  local dir=~/Library/Containers/$1/Data/Library/Preferences
+  if [ ! -d "$dir" ]; then
+    open -g -j -b "$1" 2> /dev/null || return 1 # not installed
+    for _ in $(seq 30); do [ -d "$dir" ] && break; sleep 1; done
+  fi
+  osascript -e "quit app id \"$1\"" > /dev/null 2>&1 || true
+  echo "$dir/$1"
+}
+
 # Spinner over a block of commands: section <title> starts one, and the next section
 # call (with or without a title) ends it with a done line. Prompts end it first.
+# The spinner waits on a flag file rather than being killed: gum ignores a signal that
+# arrives while it starts up, which hung the install on an empty section.
 section() {
   if [[ $SECTION_PID ]]; then
-    kill "$SECTION_PID" 2> /dev/null || true
-    wait "$SECTION_PID" 2> /dev/null || true
+    rm -f "$SECTION_FLAG"
+    wait "$SECTION_PID" || true
     info "$SECTION Done ✅ "
     SECTION_PID=
   fi
   [[ $1 ]] || return 0
   SECTION=$1
-  gum spin --title "$1" -- sleep 86400 &
+  SECTION_FLAG=$(mktemp)
+  gum spin --title "$1" -- bash -c 'while [ -e "$1" ]; do sleep 0.1; done' _ "$SECTION_FLAG" &
   SECTION_PID=$!
 }

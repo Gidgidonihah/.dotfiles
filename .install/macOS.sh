@@ -317,7 +317,7 @@ defaults write com.apple.finder FXInfoPanesExpanded -dict \
 ###############################################################################
 # The OnShape web app has to exist before it can go in the Dock
 open -a Safari https://cad.onshape.com
-manual_step "In Safari, choose **File > Add to Dock** to create the OnShape web app."
+manual_step "Sign in to OnShape in Safari, then choose **File > Add to Dock** and name the app **OnShape**."
 
 section "Setting up Dock"
 
@@ -604,7 +604,7 @@ defaults write com.apple.spotlight orderedItems -array \
   '{"enabled" = 0;"name" = "MENU_SPOTLIGHT_SUGGESTIONS";}'
 
 # Load new settings before rebuilding the index
-killall mds > /dev/null 2>&1
+sudo killall mds > /dev/null 2>&1 || true # it restarts itself
 
 # Make sure indexing is enabled for the main volume
 sudo mdutil -i on / > /dev/null
@@ -731,16 +731,39 @@ section "Setting up Messages"
 # Moom                                                                        #
 ###############################################################################
 section "Setting up Moom"
-
+M=com.manytricks.Moom
+# Stay on 4.2, the last licensed version. We can disable updates, but perhaps just buy a
+# new year of licensed updates
+# defaults write $M SUEnableAutomaticChecks -bool false
 # Run as faceless application
-defaults write com.manytricks.Moom "Application Mode" -int 2
-
-# Set hotkey to CMD+SHIFT+UP (⌘  + ⇧  + ↑)
-defaults write com.manytricks.Moom "Keyboard Controls" -dict \
+defaults write $M "Application Mode" -int 2
+# Set hotkey to CMD+SHIFT+UP (⌘  + ⇧  + ↑)
+defaults write $M "Keyboard Controls" -dict \
   Identifier -string "Keyboard Controls" \
   "Key Code" -int 126 \
   "Modifier Flags" -int 11665674 \
   "Visual Representation" -string '\\U21e7\\U2318\\U2191'
+defaults write $M "Configuration Grid: Columns" -int 18
+defaults write $M "Configuration Grid: Rows" -int 14
+defaults write $M "Grid Spacing: Gap" -int 2
+defaults write $M "Dismiss After Filling" -bool false
+defaults write $M "Dismiss After Moving" -bool false
+defaults write $M "Dismiss After Other" -bool false
+defaults write $M "Drop Snap" -bool false
+defaults write $M Hover -bool true
+defaults write $M "Mouse Controls Trigger" -int 1
+defaults write $M "Show Cheat Sheet" -bool true
+defaults write $M "Stealth Mode" -bool true
+# Custom controls (layouts), exported from Moom. The palette refers to them by Identifier.
+defaults write $M "Custom Controls (4001)" "$(cat "$DIR/settings/moom-controls.plist")"
+defaults write $M Palette -dict \
+  3-2 -string 9C22F5EA-A481-4404-BB21-166E20A9774A 3-3 -int 2 \
+  4-2 -string E17AFB37-0BB3-4BF3-B652-D15B5432C8B3 4-3 -int 9 \
+  5-2 -string 12875232-DED3-4C8A-8E97-1549B68FD7A0 5-3 -int 5 \
+  6-5 -int 3 \
+  7-2 -string 96EB06D1-DF1E-4044-B37A-A01F4D77E6B8 7-5 -int 7
+defaults write $M "Palette: Hidden Items" -array -int 3 -int 7
+defaults write $M "Palette Icon Size" -int 18
 
 ###############################################################################
 # Google Chrome                                                               #
@@ -772,6 +795,66 @@ defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 defaults write com.googlecode.iterm2 PromptOnQuit -bool false
 
 ###############################################################################
+# Choosy, Tailscale, ChatGPT, and Claude                                      #
+###############################################################################
+section "Setting up Choosy, Tailscale, ChatGPT, and Claude"
+defaults write com.choosyosx.Choosy displayMenuBarItem -bool false
+defaults write com.choosyosx.Choosy displayMode -int 1
+defaults write io.tailscale.ipn.macsys HideDockIcon -bool true
+defaults write com.openai.chat keepAppInDock -bool false
+defaults write com.openai.chat appPairingEnabled -bool false
+defaults write com.openai.chat messagesViewFontSizeSetting -int 2
+# Claude keeps its settings in JSON, and rewrites the file when it quits
+killall Claude 2> /dev/null || true
+python3 - << 'PY'
+import json, os
+path = os.path.expanduser("~/Library/Application Support/Claude/claude_desktop_config.json")
+os.makedirs(os.path.dirname(path), exist_ok=True)
+config = json.load(open(path)) if os.path.exists(path) else {}
+config.setdefault("preferences", {})["menuBarEnabled"] = False
+json.dump(config, open(path, "w"), indent=2)
+PY
+
+if P=$(container_prefs com.if.Amphetamine); then
+  section "Setting up Amphetamine"
+  defaults write "$P" "Hide Dock Icon" -int 1
+  defaults write "$P" "Allow Closed-Display Sleep" -int 1
+  defaults write "$P" "Custom Time Single-Use Hours" -string 4
+fi
+if P=$(container_prefs com.marioiannotta.searchmoji); then # EmojiFinder
+  section "Setting up EmojiFinder"
+  defaults write "$P" hideAppFromDock -bool true
+  defaults write "$P" selectionAction -int 1
+fi
+if P=$(container_prefs com.davidcaddy.bartunes); then
+  section "Setting up BarTunes"
+  defaults write "$P" artwork -bool false
+fi
+if P=$(container_prefs app.pastenow.PasteNow); then
+  section "Setting up PasteNow"
+  # Key codes and modifiers as Carbon stores them (768 is cmd+shift, 256 is cmd)
+  defaults write "$P" shortcutkit-show-interface -dict carbonKeyCode -int 9 carbonModifiers -int 768
+  defaults write "$P" shortcutkit-quick-select-list -dict carbonKeyCode -int 8 carbonModifiers -int 768
+  defaults write "$P" shortcutkit-select-next-list -dict carbonKeyCode -int 30 carbonModifiers -int 768
+  defaults write "$P" shortcutkit-select-previous-list -dict carbonKeyCode -int 33 carbonModifiers -int 768
+  defaults write "$P" shortcutkit-reset-state -dict carbonKeyCode -int 15 carbonModifiers -int 256
+fi
+section "Setting up 1Password"
+# 1Password's settings file also holds its account state, so change only these keys
+OP_SETTINGS=~/"Library/Group Containers/2BUA8C4S2C.com.1password/Library/Application Support/1Password/Data/settings/settings.json"
+if [ -f "$OP_SETTINGS" ]; then
+  osascript -e 'quit app "1Password"' > /dev/null 2>&1 || true
+  python3 - "$OP_SETTINGS" << 'PY'
+import json, sys
+settings = json.load(open(sys.argv[1]))
+settings["security.autolock.minutes"] = 60
+settings["developers.experience.enabled"] = True
+json.dump(settings, open(sys.argv[1], "w"), indent=2)
+PY
+  open -g -a 1Password
+fi
+
+###############################################################################
 # Kill affected applications                                                  #
 ###############################################################################
 section "Restarting affected applications"
@@ -797,7 +880,7 @@ done
 ###############################################################################
 section "Setting up Startup"
 
-for APP in "Choosy" "BarTunes" "Rocket" "Moom"; do
+for APP in "Choosy" "BarTunes" "Moom"; do # "Rocket"
     [ -d "/Applications/$APP.app" ] || continue
     osascript -e "tell application \"System Events\" to make login item at end with properties {path:\"/Applications/$APP.app\", hidden:false}" > /dev/null
 done

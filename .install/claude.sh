@@ -8,7 +8,7 @@ fi
 
 [ -d /Applications/Claude.app ] && open -a Claude
 gum format -- "Sign in to the **Claude** app, and to **Claude Code** here. Then type \`/exit\` to come back."
-claude
+claude || true # exits non-zero after /exit
 
 # The dotfiles' .gitconfig rewrites GitHub https URLs to SSH. Ignore it, so the
 # public marketplaces and plugins clone without an SSH key on GitHub.

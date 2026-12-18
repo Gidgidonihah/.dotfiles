@@ -3,6 +3,7 @@
 # Get our source location
 DIR="${BASH_SOURCE%/*}"
 if [[ ! -d "$DIR" ]]; then DIR="$PWD"; fi
+DIR=$(cd "$DIR" && pwd) # absolute, since steps cd
 
 # Source our helpful functions
 for f in "$DIR"/lib/*.sh; do source "$f"; done
