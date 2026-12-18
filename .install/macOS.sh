@@ -409,8 +409,9 @@ do
     fi
   done
 done
-# Restart now: a running Dock writes its own list back over dockutil's
-killall Dock
+# A Dock with unsaved changes (such as a new recent app) writes its own list back over
+# dockutil's when it quits, so kill it without letting it save
+killall -KILL Dock
 
 ###############################################################################
 # Hot Corners                                                                 #
@@ -880,6 +881,8 @@ done
 ###############################################################################
 section "Setting up Startup"
 
+# Login items from System Events, separate from each app's own "Launch at login" checkbox,
+# which only the app can turn on. So that checkbox shows off, though the app still starts.
 for APP in "Choosy" "BarTunes" "Moom"; do # "Rocket"
     [ -d "/Applications/$APP.app" ] || continue
     osascript -e "tell application \"System Events\" to make login item at end with properties {path:\"/Applications/$APP.app\", hidden:false}" > /dev/null
