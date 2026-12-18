@@ -16,7 +16,54 @@ If you would like to simply apply the dotfiles:
 /bin/bash <(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/main/.install/dotfiles.sh)
 ```
 The script asks whether to clone with ssh or https. Add `-y` to either command to accept
-every prompt's default (ssh, in this case). Prompts with no default still ask.
+every prompt's default (ssh, in this case, or https if GitHub doesn't accept the SSH key yet).
+With `-y`, a question with no default gets an empty answer, and yes/no questions take their
+default, which is no for each of them.
+Manual steps and the App Store apps are skipped, and so is the GPG key, since it needs an email.
+
+## Testing the installer
+
+Test installer changes in a [Tart](https://tart.run) macOS VM before running them on a real Mac.
+The installer pulls its scripts from GitHub, so push the changes first.
+
+### Making a clean VM (once)
+
+1. Get a vanilla macOS image, sized for everything the installer adds:
+   ```
+   brew install cirruslabs/cli/tart
+   tart clone ghcr.io/cirruslabs/macos-golden-gate-vanilla:27.2 dotfiles-test-clean
+   tart set dotfiles-test-clean --disk-size 100
+   ```
+2. Boot it with `tart run dotfiles-test-clean`, and log in as `admin` with the password `admin`.
+   In its Terminal, grow the disk into the new space with
+   `sudo diskutil apfs resizeContainer disk0s2 0`.
+3. Save a `~/go` script in the VM that runs the installer and logs its output to
+   `~/install.log`. Make it executable with `chmod +x ~/go`.
+   ```
+   #!/bin/bash
+   script ~/install.log /bin/bash -c "/bin/bash <(curl -fsSL https://raw.githubusercontent.com/Gidgidonihah/.dotfiles/main/.install/init.sh) $*"
+   ```
+4. Shut the VM down. `dotfiles-test-clean` stays untouched from here on.
+
+### Each test run
+
+1. Make a fresh copy of the clean VM, and start it:
+   ```
+   tart delete dotfiles-test; tart clone dotfiles-test-clean dotfiles-test
+   tart run dotfiles-test
+   ```
+2. Log in as `admin`, open Terminal, and run `./go`, or `./go -y` to accept every default.
+   The first run stops for Full Disk Access: drag Terminal into the list, choose
+   **Quit & Reopen**, then run `./go` again.
+3. Read the results from the host, with the password `admin`:
+   ```
+   scp admin@$(tart ip dotfiles-test):install.log .
+   ssh admin@$(tart ip dotfiles-test)
+   ```
+   For example, `dockutil -L` over ssh lists the Dock.
+
+The VM can't sign in to the App Store, so the App Store apps can't be tested this way.
+When you're done, run `tart stop dotfiles-test` and `tart delete dotfiles-test`.
 
 ## Personal TODO
 
