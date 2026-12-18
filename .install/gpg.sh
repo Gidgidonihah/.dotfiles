@@ -3,6 +3,10 @@
 # Set up GPG
 # Default to the SSH key's email
 EMAIL=$(ask "Which email should the GPG key use?" "$(awk '{print $3; exit}' ~/.ssh/*.pub 2> /dev/null)")
+if [[ -z $EMAIL ]]; then
+  warn "Skipping the GPG key, since it needs an email"
+  return 0
+fi
 NAME='Jason Weir'
 
 # Generate the key without input

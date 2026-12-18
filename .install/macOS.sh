@@ -748,6 +748,9 @@ defaults write $M "Keyboard Controls" -dict \
   "Visual Representation" -string '\\U21e7\\U2318\\U2191'
 defaults write $M "Configuration Grid: Columns" -int 18
 defaults write $M "Configuration Grid: Rows" -int 14
+# Moom turns on spacing with a gap of 1 on its first launch, unless these say it already did
+defaults write $M "Grid Spacing" -bool true
+defaults write $M "Grid Spacing: Auto-Enabled Default Spacing" -bool true
 defaults write $M "Grid Spacing: Gap" -int 2
 defaults write $M "Dismiss After Filling" -bool false
 defaults write $M "Dismiss After Moving" -bool false
