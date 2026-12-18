@@ -1,6 +1,11 @@
 #!/bin/bash
 
 # Install Apps from Mac App Store
+# -y skips signing in to the App Store, and mas waits forever without it
+if [[ $ACCEPT_DEFAULTS ]]; then
+  warn "Skipping the App Store apps, since -y skips signing in to the App Store"
+  return 0
+fi
 open /System/Applications/App\ Store.app
 manual_step "Sign in to the **App Store**."
 EXPIRED_APPS=(
