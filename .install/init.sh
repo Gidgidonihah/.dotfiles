@@ -27,6 +27,11 @@ if [ ! -x /Library/Developer/CommandLineTools/usr/bin/git ]; then
   until [ -x /Library/Developer/CommandLineTools/usr/bin/git ]; do sleep 5; done
 fi
 
+# Ask for the password once, before Homebrew, and keep sudo alive until the install ends
+echo "Enter your password for the steps that need sudo"
+sudo -v
+while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
+
 echo "Installing Homebrew"
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 # Adjust the the path to include brew, regardless of silicon (install location)

@@ -10,9 +10,8 @@ for f in "$DIR"/lib/*.sh; do source "$f"; done
 
 banner "🥤 Gidgidonihah's dotfiles" "Setting up a fresh Mac"
 
-# Ask for the password once and keep sudo alive until the install ends, so a
-# password prompt never hides behind a spinner
-info "Enter your password for the steps that need sudo"
+# Keep sudo alive until the install ends, so a password prompt never hides behind a
+# spinner. init.sh already asked, so this only asks when main.sh runs on its own.
 sudo -v
 while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
 

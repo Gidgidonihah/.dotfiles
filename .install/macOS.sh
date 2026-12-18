@@ -733,6 +733,8 @@ section "Setting up Messages"
 ###############################################################################
 section "Setting up Moom"
 M=com.manytricks.Moom
+# Moom is running from the license step, and writes its own settings back when it quits
+osascript -e 'quit app "Moom"' > /dev/null 2>&1 || true
 # Stay on 4.2, the last licensed version. We can disable updates, but perhaps just buy a
 # new year of licensed updates
 # defaults write $M SUEnableAutomaticChecks -bool false
@@ -765,6 +767,7 @@ defaults write $M Palette -dict \
   7-2 -string 96EB06D1-DF1E-4044-B37A-A01F4D77E6B8 7-5 -int 7
 defaults write $M "Palette: Hidden Items" -array -int 3 -int 7
 defaults write $M "Palette Icon Size" -int 18
+[ -d /Applications/Moom.app ] && open -g -a Moom
 
 ###############################################################################
 # Google Chrome                                                               #
@@ -794,6 +797,13 @@ defaults write com.googlecode.iterm2 LoadPrefsFromCustomFolder -bool true
 
 # Don’t display the annoying prompt when quitting iTerm
 defaults write com.googlecode.iterm2 PromptOnQuit -bool false
+# Custom icon. An iTerm update replaces the app, so this has to run again after one.
+[ -d /Applications/iTerm.app ] && osascript -l JavaScript - ~/.custom-icons/"iTerm Pink.icns" /Applications/iTerm.app > /dev/null << 'JS'
+ObjC.import("AppKit")
+function run(argv) {
+  return $.NSWorkspace.sharedWorkspace.setIconForFileOptions($.NSImage.alloc.initWithContentsOfFile(argv[0]), argv[1], 0)
+}
+JS
 
 ###############################################################################
 # Choosy, Tailscale, ChatGPT, and Claude                                      #
